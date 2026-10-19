@@ -1,0 +1,1 @@
+/Users/justinmafie/.gstack/render/installs/claude-1776545881/ship/sections/handoff.md

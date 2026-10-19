@@ -1,0 +1,1 @@
+/Users/justinmafie/verse-test/.claude/skills/gstack/qa/templates/qa-report-template.md

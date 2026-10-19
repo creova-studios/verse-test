@@ -1,0 +1,1 @@
+/Users/justinmafie/.gstack/render/installs/claude-1776545881/land-and-deploy/sections/readiness-gate.md

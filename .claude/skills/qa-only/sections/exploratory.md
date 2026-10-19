@@ -1,0 +1,1 @@
+/Users/justinmafie/.gstack/render/installs/claude-1776545881/qa-only/sections/exploratory.md
