@@ -6,7 +6,7 @@ VERSE is an **endorsed lifestyle imprint** from CREOVA.
 
 Public lockup:
 
-> VERSE  
+> VERSE
 > A CREOVA IMPRINT
 
 Use “by CREOVA” in prose when the formal lockup would feel stiff. Do not present VERSE as a CREOVA collection name or as a fully independent company.
