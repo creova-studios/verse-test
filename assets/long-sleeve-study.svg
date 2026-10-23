@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 980" role="img" aria-labelledby="title desc">
+  <title id="title">Long sleeve garment study</title>
+  <desc id="desc">An abstract technical line drawing of a relaxed long sleeve garment.</desc>
+  <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M286 126 196 167 91 338l80 48 70-92-25 557h328l-25-557 70 92 80-48-105-171-90-41"/>
+    <path d="M286 126c13 39 51 61 94 61s81-22 94-61"/>
+    <path d="M307 130c10 20 38 32 73 32s63-12 73-32" stroke-dasharray="9 10"/>
+    <path d="M216 851h328M171 386l-35 363 82 18M589 386l35 363-82 18"/>
+    <path d="M136 749l82 18M624 749l-82 18M313 286h134v153H313z" stroke-dasharray="7 9" opacity=".55"/>
+    <path d="M380 187v664" opacity=".16"/>
+  </g>
+  <g fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="18" letter-spacing="4">
+    <text x="28" y="44">FORM STUDY 01</text>
+    <text x="570" y="946">NOT TO SCALE</text>
+  </g>
+</svg>
