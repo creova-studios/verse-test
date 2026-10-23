@@ -1,1 +1,6 @@
 .claude/skills/gstack/
+.agents/skills/gstack/
+.agents/skills/*/
+.codex/
+node_modules/
+.DS_Store
