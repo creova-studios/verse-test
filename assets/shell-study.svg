@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 980" role="img" aria-labelledby="title desc">
+  <title id="title">Shell garment study</title>
+  <desc id="desc">An abstract technical line drawing of a high-neck shell jacket.</desc>
+  <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M297 160v-70h166v70l90 38 114 166-77 55-53-76 16 511H207l16-511-53 76-77-55 114-166z"/>
+    <path d="M297 160c19 21 48 32 83 32s64-11 83-32M297 90h166M380 192v662"/>
+    <path d="m223 343 157 39 157-39M223 343l-16 511M537 343l16 511" opacity=".48"/>
+    <path d="M255 471h86l-17 112h-88M505 471h-86l17 112h88M445 259h58v58h-58z"/>
+    <path d="M268 854v35h224v-35M170 419l-45 335 82 18M590 419l45 335-82 18"/>
+  </g>
+  <g fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="18" letter-spacing="4">
+    <text x="28" y="44">WEATHER STUDY 02</text>
+    <text x="570" y="946">NOT TO SCALE</text>
+  </g>
+</svg>

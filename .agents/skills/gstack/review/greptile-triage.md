@@ -1,1 +1,0 @@
-/Users/justinmafie/verse-test/.claude/skills/gstack/review/greptile-triage.md

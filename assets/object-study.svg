@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 980" role="img" aria-labelledby="title desc">
+  <title id="title">Textile object study</title>
+  <desc id="desc">An abstract technical line drawing of a square textile with a central medallion.</desc>
+  <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 174h496v496H132zM161 203h438v438H161z"/>
+    <circle cx="380" cy="422" r="137"/><circle cx="380" cy="422" r="91"/>
+    <path d="m380 285 53 84 84 53-84 53-53 84-53-84-84-53 84-53z"/>
+    <path d="m380 331 33 58 58 33-58 33-33 58-33-58-58-33 58-33z" opacity=".55"/>
+    <circle cx="190" cy="232" r="20"/><circle cx="570" cy="232" r="20"/><circle cx="190" cy="612" r="20"/><circle cx="570" cy="612" r="20"/>
+    <path d="M132 154v-24M157 154v-24M182 154v-24M207 154v-24M232 154v-24M257 154v-24M282 154v-24M307 154v-24M332 154v-24M357 154v-24M382 154v-24M407 154v-24M432 154v-24M457 154v-24M482 154v-24M507 154v-24M532 154v-24M557 154v-24M582 154v-24M607 154v-24M628 154v-24"/>
+  </g>
+  <g fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="18" letter-spacing="4">
+    <text x="28" y="44">OBJECT STUDY 03</text>
+    <text x="570" y="946">NOT TO SCALE</text>
+  </g>
+</svg>
