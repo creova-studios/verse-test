@@ -1,6 +1,6 @@
 # VERSE preview
 
-A standalone editorial preview for VERSE, CREOVA’s incubating lifestyle imprint.
+A standalone editorial preview for VERSE, CREOVA’s incubating lifestyle imprint. It includes the House / Guest Edition architecture, a playful creative prompt, and an explicit interest form designed for Cloudflare Pages + D1.
 
 ## Run locally
 
@@ -19,9 +19,14 @@ npm run dev -- --port "$CONDUCTOR_PORT"
 
 ```bash
 npm test
+npm run build
 ```
 
-The check covers public status language, the absence of commerce claims, semantic structure, keyboard focus, reduced motion, and the brand evidence boundary.
+The check covers public status language, the absence of commerce actions, semantic structure, keyboard focus, reduced motion, the brand evidence boundary, consent, and interest-endpoint validation.
+
+## Deploy shape
+
+See `docs/deployment/cloudflare-pages.md`. The verified public address is `https://verse.creova.one` on Cloudflare Pages, with the interest endpoint bound to D1.
 
 ## Sources of truth
 

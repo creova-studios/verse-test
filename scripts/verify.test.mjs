@@ -5,12 +5,14 @@ import test from 'node:test';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const css = await readFile(new URL('../styles.css', import.meta.url), 'utf8');
 const architecture = await readFile(new URL('../docs/brand/architecture.md', import.meta.url), 'utf8');
+const { onRequestPost } = await import(new URL('../functions/api/interest.js', import.meta.url));
 
 test('preview states the incubating status without commerce', () => {
   assert.match(html, /In development/i);
   assert.match(html, /Release unannounced/i);
-  assert.match(html, /No commerce/i);
-  assert.doesNotMatch(html, /add to cart|checkout|pre-?order|buy now|launching on|countdown/i);
+  assert.match(html, /Nothing for sale/i);
+  assert.match(html, /not a preorder/i);
+  assert.doesNotMatch(html, /add to cart|checkout|buy now|launching on|countdown/i);
 });
 
 test('page has semantic structure and accessible navigation', () => {
@@ -32,4 +34,45 @@ test('brand architecture preserves the public evidence boundary', () => {
   assert.match(architecture, /endorsed lifestyle imprint/i);
   assert.match(architecture, /Internal only unless separately cleared/i);
   assert.match(architecture, /No release date or commerce promise/i);
+  assert.match(architecture, /House Editions/i);
+  assert.match(architecture, /Guest Editions/i);
+  assert.match(architecture, /Never present opt-ins as revenue/i);
+});
+
+test('interest form is explicit about consent and non-transactional status', () => {
+  assert.match(html, /name="consent"[^>]+required/i);
+  assert.match(html, /interest list—not a preorder, reservation, or promise of access/i);
+  assert.match(html, /privacy policy/i);
+  assert.match(html, /name="intent"/i);
+});
+
+test('interest endpoint validates and stores a consented signal', async () => {
+  const calls = [];
+  const database = {
+    prepare(sql) {
+      return {
+        bind(...values) {
+          calls.push({ sql, values });
+          return { run: async () => ({ success: true }) };
+        },
+      };
+    },
+  };
+  const request = new Request('https://verse.creova.one/api/interest', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: 'person@example.com',
+      intent: 'wear',
+      feeling: 'quiet',
+      movement: 'fold',
+      material: 'cotton',
+      consent: 'yes',
+    }),
+  });
+  const response = await onRequestPost({ request, env: { INTEREST_DB: database } });
+
+  assert.equal(response.status, 200);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].values[1], 'person@example.com');
 });

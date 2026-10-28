@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "verse",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-10-28",
+  "d1_databases": [
+    {
+      "binding": "INTEREST_DB",
+      "database_name": "verse-interest",
+      "database_id": "359c49a1-bff6-4661-89eb-fc2a02d728a3"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+dist/
 .claude/skills/gstack/
 .agents/skills/gstack/
 .agents/skills/*/
