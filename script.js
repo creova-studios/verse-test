@@ -57,7 +57,40 @@ const renderPrompt = () => {
     const hiddenInput = document.querySelector(`input[name="${name}"]`);
     if (hiddenInput) hiddenInput.value = value;
   }
+
+  const actionStatus = document.querySelector('[data-prompt-action-status]');
+  if (actionStatus) actionStatus.textContent = '';
 };
+
+const getVerseLine = () => document.querySelector('[data-prompt-output] strong')?.textContent?.trim() || 'A verse in progress.';
+const getVerseText = () => `${getVerseLine()} — VERSE, a CREOVA imprint · https://verse.creova.one`;
+
+const copyVerse = async () => {
+  const actionStatus = document.querySelector('[data-prompt-action-status]');
+  try {
+    await navigator.clipboard.writeText(getVerseText());
+    if (actionStatus) actionStatus.textContent = 'Your verse is copied and ready to share.';
+  } catch {
+    if (actionStatus) actionStatus.textContent = 'Copy was unavailable. Select the verse above to save it.';
+  }
+};
+
+document.querySelector('[data-copy-verse]')?.addEventListener('click', copyVerse);
+
+document.querySelector('[data-share-verse]')?.addEventListener('click', async () => {
+  const actionStatus = document.querySelector('[data-prompt-action-status]');
+  if (!navigator.share) {
+    await copyVerse();
+    return;
+  }
+
+  try {
+    await navigator.share({ title: 'My VERSE', text: `${getVerseLine()} — VERSE, a CREOVA imprint`, url: 'https://verse.creova.one' });
+    if (actionStatus) actionStatus.textContent = 'Your verse is ready for the world.';
+  } catch (error) {
+    if (error.name !== 'AbortError' && actionStatus) actionStatus.textContent = 'Sharing was unavailable. Try copying your verse instead.';
+  }
+});
 
 document.querySelector('[data-prompt-lab]')?.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return;
@@ -98,7 +131,7 @@ interestForm?.addEventListener('submit', async (event) => {
 
     interestForm.reset();
     renderPrompt();
-    if (formStatus) formStatus.textContent = 'Thank you. Your interest is registered; no order or reservation has been created.';
+    if (formStatus) formStatus.textContent = 'Thank you. Your interest is registered; no order or reservation has been created. Your verse remains available above to copy or share.';
   } catch (error) {
     if (formStatus) formStatus.textContent = `${error.message} Please try again or email support@creova.one.`;
   } finally {

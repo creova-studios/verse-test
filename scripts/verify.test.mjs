@@ -62,6 +62,19 @@ test('interest form is explicit about consent and non-transactional status', () 
   assert.match(html, /interest list—not a preorder, reservation, or promise of access/i);
   assert.match(html, /privacy policy/i);
   assert.match(html, /name="intent"/i);
+  assert.match(html, /no shop, preorder, reservation list, confirmed price, or announced release date/i);
+  assert.match(html, /guaranteed update schedule/i);
+});
+
+test('customer preview offers useful interactions and honest answers', () => {
+  assert.match(html, /data-copy-verse/i);
+  assert.match(html, /data-share-verse/i);
+  assert.match(html, /What happens after I register\?/i);
+  assert.match(html, /How can artists and creators take part\?/i);
+  assert.match(html, /Form, material, and making notes/i);
+  assert.match(script, /navigator\.clipboard\.writeText/);
+  assert.match(script, /navigator\.share/);
+  assert.match(script, /AbortError/);
 });
 
 test('interest endpoint validates and stores a consented signal', async () => {

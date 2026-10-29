@@ -25,7 +25,7 @@
       <a class="brand-lockup" href="#top" aria-label="VERSE home"><span class="wordmark">VERSE</span><span class="endorsement">A CREOVA IMPRINT</span></a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><span aria-hidden="true">↗</span></button>
       <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
-        <a href="#editions">Editions</a><a href="#make-a-verse">Make a verse</a><a href="#interest">Register interest</a>
+        <a href="#editions">Editions</a><a href="#make-a-verse">Make a verse</a><a href="#interest">Register interest</a><a href="#questions">Questions</a>
       </nav>
     </header>
 
@@ -75,12 +75,29 @@
           <fieldset><legend>Begin with a feeling</legend><div class="choice-row"><button type="button" data-choice="feeling" data-value="quiet" aria-pressed="true">Quiet</button><button type="button" data-choice="feeling" data-value="bold" aria-pressed="false">Bold</button><button type="button" data-choice="feeling" data-value="tender" aria-pressed="false">Tender</button></div></fieldset>
           <fieldset><legend>Give it a movement</legend><div class="choice-row"><button type="button" data-choice="movement" data-value="fold" aria-pressed="true">Fold</button><button type="button" data-choice="movement" data-value="drift" aria-pressed="false">Drift</button><button type="button" data-choice="movement" data-value="hold" aria-pressed="false">Hold</button></div></fieldset>
           <fieldset><legend>Mark it with a material</legend><div class="choice-row"><button type="button" data-choice="material" data-value="cotton" aria-pressed="true">Cotton</button><button type="button" data-choice="material" data-value="metal" aria-pressed="false">Metal</button><button type="button" data-choice="material" data-value="paper" aria-pressed="false">Paper</button></div></fieldset>
-          <output class="prompt-output" data-prompt-output aria-live="polite"><span>YOUR VERSE / 001</span><strong>Quiet enough to fold; held in cotton.</strong></output>
+          <div class="prompt-result">
+            <output class="prompt-output" data-prompt-output aria-live="polite"><span>YOUR VERSE / 001</span><strong>Quiet enough to fold; held in cotton.</strong></output>
+            <div class="prompt-actions" aria-label="Save or share your verse">
+              <button type="button" data-copy-verse>Copy my verse</button>
+              <button type="button" data-share-verse>Share my verse</button>
+            </div>
+            <p class="prompt-action-status" data-prompt-action-status role="status" aria-live="polite"></p>
+          </div>
         </div>
       </section>
 
       <section class="interest-section" id="interest" aria-labelledby="interest-title">
-        <div class="interest-copy" data-reveal><p class="section-label">05 / FOLLOW THE MAKING</p><h2 id="interest-title">Raise your hand.<br />No queue implied.</h2><p>Register interest to receive meaningful VERSE updates. Tell us whether you want to wear, collaborate, or simply follow the process.</p><p class="evidence-note">This is an interest list—not a preorder, reservation, or promise of access.</p></div>
+        <div class="interest-copy" data-reveal>
+          <p class="section-label">05 / FOLLOW THE MAKING</p>
+          <h2 id="interest-title">Raise your hand.<br />No queue implied.</h2>
+          <p>Register interest to receive occasional VERSE field notes when there is something meaningful to share. Choose whether you want to wear, collaborate, or simply follow the process.</p>
+          <div class="update-notes" aria-label="What VERSE updates may include">
+            <p><span>01</span>Form, material, and making notes</p>
+            <p><span>02</span>First looks at future House Editions</p>
+            <p><span>03</span>Creator calls when Guest Editions open</p>
+          </div>
+          <p class="evidence-note">This is an interest list—not a preorder, reservation, or promise of access. There is no guaranteed update schedule.</p>
+        </div>
         <form class="interest-form" data-interest-form action="/api/interest" method="post" data-reveal>
           <div class="form-field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" /></div>
           <fieldset><legend>I’m most interested in</legend><label><input type="radio" name="intent" value="wear" required /> Wearing VERSE</label><label><input type="radio" name="intent" value="collaborate" /> Collaborating on an edition</label><label><input type="radio" name="intent" value="follow" /> Following the making</label></fieldset>
@@ -92,6 +109,16 @@
           <p class="form-status" data-form-status role="status" aria-live="polite"></p>
           <noscript><p class="form-meta">JavaScript is required to submit this form. You can contact <a href="mailto:support@creova.one">support@creova.one</a>.</p></noscript>
         </form>
+      </section>
+
+      <section class="questions-section" id="questions" aria-labelledby="questions-title">
+        <div class="section-heading" data-reveal><p class="section-label">06 / GOOD TO KNOW</p><h2 id="questions-title">A few honest answers.</h2></div>
+        <div class="questions-list">
+          <details><summary>Can I buy VERSE now?<span aria-hidden="true">+</span></summary><p>No. VERSE is still in development. There is no shop, preorder, reservation list, confirmed price, or announced release date.</p></details>
+          <details><summary>What happens after I register?<span aria-hidden="true">+</span></summary><p>We store your email, your chosen area of interest, and your three creative-prompt choices so CREOVA can send relevant VERSE updates later. Registering does not place an order or guarantee access.</p></details>
+          <details><summary>How can artists and creators take part?<span aria-hidden="true">+</span></summary><p>Select “Collaborating on an edition” when you register. Guest Editions are a planned model; no collaborators or open calls have been announced yet.</p></details>
+          <details><summary>What can I do while VERSE is taking shape?<span aria-hidden="true">+</span></summary><p>Make a Verse above, copy or share it, and follow the process. We will add practical garment and material details when they are ready to be stated responsibly.</p></details>
+        </div>
       </section>
     </main>
 
