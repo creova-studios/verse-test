@@ -24,7 +24,8 @@ const server = createServer(async (request, response) => {
     const url = new URL(request.url ?? '/', 'http://localhost');
     const pathname = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname);
     const relativePath = normalize(pathname).replace(/^[/\\]+/, '');
-    const filePath = join(root, relativePath);
+    const requestedPath = extname(relativePath) ? relativePath : `${relativePath}.html`;
+    const filePath = join(root, requestedPath);
 
     if (!filePath.startsWith(`${root}/`)) {
       response.writeHead(403).end('Forbidden');

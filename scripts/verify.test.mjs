@@ -8,6 +8,7 @@ const script = await readFile(new URL('../script.js', import.meta.url), 'utf8');
 const architecture = await readFile(new URL('../docs/brand/architecture.md', import.meta.url), 'utf8');
 const fieldNotes = await readFile(new URL('../field-notes.html', import.meta.url), 'utf8');
 const creatorBrief = await readFile(new URL('../creator-brief.html', import.meta.url), 'utf8');
+const devServer = await readFile(new URL('../scripts/dev.mjs', import.meta.url), 'utf8');
 const { onRequestPost } = await import(new URL('../functions/api/interest.js', import.meta.url));
 
 test('preview states the incubating status without commerce', () => {
@@ -48,8 +49,8 @@ test('public build includes security and discovery metadata', async () => {
   assert.match(headers, /Permissions-Policy:/i);
   assert.match(robots, /Sitemap:\s*https:\/\/verse\.creova\.one\/sitemap\.xml/i);
   assert.match(sitemap, /<loc>https:\/\/verse\.creova\.one\/<\/loc>/i);
-  assert.match(sitemap, /field-notes\.html/i);
-  assert.match(sitemap, /creator-brief\.html/i);
+  assert.match(sitemap, /\/field-notes<\/loc>/i);
+  assert.match(sitemap, /\/creator-brief<\/loc>/i);
 });
 
 test('brand architecture preserves the public evidence boundary', () => {
@@ -83,8 +84,8 @@ test('customer preview offers useful interactions and honest answers', () => {
 });
 
 test('field notes and creator brief add substance without premature claims', () => {
-  assert.match(html, /href="\/field-notes\.html"/i);
-  assert.match(html, /href="\/creator-brief\.html"/i);
+  assert.match(html, /href="\/field-notes"/i);
+  assert.match(html, /href="\/creator-brief"/i);
   assert.match(fieldNotes, /Attention before announcement/i);
   assert.match(fieldNotes, /They are not revenue, confirmed demand/i);
   assert.match(creatorBrief, /not an open call or offer of work/i);
@@ -97,6 +98,12 @@ test('creator pathway can preselect collaboration interest', () => {
   assert.match(creatorBrief, /\?intent=collaborate#interest/);
   assert.match(script, /URLSearchParams/);
   assert.match(script, /\['wear', 'collaborate', 'follow'\]/);
+});
+
+test('local preview resolves the same clean editorial URLs as Cloudflare', () => {
+  assert.match(devServer, /extname\(relativePath\)/);
+  assert.match(devServer, /`\$\{relativePath\}\.html`/);
+  assert.doesNotMatch(`${html}\n${fieldNotes}\n${creatorBrief}`, /href="[^"]+\.html/i);
 });
 
 test('site exposes favicon and organization metadata', async () => {
