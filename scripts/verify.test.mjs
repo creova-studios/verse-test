@@ -73,6 +73,7 @@ test('customer preview offers useful interactions and honest answers', () => {
   assert.match(html, /How can artists and creators take part\?/i);
   assert.match(html, /Form, material, and making notes/i);
   assert.match(script, /navigator\.clipboard\.writeText/);
+  assert.match(script, /document\.execCommand\(['"]copy['"]\)/);
   assert.match(script, /navigator\.share/);
   assert.match(script, /AbortError/);
 });

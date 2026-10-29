@@ -65,10 +65,26 @@ const renderPrompt = () => {
 const getVerseLine = () => document.querySelector('[data-prompt-output] strong')?.textContent?.trim() || 'A verse in progress.';
 const getVerseText = () => `${getVerseLine()} — VERSE, a CREOVA imprint · https://verse.creova.one`;
 
+const copyWithSelection = (text) => {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.append(textarea);
+  textarea.select();
+  const copied = document.execCommand('copy');
+  textarea.remove();
+  return copied;
+};
+
 const copyVerse = async () => {
   const actionStatus = document.querySelector('[data-prompt-action-status]');
   try {
-    await navigator.clipboard.writeText(getVerseText());
+    const text = getVerseText();
+    const copied = copyWithSelection(text);
+    if (!copied && navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+    if (!copied && !navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
     if (actionStatus) actionStatus.textContent = 'Your verse is copied and ready to share.';
   } catch {
     if (actionStatus) actionStatus.textContent = 'Copy was unavailable. Select the verse above to save it.';
