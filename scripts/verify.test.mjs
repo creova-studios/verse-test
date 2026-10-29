@@ -4,6 +4,7 @@ import test from 'node:test';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const css = await readFile(new URL('../styles.css', import.meta.url), 'utf8');
+const script = await readFile(new URL('../script.js', import.meta.url), 'utf8');
 const architecture = await readFile(new URL('../docs/brand/architecture.md', import.meta.url), 'utf8');
 const { onRequestPost } = await import(new URL('../functions/api/interest.js', import.meta.url));
 
@@ -28,6 +29,23 @@ test('interaction styling respects keyboard and motion preferences', () => {
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /min-height:\s*44px/);
+});
+
+test('mobile navigation supports keyboard dismissal', () => {
+  assert.match(script, /event\.key\s*===\s*['"]Escape['"]/);
+  assert.match(script, /menuButton\?\.focus\(\)/);
+});
+
+test('public build includes security and discovery metadata', async () => {
+  const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8');
+  const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8');
+  const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+
+  assert.match(headers, /Content-Security-Policy:/i);
+  assert.match(headers, /Strict-Transport-Security:/i);
+  assert.match(headers, /Permissions-Policy:/i);
+  assert.match(robots, /Sitemap:\s*https:\/\/verse\.creova\.one\/sitemap\.xml/i);
+  assert.match(sitemap, /<loc>https:\/\/verse\.creova\.one\/<\/loc>/i);
 });
 
 test('brand architecture preserves the public evidence boundary', () => {

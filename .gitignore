@@ -3,5 +3,6 @@ dist/
 .agents/skills/gstack/
 .agents/skills/*/
 .codex/
+.wrangler/
 node_modules/
 .DS_Store

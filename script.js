@@ -1,6 +1,12 @@
 const menuButton = document.querySelector('.menu-button');
 const navigation = document.querySelector('#site-nav');
 
+const closeMenu = ({ restoreFocus = false } = {}) => {
+  menuButton?.setAttribute('aria-expanded', 'false');
+  navigation?.removeAttribute('data-open');
+  if (restoreFocus) menuButton?.focus();
+};
+
 menuButton?.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!isOpen));
@@ -9,8 +15,13 @@ menuButton?.addEventListener('click', () => {
 
 navigation?.addEventListener('click', (event) => {
   if (!(event.target instanceof HTMLAnchorElement)) return;
-  menuButton?.setAttribute('aria-expanded', 'false');
-  navigation.removeAttribute('data-open');
+  closeMenu();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+    closeMenu({ restoreFocus: true });
+  }
 });
 
 document.querySelectorAll('[data-year]').forEach((element) => {
@@ -49,6 +60,7 @@ const renderPrompt = () => {
 };
 
 document.querySelector('[data-prompt-lab]')?.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return;
   const button = event.target.closest('button[data-choice]');
   if (!(button instanceof HTMLButtonElement)) return;
 

@@ -22,7 +22,7 @@ Verified 2026-10-28:
 
 ## CREOVA connection
 
-The live CREOVA site already links its VERSE brand navigation to `https://verse.creova.one/`. The subdomain currently needs its own Pages project and DNS activation; it does not need to replace or redirect `www.creova.one`.
+The live CREOVA site already links its VERSE brand navigation to `https://verse.creova.one/`. The subdomain is active on its own Pages project under the `creova.one` zone; it does not replace or redirect `www.creova.one`.
 
 ## Data boundary
 
