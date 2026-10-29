@@ -6,6 +6,8 @@ const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const css = await readFile(new URL('../styles.css', import.meta.url), 'utf8');
 const script = await readFile(new URL('../script.js', import.meta.url), 'utf8');
 const architecture = await readFile(new URL('../docs/brand/architecture.md', import.meta.url), 'utf8');
+const fieldNotes = await readFile(new URL('../field-notes.html', import.meta.url), 'utf8');
+const creatorBrief = await readFile(new URL('../creator-brief.html', import.meta.url), 'utf8');
 const { onRequestPost } = await import(new URL('../functions/api/interest.js', import.meta.url));
 
 test('preview states the incubating status without commerce', () => {
@@ -46,6 +48,8 @@ test('public build includes security and discovery metadata', async () => {
   assert.match(headers, /Permissions-Policy:/i);
   assert.match(robots, /Sitemap:\s*https:\/\/verse\.creova\.one\/sitemap\.xml/i);
   assert.match(sitemap, /<loc>https:\/\/verse\.creova\.one\/<\/loc>/i);
+  assert.match(sitemap, /field-notes\.html/i);
+  assert.match(sitemap, /creator-brief\.html/i);
 });
 
 test('brand architecture preserves the public evidence boundary', () => {
@@ -76,6 +80,30 @@ test('customer preview offers useful interactions and honest answers', () => {
   assert.match(script, /document\.execCommand\(['"]copy['"]\)/);
   assert.match(script, /navigator\.share/);
   assert.match(script, /AbortError/);
+});
+
+test('field notes and creator brief add substance without premature claims', () => {
+  assert.match(html, /href="\/field-notes\.html"/i);
+  assert.match(html, /href="\/creator-brief\.html"/i);
+  assert.match(fieldNotes, /Attention before announcement/i);
+  assert.match(fieldNotes, /They are not revenue, confirmed demand/i);
+  assert.match(creatorBrief, /not an open call or offer of work/i);
+  assert.match(creatorBrief, /scope, rights, fees, timeline, approvals, and exit conditions/i);
+  assert.match(creatorBrief, /not an application, selection, contract, or promise/i);
+  assert.doesNotMatch(`${fieldNotes}\n${creatorBrief}`, /apply now|submissions are open|guaranteed collaboration|buy now/i);
+});
+
+test('creator pathway can preselect collaboration interest', () => {
+  assert.match(creatorBrief, /\?intent=collaborate#interest/);
+  assert.match(script, /URLSearchParams/);
+  assert.match(script, /\['wear', 'collaborate', 'follow'\]/);
+});
+
+test('site exposes favicon and organization metadata', async () => {
+  const favicon = await readFile(new URL('../public/favicon.svg', import.meta.url), 'utf8');
+  assert.match(html, /rel="icon"[^>]+favicon\.svg/i);
+  assert.match(html, /itemscope itemtype="https:\/\/schema\.org\/Organization"/i);
+  assert.match(favicon, /<svg/i);
 });
 
 test('interest endpoint validates and stores a consented signal', async () => {

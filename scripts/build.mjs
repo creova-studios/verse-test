@@ -1,6 +1,6 @@
 import { cp, mkdir, rm } from 'node:fs/promises';
 
-const files = ['index.html', 'styles.css', 'script.js'];
+const files = ['index.html', 'field-notes.html', 'creator-brief.html', 'styles.css', 'script.js'];
 
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });

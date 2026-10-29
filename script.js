@@ -127,6 +127,12 @@ document.querySelector('[data-prompt-lab]')?.addEventListener('click', (event) =
 const interestForm = document.querySelector('[data-interest-form]');
 const formStatus = document.querySelector('[data-form-status]');
 
+const requestedIntent = new URLSearchParams(window.location.search).get('intent');
+if (['wear', 'collaborate', 'follow'].includes(requestedIntent)) {
+  const intentInput = document.querySelector(`input[name="intent"][value="${requestedIntent}"]`);
+  if (intentInput instanceof HTMLInputElement) intentInput.checked = true;
+}
+
 interestForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!(interestForm instanceof HTMLFormElement) || !interestForm.reportValidity()) return;
