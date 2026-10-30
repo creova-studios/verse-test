@@ -83,6 +83,20 @@ test('customer preview offers useful interactions and honest answers', () => {
   assert.match(script, /AbortError/);
 });
 
+test('studio signal rotates only public-safe content with customer controls', () => {
+  assert.match(html, /data-signal-deck[^>]+data-rotate-ms="120000"/i);
+  assert.match(html, /data-signal-next/i);
+  assert.match(html, /data-signal-pause[^>]+aria-pressed="false"/i);
+  assert.match(html, /Internal measurements, construction specifications, production stages, and factory information remain private/i);
+  assert.match(script, /window\.setTimeout/);
+  assert.match(script, /120000/);
+  assert.match(script, /prefers-reduced-motion/);
+  assert.match(script, /visibilitychange/);
+  assert.match(script, /shuffle/);
+  assert.match(script, /Interest stays an interest/i);
+  assert.doesNotMatch(script, /Tapered Cargo|Selvedge Trucker|FW 2026|Style No\.|fit sample/i);
+});
+
 test('field notes and creator brief add substance without premature claims', () => {
   assert.match(html, /href="\/field-notes"/i);
   assert.match(html, /href="\/creator-brief"/i);

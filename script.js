@@ -28,6 +28,146 @@ document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
 
+const signalDeck = document.querySelector('[data-signal-deck]');
+
+if (signalDeck) {
+  const signals = [
+    {
+      code: 'FORM / SIGNAL 01',
+      headline: 'Ease before excess.',
+      body: 'Begin with how a form rests, moves, and earns its place in an ordinary day.',
+      image: '/assets/long-sleeve-study.svg',
+      alt: 'Technical line study of a relaxed long sleeve garment',
+      href: '/field-notes#note-001',
+    },
+    {
+      code: 'WEATHER / SIGNAL 02',
+      headline: 'Shelter can stay light.',
+      body: 'A public study in protection, movement, and the quiet confidence of enough.',
+      image: '/assets/shell-study.svg',
+      alt: 'Technical line study of a high-neck shell garment',
+      href: '/field-notes#note-001',
+    },
+    {
+      code: 'RITUAL / SIGNAL 03',
+      headline: 'Folded. Carried. Kept.',
+      body: 'Everyday objects become meaningful through repetition, touch, and the lives around them.',
+      image: '/assets/object-study.svg',
+      alt: 'Technical line study of a square textile object',
+      href: '/field-notes#note-001',
+    },
+    {
+      code: 'AUTHORSHIP / SIGNAL 04',
+      headline: 'House sets the grammar.',
+      body: 'The planned in-house editions establish a language that can return without becoming a uniform.',
+      image: '/assets/long-sleeve-study.svg',
+      alt: 'Technical line study of a relaxed long sleeve garment',
+      href: '/field-notes#note-002',
+    },
+    {
+      code: 'COLLABORATION / SIGNAL 05',
+      headline: 'A guest changes the sentence.',
+      body: 'Future creator editions should keep authorship visible and establish clear terms before work begins.',
+      image: '/assets/shell-study.svg',
+      alt: 'Technical line study of a high-neck shell garment',
+      href: '/creator-brief',
+    },
+    {
+      code: 'EVIDENCE / SIGNAL 06',
+      headline: 'Interest stays an interest.',
+      body: 'A raised hand can guide what CREOVA shares next; it is not an order, reservation, or proof of demand.',
+      image: '/assets/object-study.svg',
+      alt: 'Technical line study of a square textile object',
+      href: '/field-notes#note-003',
+    },
+  ];
+
+  const rotateMs = Number(signalDeck.dataset.rotateMs) || 120000;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const image = signalDeck.querySelector('[data-signal-image]');
+  const code = signalDeck.querySelector('[data-signal-code]');
+  const headline = signalDeck.querySelector('[data-signal-headline]');
+  const body = signalDeck.querySelector('[data-signal-body]');
+  const link = signalDeck.querySelector('[data-signal-link]');
+  const position = signalDeck.querySelector('[data-signal-position]');
+  const status = signalDeck.querySelector('[data-signal-status]');
+  const nextButton = signalDeck.querySelector('[data-signal-next]');
+  const pauseButton = signalDeck.querySelector('[data-signal-pause]');
+  let currentSignal = 0;
+  let paused = reducedMotion;
+  let timer;
+  let queue = [];
+
+  const shuffle = (values) => {
+    const shuffled = [...values];
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+    }
+    return shuffled;
+  };
+
+  const refillQueue = () => {
+    queue = shuffle(signals.map((_, index) => index).filter((index) => index !== currentSignal));
+  };
+
+  const renderSignal = (index, { announce = false } = {}) => {
+    const signal = signals[index];
+    currentSignal = index;
+    if (image instanceof HTMLImageElement) {
+      image.src = signal.image;
+      image.alt = signal.alt;
+    }
+    if (code) code.textContent = signal.code;
+    if (headline) headline.textContent = signal.headline;
+    if (body) body.textContent = signal.body;
+    if (link instanceof HTMLAnchorElement) link.href = signal.href;
+    if (position) position.textContent = `Signal ${index + 1} of ${signals.length}`;
+    if (status) status.textContent = announce ? `${signal.code}: ${signal.headline}` : '';
+  };
+
+  const nextSignal = ({ announce = false } = {}) => {
+    if (!queue.length) refillQueue();
+    renderSignal(queue.shift(), { announce });
+  };
+
+  const clearRotation = () => {
+    window.clearTimeout(timer);
+  };
+
+  const scheduleRotation = () => {
+    clearRotation();
+    if (paused || document.hidden) return;
+    timer = window.setTimeout(() => {
+      nextSignal();
+      scheduleRotation();
+    }, rotateMs);
+  };
+
+  const renderPauseState = () => {
+    if (!(pauseButton instanceof HTMLButtonElement)) return;
+    pauseButton.setAttribute('aria-pressed', String(paused));
+    pauseButton.textContent = paused ? 'Start rotation' : 'Pause rotation';
+  };
+
+  nextButton?.addEventListener('click', () => {
+    nextSignal({ announce: true });
+    scheduleRotation();
+  });
+
+  pauseButton?.addEventListener('click', () => {
+    paused = !paused;
+    renderPauseState();
+    if (status) status.textContent = paused ? 'Studio signal rotation paused.' : 'Studio signal rotation started.';
+    scheduleRotation();
+  });
+
+  document.addEventListener('visibilitychange', scheduleRotation);
+  refillQueue();
+  renderPauseState();
+  scheduleRotation();
+}
+
 const promptState = {
   feeling: 'quiet',
   movement: 'fold',
