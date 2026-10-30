@@ -37,6 +37,7 @@ test('interaction styling respects keyboard and motion preferences', () => {
 test('mobile navigation supports keyboard dismissal', () => {
   assert.match(script, /event\.key\s*===\s*['"]Escape['"]/);
   assert.match(script, /menuButton\?\.focus\(\)/);
+  assert.match(css, /@media \(max-width:\s*31rem\)[\s\S]*?\.menu-button\s*\{[^}]*min-width:\s*6rem/i);
 });
 
 test('public build includes security and discovery metadata', async () => {

@@ -234,6 +234,7 @@ fieldset { min-width: 0; }
 }
 
 @media (max-width: 31rem) {
+  .menu-button { min-width: 6rem; gap: .75rem; }
   .footer-meta { flex-direction: column; }
   .choice-row { grid-template-columns: 1fr; }
   .prompt-actions { grid-template-columns: 1fr; }
