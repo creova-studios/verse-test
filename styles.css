@@ -93,21 +93,34 @@ fieldset { min-width: 0; }
 .signal-heading { display: grid; gap: 2rem; }
 .signal-heading h2 { margin: 1rem 0 0; font-family: var(--display); font-size: clamp(3rem, 7.5vw, 7rem); font-weight: 400; letter-spacing: -.045em; line-height: .9; }
 .signal-heading > p { max-width: 38rem; margin: 0; font-size: 1.05rem; }
-.signal-stage { display: grid; gap: 1px; margin-top: clamp(3rem, 7vw, 6rem); background: rgba(255,255,255,.28); border: 1px solid rgba(255,255,255,.28); }
-.signal-stage figure { display: grid; min-height: 28rem; margin: 0; padding: 2rem; color: var(--white); background: var(--gold); }
-.signal-stage img { align-self: center; width: min(100%, 28rem); max-height: 32rem; margin: auto; color: currentColor; }
-.signal-copy { display: flex; flex-direction: column; min-height: 28rem; padding: clamp(1.5rem, 4vw, 3rem); background: var(--oxblood); }
+.composition-desk { display: grid; margin-top: clamp(3rem, 7vw, 6rem); color: var(--oxblood); background: var(--paper); border: 1px solid rgba(255,255,255,.42); }
+.desk-canvas { display: grid; grid-template-rows: auto 1fr auto; min-height: 32rem; padding: clamp(1.25rem, 3vw, 2rem); background: #ede4c9; }
+.desk-label, .desk-caption, .desk-topline, .desk-data, .desk-footer { font-family: var(--mono); font-size: .63rem; letter-spacing: .09em; text-transform: uppercase; }
+.desk-label { margin: 0; }
+.desk-mark { align-self: center; justify-self: center; display: grid; justify-items: center; gap: 1rem; padding: 0; color: #19182b; background: transparent; border: 0; cursor: pointer; }
+.desk-mark img { width: clamp(9rem, 22vw, 14rem); height: auto; transition: transform 480ms var(--ease), filter 220ms ease-out; }
+.desk-mark span { padding-bottom: .35rem; border-bottom: 1px solid currentColor; font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; }
+.desk-mark:hover img { transform: rotate(-3deg) scale(.97); filter: contrast(1.08); }
+.desk-mark:active img { transform: rotate(3deg) scale(.92); }
+.desk-caption { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding-top: .75rem; border-top: 1px solid rgba(25,24,43,.28); }
+.desk-interface { display: flex; flex-direction: column; min-width: 0; min-height: 32rem; padding: clamp(1.25rem, 3vw, 2.5rem); color: var(--paper); background: var(--oxblood); border-top: 1px solid rgba(25,24,43,.28); }
+.desk-topline { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,.32); }
+.desk-topline p { margin: 0; }
 .signal-code { margin: 0; font-family: var(--mono); font-size: .67rem; letter-spacing: .1em; }
-.signal-copy h3 { max-width: 10ch; margin: auto 0 1.5rem; font-family: var(--accent); font-size: clamp(3rem, 6vw, 6rem); font-weight: 400; line-height: .9; }
-.signal-copy > p:not(.signal-code) { max-width: 32rem; }
-.signal-copy .text-action { align-self: flex-start; margin-top: 1.5rem; }
-.signal-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; min-height: 64px; border-bottom: 1px solid rgba(255,255,255,.45); }
-.signal-controls p { margin: 0; font-family: var(--mono); font-size: .67rem; letter-spacing: .08em; text-transform: uppercase; }
-.signal-controls > div { display: flex; flex-wrap: wrap; gap: .5rem; }
-.signal-controls button:not(.mark-action) { min-height: 44px; padding: .6rem .85rem; color: var(--white); background: transparent; border: 1px solid rgba(255,255,255,.55); cursor: pointer; font-size: .7rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
-.signal-controls button:not(.mark-action):hover, .signal-controls button[aria-pressed="true"] { color: var(--oxblood); background: var(--paper); }
-.signal-controls .mark-action { color: var(--white); border-color: rgba(255,255,255,.55); }
-.signal-controls .mark-action:hover { color: var(--oxblood); background: var(--paper); }
+.desk-current { display: grid; gap: 1.5rem; flex: 1; padding: clamp(2rem, 5vw, 4rem) 0; }
+.desk-copy { display: flex; flex-direction: column; min-width: 0; }
+.desk-copy h3 { max-width: 9ch; margin: 0 0 1.5rem; font-family: var(--accent); font-size: clamp(3rem, 6vw, 6rem); font-weight: 400; line-height: .86; }
+.desk-copy > p { max-width: 32rem; }
+.desk-copy .text-action { align-self: flex-start; margin-top: auto; }
+.desk-current figure { display: grid; align-items: center; min-width: 0; margin: 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.2); }
+.desk-current figure img { width: min(100%, 17rem); max-height: 20rem; margin: auto; filter: invert(1) sepia(.12); }
+.desk-data { margin: 0; border-top: 1px solid rgba(255,255,255,.32); }
+.desk-data div { display: grid; grid-template-columns: minmax(6rem, .8fr) 1.2fr; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid rgba(255,255,255,.2); }
+.desk-data dt, .desk-data dd { margin: 0; }
+.desk-data dd { color: var(--sand); }
+.desk-footer { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding-top: 1rem; }
+.desk-footer button { min-height: 44px; padding: .55rem .8rem; color: var(--paper); background: transparent; border: 1px solid rgba(255,255,255,.45); cursor: pointer; font-family: var(--mono); font-size: .63rem; letter-spacing: .08em; text-transform: uppercase; }
+.desk-footer button:hover, .desk-footer button[aria-pressed="true"] { color: var(--oxblood); background: var(--paper); }
 
 .field-notes-preview { background: var(--paper); }
 .field-note-grid { display: grid; gap: 1px; margin-top: clamp(3rem, 7vw, 6rem); background: var(--rule); border: 1px solid var(--rule); }
@@ -225,7 +238,11 @@ fieldset { min-width: 0; }
   .study-tile img { width: min(31vw, 35rem); }
   .signal-heading { grid-template-columns: 1fr 1fr; }
   .signal-heading > p { justify-self: end; }
-  .signal-stage { grid-template-columns: 1fr 1fr; }
+  .composition-desk { grid-template-columns: 5fr 7fr; min-height: 46rem; }
+  .desk-canvas, .desk-interface { min-height: 46rem; }
+  .desk-interface { border-top: 0; border-left: 1px solid rgba(25,24,43,.28); }
+  .desk-current { grid-template-columns: minmax(0, 1.15fr) minmax(9rem, .85fr); }
+  .desk-current figure { padding-top: 0; border-top: 0; border-left: 1px solid rgba(255,255,255,.2); }
   .prompt-lab { grid-template-columns: 1fr 1fr; }
   .prompt-workbench { border-top: 0; }
   .interest-section { grid-template-columns: 1.1fr .9fr; }

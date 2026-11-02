@@ -92,8 +92,10 @@ test('customer preview offers useful interactions and honest answers', () => {
 test('studio signal rotates only public-safe content with customer controls', () => {
   assert.match(html, /data-signal-deck[^>]+data-rotate-ms="120000"/i);
   assert.match(html, /data-signal-next/i);
-  assert.match(html, /class="mark-action mark-action-signal"[^>]+data-signal-next/i);
-  assert.match(html, /Shuffle[\s\S]*Studio signal/i);
+  assert.match(html, /class="composition-desk"[^>]+data-signal-stage/i);
+  assert.match(html, /class="desk-mark"[^>]+data-signal-next/i);
+  assert.match(html, /Press the mark to reshuffle/i);
+  assert.match(html, /State[\s\S]*In development[\s\S]*Authorship[\s\S]*House \+ future guests[\s\S]*Availability[\s\S]*Nothing for sale/i);
   assert.match(html, /data-signal-pause[^>]+aria-pressed="false"/i);
   assert.match(html, /Internal measurements, construction specifications, production stages, and factory information remain private/i);
   assert.match(script, /window\.setTimeout/);
@@ -133,6 +135,7 @@ test('local preview resolves the same clean editorial URLs as Cloudflare', () =>
 test('site exposes favicon and organization metadata', async () => {
   const favicon = await readFile(new URL('../public/favicon.svg', import.meta.url), 'utf8');
   const markOnInk = await readFile(new URL('../assets/verse-mark-on-ink.png', import.meta.url));
+  const markOnPaper = await readFile(new URL('../assets/verse-mark-on-paper.png', import.meta.url));
   assert.match(html, /rel="icon"[^>]+favicon\.svg/i);
   assert.match(html, /rel="icon"[^>]+verse-mark-on-ink\.png/i);
   assert.match(html, /rel="apple-touch-icon"[^>]+verse-mark-on-ink\.png/i);
@@ -140,6 +143,7 @@ test('site exposes favicon and organization metadata', async () => {
   assert.match(html, /itemscope itemtype="https:\/\/schema\.org\/Organization"/i);
   assert.match(favicon, /<svg/i);
   assert.ok(markOnInk.byteLength > 1000);
+  assert.ok(markOnPaper.byteLength > 1000);
 });
 
 test('interest endpoint validates and stores a consented signal', async () => {
