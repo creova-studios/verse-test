@@ -34,9 +34,7 @@ fieldset { min-width: 0; }
 .creova-bar a { font-weight: 600; }
 
 .site-header { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 1rem; width: min(100%, var(--max)); min-height: 5rem; margin-inline: auto; padding: 1.15rem var(--gutter); background: rgba(241, 236, 228, .95); border-bottom: 1px solid var(--rule); backdrop-filter: blur(12px); }
-.brand-lockup { display: inline-flex; align-items: center; width: max-content; text-decoration: none; }
-.brand-mark { width: 2.5rem; height: 2.5rem; margin-right: .75rem; border: 1px solid var(--rule); object-fit: cover; }
-.brand-name { display: inline-flex; align-items: flex-start; }
+.brand-lockup { display: inline-flex; align-items: flex-start; width: max-content; text-decoration: none; }
 .wordmark { font-family: var(--display); font-size: 1.45rem; font-weight: 700; letter-spacing: .14em; line-height: .9; }
 .endorsement { width: 5.5rem; margin: .05rem 0 0 .65rem; font-family: var(--mono); font-size: .62rem; line-height: 1.18; letter-spacing: .1em; }
 .menu-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-width: 8rem; min-height: 44px; padding: 0; color: var(--oxblood); background: transparent; border: 0; border-bottom: 1px solid var(--oxblood); cursor: pointer; }
@@ -187,10 +185,6 @@ fieldset { min-width: 0; }
 .footer-links a { min-height: 44px; display: inline-flex; align-items: center; font-size: .72rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
 
 .site-footer { display: grid; gap: 3rem; width: min(100%, var(--max)); margin-inline: auto; padding: 3rem var(--gutter) 2rem; background: var(--paper); }
-.footer-identity { display: grid; grid-template-columns: minmax(0, 1fr) clamp(7.5rem, 26vw, 15rem); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; }
-.footer-mark { margin: 0; }
-.footer-mark img { width: 100%; height: auto; border: 1px solid var(--rule); }
-.footer-mark figcaption { display: flex; justify-content: space-between; gap: 1rem; padding-top: .65rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; }
 .brand-lockup-footer .wordmark { font-size: clamp(3.7rem, 15vw, 10rem); letter-spacing: -.01em; }
 .brand-lockup-footer .endorsement { margin-top: .5rem; }
 .site-footer > p { max-width: 22rem; margin: 0; }
@@ -231,7 +225,7 @@ fieldset { min-width: 0; }
   .field-note-body, .brief-grid, .brief-copy { justify-self: end; width: 100%; }
   .brief-grid { grid-template-columns: 1fr 1fr; }
   .site-footer { grid-template-columns: 1fr 1fr; align-items: end; }
-  .footer-identity, .footer-meta { grid-column: 1 / -1; }
+  .brand-lockup-footer, .footer-meta { grid-column: 1 / -1; }
   .footer-links { justify-self: end; }
 }
 
@@ -241,12 +235,8 @@ fieldset { min-width: 0; }
 
 @media (max-width: 31rem) {
   .menu-button { min-width: 6rem; gap: .75rem; }
-  .brand-mark { width: 2.1rem; height: 2.1rem; margin-right: .55rem; }
-  .site-header .endorsement { display: none; }
   .editorial-hero h1 { font-size: 3.25rem; overflow-wrap: anywhere; }
   .field-note h2, .brief-section h2, .editorial-cta h2 { font-size: 2.5rem; overflow-wrap: anywhere; }
-  .footer-identity { grid-template-columns: 1fr; }
-  .footer-mark { width: min(58vw, 12rem); margin-left: auto; }
   .footer-meta { flex-direction: column; }
   .choice-row { grid-template-columns: 1fr; }
   .prompt-actions { grid-template-columns: 1fr; }
