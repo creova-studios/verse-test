@@ -186,6 +186,12 @@ const movementWords = {
   hold: 'hold',
 };
 
+const promptOptions = {
+  feeling: ['quiet', 'bold', 'tender'],
+  movement: ['fold', 'drift', 'hold'],
+  material: ['cotton', 'metal', 'paper'],
+};
+
 const renderPrompt = () => {
   const line = promptLines[promptState.feeling]
     .replace('{movement}', movementWords[promptState.movement])
@@ -196,11 +202,27 @@ const renderPrompt = () => {
   for (const [name, value] of Object.entries(promptState)) {
     const hiddenInput = document.querySelector(`input[name="${name}"]`);
     if (hiddenInput) hiddenInput.value = value;
+    document.querySelectorAll(`button[data-choice="${name}"]`).forEach((choiceButton) => {
+      choiceButton.setAttribute('aria-pressed', String(choiceButton.dataset.value === value));
+    });
   }
 
   const actionStatus = document.querySelector('[data-prompt-action-status]');
   if (actionStatus) actionStatus.textContent = '';
 };
+
+document.querySelector('[data-randomize-verse]')?.addEventListener('click', () => {
+  const previousVerse = JSON.stringify(promptState);
+  do {
+    for (const [name, values] of Object.entries(promptOptions)) {
+      promptState[name] = values[Math.floor(Math.random() * values.length)];
+    }
+  } while (JSON.stringify(promptState) === previousVerse);
+
+  renderPrompt();
+  const actionStatus = document.querySelector('[data-prompt-action-status]');
+  if (actionStatus) actionStatus.textContent = 'A new verse has been composed.';
+});
 
 const getVerseLine = () => document.querySelector('[data-prompt-output] strong')?.textContent?.trim() || 'A verse in progress.';
 const getVerseText = () => `${getVerseLine()} — VERSE, a CREOVA imprint · https://verse.creova.one`;

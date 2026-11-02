@@ -83,11 +83,17 @@ test('customer preview offers useful interactions and honest answers', () => {
   assert.match(script, /document\.execCommand\(['"]copy['"]\)/);
   assert.match(script, /navigator\.share/);
   assert.match(script, /AbortError/);
+  assert.match(html, /data-randomize-verse/i);
+  assert.match(html, /Surprise me/i);
+  assert.match(script, /promptOptions/);
+  assert.match(script, /A new verse has been composed/i);
 });
 
 test('studio signal rotates only public-safe content with customer controls', () => {
   assert.match(html, /data-signal-deck[^>]+data-rotate-ms="120000"/i);
   assert.match(html, /data-signal-next/i);
+  assert.match(html, /class="mark-action mark-action-signal"[^>]+data-signal-next/i);
+  assert.match(html, /Shuffle[\s\S]*Studio signal/i);
   assert.match(html, /data-signal-pause[^>]+aria-pressed="false"/i);
   assert.match(html, /Internal measurements, construction specifications, production stages, and factory information remain private/i);
   assert.match(script, /window\.setTimeout/);
