@@ -38,6 +38,8 @@ test('mobile navigation supports keyboard dismissal', () => {
   assert.match(script, /event\.key\s*===\s*['"]Escape['"]/);
   assert.match(script, /menuButton\?\.focus\(\)/);
   assert.match(css, /@media \(max-width:\s*31rem\)[\s\S]*?\.menu-button\s*\{[^}]*min-width:\s*6rem/i);
+  assert.match(css, /@media \(max-width:\s*31rem\)[\s\S]*?\.site-header \.endorsement\s*\{[^}]*display:\s*none/i);
+  assert.match(css, /@media \(max-width:\s*31rem\)[\s\S]*?\.editorial-hero h1\s*\{[^}]*overflow-wrap:\s*anywhere/i);
 });
 
 test('public build includes security and discovery metadata', async () => {
@@ -106,6 +108,10 @@ test('field notes and creator brief add substance without premature claims', () 
   assert.match(creatorBrief, /not an open call or offer of work/i);
   assert.match(creatorBrief, /scope, rights, fees, timeline, approvals, and exit conditions/i);
   assert.match(creatorBrief, /not an application, selection, contract, or promise/i);
+  assert.match(fieldNotes, /class="brand-mark"[^>]+verse-mark-on-paper\.png/i);
+  assert.match(creatorBrief, /class="brand-mark"[^>]+verse-mark-on-paper\.png/i);
+  assert.match(fieldNotes, /class="footer-mark"[\s\S]+verse-mark-on-ink\.png/i);
+  assert.match(creatorBrief, /class="footer-mark"[\s\S]+verse-mark-on-ink\.png/i);
   assert.doesNotMatch(`${fieldNotes}\n${creatorBrief}`, /apply now|submissions are open|guaranteed collaboration|buy now/i);
 });
 
@@ -123,9 +129,18 @@ test('local preview resolves the same clean editorial URLs as Cloudflare', () =>
 
 test('site exposes favicon and organization metadata', async () => {
   const favicon = await readFile(new URL('../public/favicon.svg', import.meta.url), 'utf8');
+  const markOnPaper = await readFile(new URL('../assets/verse-mark-on-paper.png', import.meta.url));
+  const markOnInk = await readFile(new URL('../assets/verse-mark-on-ink.png', import.meta.url));
   assert.match(html, /rel="icon"[^>]+favicon\.svg/i);
+  assert.match(html, /rel="icon"[^>]+verse-mark-on-ink\.png/i);
+  assert.match(html, /rel="apple-touch-icon"[^>]+verse-mark-on-ink\.png/i);
+  assert.match(html, /class="brand-mark"[^>]+verse-mark-on-paper\.png/i);
+  assert.match(html, /class="footer-mark"[\s\S]+verse-mark-on-ink\.png/i);
+  assert.match(css, /\.footer-mark img\s*\{[^}]*width:\s*100%;[^}]*height:\s*auto/i);
   assert.match(html, /itemscope itemtype="https:\/\/schema\.org\/Organization"/i);
   assert.match(favicon, /<svg/i);
+  assert.ok(markOnPaper.byteLength > 1000);
+  assert.ok(markOnInk.byteLength > 1000);
 });
 
 test('interest endpoint validates and stores a consented signal', async () => {
