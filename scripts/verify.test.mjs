@@ -44,6 +44,8 @@ test('opening sequence is non-blocking, palette-led, and motion-safe', () => {
   assert.match(css, /@keyframes intro-tag-sway/i);
   assert.match(script, /sessionStorage\.getItem\(['"]verse-intro-seen['"]\)/i);
   assert.match(script, /prefers-reduced-motion:\s*reduce/i);
+  assert.match(script, /data-leaving['"],\s*['"]['"]\),\s*3200/i);
+  assert.match(script, /},\s*4000\);/i);
 });
 
 test('interactive compositions retain alignment at narrow and tablet widths', () => {
