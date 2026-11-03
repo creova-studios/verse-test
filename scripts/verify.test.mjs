@@ -34,11 +34,27 @@ test('interaction styling respects keyboard and motion preferences', () => {
   assert.match(css, /min-height:\s*44px/);
 });
 
+test('opening sequence is non-blocking, palette-led, and motion-safe', () => {
+  assert.match(html, /data-site-intro[^>]+hidden[^>]+aria-hidden="true"/i);
+  assert.match(html, /intro-panel-left[\s\S]*A CREOVA imprint/i);
+  assert.match(html, /intro-panel-right[\s\S]*In development/i);
+  assert.match(css, /\.intro-panel-left[^}]+var\(--oxblood\)/i);
+  assert.match(css, /\.intro-panel-right[^}]+var\(--paper\)/i);
+  assert.match(script, /sessionStorage\.getItem\(['"]verse-intro-seen['"]\)/i);
+  assert.match(script, /prefers-reduced-motion:\s*reduce/i);
+});
+
+test('interactive compositions retain alignment at narrow and tablet widths', () => {
+  assert.match(css, /\.mark-action\s*\{[^}]*grid-template-columns:\s*3\.25rem minmax\(0, 1fr\)/i);
+  assert.match(css, /@media \(min-width:\s*64rem\)[\s\S]*?\.composition-desk\s*\{[^}]*grid-template-columns:\s*5fr 7fr/i);
+  assert.doesNotMatch(css, /@media \(max-width:\s*31rem\)[\s\S]*?\.choice-row\s*\{[^}]*grid-template-columns:\s*1fr/i);
+});
+
 test('mobile navigation supports keyboard dismissal', () => {
   assert.match(script, /event\.key\s*===\s*['"]Escape['"]/);
   assert.match(script, /menuButton\?\.focus\(\)/);
   assert.match(css, /@media \(max-width:\s*31rem\)[\s\S]*?\.menu-button\s*\{[^}]*min-width:\s*6rem/i);
-  assert.match(css, /@media \(max-width:\s*31rem\)[\s\S]*?\.editorial-hero h1\s*\{[^}]*overflow-wrap:\s*anywhere/i);
+  assert.match(css, /@media \(max-width:\s*31rem\)[\s\S]*?\.editorial-hero h1\s*\{[^}]*font-size:\s*clamp\(2\.75rem, 13\.2vw, 3\.25rem\)[^}]*overflow-wrap:\s*normal/i);
 });
 
 test('public build includes security and discovery metadata', async () => {

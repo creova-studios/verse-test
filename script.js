@@ -1,3 +1,29 @@
+const siteIntro = document.querySelector('[data-site-intro]');
+const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (siteIntro && !reducedMotionPreference) {
+  let introSeen = false;
+  try {
+    introSeen = window.sessionStorage.getItem('verse-intro-seen') === 'true';
+  } catch {
+    introSeen = false;
+  }
+
+  if (!introSeen) {
+    siteIntro.hidden = false;
+    window.setTimeout(() => siteIntro.setAttribute('data-leaving', ''), 820);
+    window.setTimeout(() => {
+      siteIntro.hidden = true;
+      siteIntro.removeAttribute('data-leaving');
+      try {
+        window.sessionStorage.setItem('verse-intro-seen', 'true');
+      } catch {
+        // The intro remains optional when storage is unavailable.
+      }
+    }, 1680);
+  }
+}
+
 const menuButton = document.querySelector('.menu-button');
 const navigation = document.querySelector('#site-nav');
 
