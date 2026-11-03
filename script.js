@@ -11,7 +11,7 @@ if (siteIntro && !reducedMotionPreference) {
 
   if (!introSeen) {
     siteIntro.hidden = false;
-    window.setTimeout(() => siteIntro.setAttribute('data-leaving', ''), 820);
+    window.setTimeout(() => siteIntro.setAttribute('data-leaving', ''), 1120);
     window.setTimeout(() => {
       siteIntro.hidden = true;
       siteIntro.removeAttribute('data-leaving');
@@ -20,7 +20,7 @@ if (siteIntro && !reducedMotionPreference) {
       } catch {
         // The intro remains optional when storage is unavailable.
       }
-    }, 1680);
+    }, 1920);
   }
 }
 

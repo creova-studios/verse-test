@@ -38,8 +38,10 @@ test('opening sequence is non-blocking, palette-led, and motion-safe', () => {
   assert.match(html, /data-site-intro[^>]+hidden[^>]+aria-hidden="true"/i);
   assert.match(html, /intro-panel-left[\s\S]*A CREOVA imprint/i);
   assert.match(html, /intro-panel-right[\s\S]*In development/i);
+  assert.match(html, /intro-tag-hanger[\s\S]*intro-cloth-tag[\s\S]*Field tag \/ 001/i);
   assert.match(css, /\.intro-panel-left[^}]+var\(--oxblood\)/i);
   assert.match(css, /\.intro-panel-right[^}]+var\(--paper\)/i);
+  assert.match(css, /@keyframes intro-tag-sway/i);
   assert.match(script, /sessionStorage\.getItem\(['"]verse-intro-seen['"]\)/i);
   assert.match(script, /prefers-reduced-motion:\s*reduce/i);
 });
