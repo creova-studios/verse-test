@@ -26,12 +26,24 @@ test('page has semantic structure and accessible navigation', () => {
   assert.match(html, /aria-controls="site-nav"/);
   assert.match(html, /<h1[\s>]/i);
   assert.match(html, /<title>[^<]+<\/title>/i);
+  assert.doesNotMatch(`${html}\n${fieldNotes}\n${creatorBrief}`, /class="brand-lockup"[^>]+aria-label/i);
+  assert.doesNotMatch(html, /class="desk-mark"[^>]+aria-label/i);
 });
 
 test('interaction styling respects keyboard and motion preferences', () => {
   assert.match(css, /:focus-visible/);
+  assert.match(css, /--focus-color/);
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /min-height:\s*44px/);
+});
+
+test('gold surfaces use AA contrast ink and media reserve intrinsic space', () => {
+  assert.match(css, /--oxblood-ink:\s*#160708/i);
+  assert.match(css, /\.signal-section[^}]+color:\s*var\(--oxblood-ink\)/i);
+  assert.match(css, /\.interest-section[^}]+color:\s*var\(--oxblood-ink\)/i);
+  assert.match(css, /\.editorial-cta[^}]+color:\s*var\(--oxblood-ink\)/i);
+  assert.doesNotMatch(css, /\.study-gold\s*\{[^}]+color:\s*var\(--white\)/i);
+  assert.equal((html.match(/<img[^>]+(?:long-sleeve|shell|object)-study\.svg[^>]+width="760"[^>]+height="980"/gi) || []).length, 5);
 });
 
 test('opening sequence is non-blocking, palette-led, and motion-safe', () => {
@@ -149,6 +161,7 @@ test('creator pathway can preselect collaboration interest', () => {
 test('local preview resolves the same clean editorial URLs as Cloudflare', () => {
   assert.match(devServer, /extname\(relativePath\)/);
   assert.match(devServer, /`\$\{relativePath\}\.html`/);
+  assert.match(devServer, /join\(root, 'public', requestedPath\)/);
   assert.doesNotMatch(`${html}\n${fieldNotes}\n${creatorBrief}`, /href="[^"]+\.html/i);
 });
 

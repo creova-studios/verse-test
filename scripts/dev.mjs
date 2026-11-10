@@ -15,6 +15,7 @@ const types = new Map([
   ['.html', 'text/html; charset=utf-8'],
   ['.css', 'text/css; charset=utf-8'],
   ['.js', 'text/javascript; charset=utf-8'],
+  ['.png', 'image/png'],
   ['.svg', 'image/svg+xml'],
   ['.json', 'application/json; charset=utf-8'],
 ]);
@@ -25,15 +26,26 @@ const server = createServer(async (request, response) => {
     const pathname = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname);
     const relativePath = normalize(pathname).replace(/^[/\\]+/, '');
     const requestedPath = extname(relativePath) ? relativePath : `${relativePath}.html`;
-    const filePath = join(root, requestedPath);
+    const candidatePaths = [join(root, requestedPath), join(root, 'public', requestedPath)];
 
-    if (!filePath.startsWith(`${root}/`)) {
+    if (candidatePaths.some((candidatePath) => !candidatePath.startsWith(`${root}/`))) {
       response.writeHead(403).end('Forbidden');
       return;
     }
 
-    const fileStat = await stat(filePath);
-    if (!fileStat.isFile()) throw new Error('Not a file');
+    let filePath;
+    for (const candidatePath of candidatePaths) {
+      try {
+        const fileStat = await stat(candidatePath);
+        if (fileStat.isFile()) {
+          filePath = candidatePath;
+          break;
+        }
+      } catch {
+        // Continue to the public asset fallback.
+      }
+    }
+    if (!filePath) throw new Error('Not a file');
     const body = await readFile(filePath);
     response.writeHead(200, {
       'Content-Type': types.get(extname(filePath)) ?? 'application/octet-stream',
