@@ -121,6 +121,22 @@ test('customer preview offers useful interactions and honest answers', () => {
   assert.match(script, /A new verse has been composed/i);
 });
 
+test('living verse provides controlled scroll storytelling with a reduced-motion fallback', () => {
+  assert.match(html, /data-living-verse/i);
+  assert.match(html, /Quiet on the shoulder/i);
+  assert.match(html, /Weather changes the line/i);
+  assert.match(html, /Another hand leaves a mark/i);
+  assert.match(html, /Fold it close; carry the day/i);
+  assert.match(html, /data-verse-replay/i);
+  assert.match(script, /IntersectionObserver/);
+  assert.match(script, /prefers-reduced-motion:\s*reduce/i);
+  assert.match(script, /requestAnimationFrame/);
+  assert.doesNotMatch(script, /setInterval/);
+  assert.match(css, /\.verse-stage\s*\{[^}]*overflow:\s*hidden/i);
+  assert.doesNotMatch(css, /\.verse-line\s*\{[^}]*opacity:/i);
+  assert.match(css, /@media \(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.verse-stage figcaption button\s*\{[^}]*display:\s*none/i);
+});
+
 test('studio signal rotates only public-safe content with customer controls', () => {
   assert.match(html, /data-signal-deck[^>]+data-rotate-ms="120000"/i);
   assert.match(html, /data-signal-next/i);

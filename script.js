@@ -54,6 +54,55 @@ document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
 
+const livingVerse = document.querySelector('[data-living-verse]');
+
+if (livingVerse) {
+  const stage = livingVerse.querySelector('[data-verse-stage]');
+  const lines = [...livingVerse.querySelectorAll('[data-verse-scene]')];
+  const position = livingVerse.querySelector('[data-verse-position]');
+  const caption = livingVerse.querySelector('[data-verse-caption]');
+  const replayButton = livingVerse.querySelector('[data-verse-replay]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sceneCaptions = [
+    'Overshirt settles / attention before display',
+    'Weather shell arrives / movement meets shelter',
+    'Guest mark appears / authorship stays visible',
+    'Textile folds / carried into the day',
+  ];
+  let activeScene = 0;
+
+  const renderScene = (index, { replay = false } = {}) => {
+    if (!(stage instanceof HTMLElement) || !lines[index]) return;
+    activeScene = index;
+    const applyScene = () => {
+      stage.dataset.scene = String(index);
+      lines.forEach((line, lineIndex) => line.toggleAttribute('data-active', lineIndex === index));
+      if (position) position.textContent = `${String(index + 1).padStart(2, '0')} / 04`;
+      if (caption) caption.textContent = sceneCaptions[index];
+    };
+
+    if (replay && !reducedMotion) {
+      stage.removeAttribute('data-scene');
+      window.requestAnimationFrame(() => window.requestAnimationFrame(applyScene));
+      return;
+    }
+    applyScene();
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      const visibleEntry = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+      if (!visibleEntry) return;
+      renderScene(lines.indexOf(visibleEntry.target));
+    }, { rootMargin: '-20% 0px -35%', threshold: [0.2, 0.5, 0.8] });
+    lines.forEach((line) => observer.observe(line));
+  }
+
+  replayButton?.addEventListener('click', () => renderScene(activeScene, { replay: true }));
+}
+
 const signalDeck = document.querySelector('[data-signal-deck]');
 
 if (signalDeck) {

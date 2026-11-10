@@ -88,7 +88,7 @@ fieldset { min-width: 0; }
 .hero-status { display: grid; align-self: end; margin-top: 2.5rem; border-top: 1px solid var(--oxblood); }
 .hero-status span { min-height: 44px; padding: .8rem 0; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: .67rem; letter-spacing: .08em; text-transform: uppercase; }
 
-.manifesto, .edition-model, .signal-section, .field-notes-preview, .prompt-lab, .interest-section, .questions-section { width: min(100%, var(--max)); margin-inline: auto; padding: clamp(5rem, 11vw, 10rem) var(--gutter); }
+.manifesto, .edition-model, .signal-section, .field-notes-preview, .living-verse, .prompt-lab, .interest-section, .questions-section { width: min(100%, var(--max)); margin-inline: auto; padding: clamp(5rem, 11vw, 10rem) var(--gutter); }
 .manifesto { border-top: 1px solid var(--rule); }
 .manifesto-grid, .section-heading, .interest-section { display: grid; gap: 2.5rem; }
 .manifesto-grid { margin-top: 2rem; }
@@ -155,6 +155,50 @@ fieldset { min-width: 0; }
 .field-note-grid strong { display: block; margin-top: 8rem; font-family: var(--accent); font-size: clamp(2rem, 3.5vw, 3.6rem); font-weight: 400; line-height: .95; }
 .field-note-grid p { margin: 1.25rem 0 0; color: var(--ink-muted); }
 .field-notes-action { margin: 2rem 0 0; text-align: right; }
+
+.living-verse { color: var(--paper); background: var(--oxblood); border-top: 1px solid rgba(255,255,255,.2); }
+.living-verse-heading { display: grid; gap: 1.5rem; }
+.living-verse-heading h2 { max-width: 10ch; margin: 0; font-family: var(--display); font-size: clamp(3.2rem, 8vw, 7.5rem); font-weight: 400; letter-spacing: -.05em; line-height: .86; }
+.living-verse-heading > p:last-child { max-width: 39rem; margin: 0; color: var(--sand); font-size: 1.05rem; }
+.living-verse-grid { display: grid; gap: 3rem; margin-top: clamp(3rem, 7vw, 6rem); }
+.verse-stage { position: relative; align-self: start; margin: 0; color: var(--oxblood); background: var(--paper); border: 1px solid rgba(255,255,255,.35); overflow: hidden; }
+.verse-stage-topline, .verse-stage figcaption { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 48px; padding: .75rem 1rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; }
+.verse-stage-topline { border-bottom: 1px solid var(--rule); }
+.verse-stage figcaption { border-top: 1px solid var(--rule); }
+.verse-stage figcaption > span { max-width: 24rem; }
+.verse-stage figcaption button { min-height: 38px; padding: .3rem 0; color: inherit; background: transparent; border: 0; border-bottom: 1px solid currentColor; cursor: pointer; font-family: inherit; font-size: inherit; letter-spacing: inherit; text-transform: inherit; }
+.verse-stage svg { display: block; width: 100%; height: auto; background: linear-gradient(90deg, transparent 49.9%, rgba(45,16,17,.1) 50%, transparent 50.1%); }
+.verse-stage svg path, .verse-stage svg rect { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.verse-stage .drawing-field path { opacity: .24; stroke-width: 1.4; stroke-dasharray: 4 11; }
+.verse-stage .body-fill { fill: rgba(205,191,174,.3); }
+.verse-stage .stitch { stroke-width: 1.4; stroke-dasharray: 4 7; }
+.verse-stage .garment { transform-box: fill-box; transform-origin: 50% 10%; }
+.verse-stage .garment-shell, .verse-stage .guest-hand, .verse-stage .guest-mark, .verse-stage .carried-textile, .verse-stage .wind-lines { opacity: 0; }
+.verse-stage[data-scene="0"] .garment-overshirt { animation: garment-settle 850ms var(--ease) both; }
+.verse-stage[data-scene="1"] .garment-overshirt { opacity: .25; }
+.verse-stage[data-scene="1"] .garment-shell { animation: shell-arrive 900ms var(--ease) both; }
+.verse-stage[data-scene="1"] .wind-lines { animation: wind-pass 1200ms ease-out both; }
+.verse-stage[data-scene="2"] .garment-shell { opacity: 1; }
+.verse-stage[data-scene="2"] .guest-hand { animation: guest-hand-in 850ms var(--ease) both; }
+.verse-stage[data-scene="2"] .guest-mark { animation: mark-stitch 950ms ease-out 320ms both; }
+.verse-stage[data-scene="3"] .garment-overshirt { opacity: .18; }
+.verse-stage[data-scene="3"] .carried-textile { animation: textile-fold 900ms var(--ease) both; }
+.verse-stage[data-scene="3"] .character { animation: carry-day 1100ms var(--ease) both; }
+.verse-lines { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.2); }
+.verse-line { min-height: 20rem; padding: clamp(1.5rem, 4vw, 3rem); color: var(--sand); background: var(--oxblood); transition: color 480ms var(--ease), background 480ms var(--ease); }
+.verse-line[data-active] { color: var(--paper); background: var(--oxblood-soft); }
+.verse-line > span { font-family: var(--mono); font-size: .75rem; letter-spacing: .09em; }
+.verse-line blockquote { max-width: 11ch; margin: 5rem 0 1.25rem; font-family: var(--accent); font-size: clamp(2.8rem, 5vw, 4.75rem); line-height: .92; }
+.verse-line p { max-width: 30rem; margin: 0; }
+.verse-motion-note { max-width: 46rem; margin: 2rem 0 0; color: var(--sand); font-size: .78rem; }
+
+@keyframes garment-settle { from { opacity: 0; transform: translateY(-34px) rotate(-2deg); } 70% { transform: translateY(5px) rotate(1deg); } to { opacity: 1; transform: none; } }
+@keyframes shell-arrive { from { opacity: 0; transform: translateX(-44px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+@keyframes wind-pass { 0% { opacity: 0; transform: translateX(-45px); } 30% { opacity: .7; } 100% { opacity: 0; transform: translateX(55px); } }
+@keyframes guest-hand-in { from { opacity: 0; transform: translateX(70px); } to { opacity: 1; transform: none; } }
+@keyframes mark-stitch { from { opacity: 0; stroke-dasharray: 1 14; } to { opacity: 1; stroke-dasharray: 4 7; } }
+@keyframes textile-fold { from { opacity: 0; transform: translate(45px, -30px) rotate(18deg); } to { opacity: 1; transform: none; } }
+@keyframes carry-day { from { transform: translateX(-22px); } to { transform: translateX(18px); } }
 
 .prompt-lab { display: grid; gap: 3rem; background: var(--paper); }
 .prompt-intro > p:not(.section-label) { max-width: 36rem; font-size: 1.1rem; }
@@ -264,6 +308,9 @@ fieldset { min-width: 0; }
   .manifesto-copy { justify-self: end; }
   .edition-grid { grid-template-columns: 1fr 1fr; }
   .field-note-grid { grid-template-columns: repeat(3, 1fr); }
+  .living-verse-heading { grid-template-columns: 1fr 1fr; }
+  .living-verse-heading .section-label { grid-column: 1 / -1; }
+  .living-verse-heading > p:last-child { align-self: end; justify-self: end; }
   .study-strip { grid-template-columns: repeat(3, 1fr); }
   .study-tile { min-height: 60rem; padding-inline: 2rem; border-left: 1px solid currentColor; }
   .study-tile img { width: min(31vw, 35rem); }
@@ -288,10 +335,12 @@ fieldset { min-width: 0; }
   .desk-interface { border-top: 0; border-left: 1px solid var(--rule); }
   .desk-current { grid-template-columns: minmax(0, 1.15fr) minmax(9rem, .85fr); }
   .desk-current figure { padding-top: 0; border-top: 0; border-left: 1px solid rgba(255,255,255,.2); }
+  .living-verse-grid { grid-template-columns: minmax(0, 1.1fr) minmax(24rem, .9fr); align-items: start; }
+  .verse-stage { position: sticky; top: 6rem; }
 }
 
 @media (min-width: 90rem) {
-  .site-header, .hero, .manifesto, .edition-model, .signal-section, .field-notes-preview, .prompt-lab, .interest-section, .questions-section, .editorial-page, .site-footer { border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+  .site-header, .hero, .manifesto, .edition-model, .signal-section, .field-notes-preview, .living-verse, .prompt-lab, .interest-section, .questions-section, .editorial-page, .site-footer { border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
 }
 
 @media (max-width: 31rem) {
@@ -311,4 +360,5 @@ fieldset { min-width: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .verse-stage figcaption button { display: none; }
 }
