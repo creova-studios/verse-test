@@ -121,19 +121,25 @@ test('customer preview offers useful interactions and honest answers', () => {
   assert.match(script, /A new verse has been composed/i);
 });
 
-test('living verse provides controlled scroll storytelling with a reduced-motion fallback', () => {
-  assert.match(html, /data-living-verse/i);
-  assert.match(html, /Quiet on the shoulder/i);
-  assert.match(html, /Weather changes the line/i);
-  assert.match(html, /Another hand leaves a mark/i);
-  assert.match(html, /Fold it close; carry the day/i);
-  assert.match(html, /data-verse-replay/i);
-  assert.match(script, /IntersectionObserver/);
+test('living story provides character, wardrobe, expression, and reduced-motion states', () => {
+  assert.match(html, /data-outfit-story/i);
+  assert.match(html, /The layer[\s\S]*dilemma/i);
+  assert.match(html, /data-story-expression="neutral"/i);
+  assert.match(html, /expression-uncertain/i);
+  assert.match(html, /expression-amused/i);
+  assert.match(html, /expression-confident/i);
+  assert.match(html, /data-outfit-choice="overshirt"/i);
+  assert.match(html, /data-outfit-choice="shell"/i);
+  assert.match(html, /data-outfit-choice="guest"/i);
+  assert.match(html, /data-story-replay/i);
+  assert.match(html, /Conceptual garments \/ nothing for sale/i);
+  assert.match(script, /outfitResponses/);
+  assert.match(script, /setStoryState/);
   assert.match(script, /prefers-reduced-motion:\s*reduce/i);
-  assert.match(script, /requestAnimationFrame/);
   assert.doesNotMatch(script, /setInterval/);
   assert.match(css, /\.verse-stage\s*\{[^}]*overflow:\s*hidden/i);
   assert.doesNotMatch(css, /\.verse-line\s*\{[^}]*opacity:/i);
+  assert.doesNotMatch(css, /data-story-state="try"\]\s+\.outfit-layer/i);
   assert.match(css, /@media \(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.verse-stage figcaption button\s*\{[^}]*display:\s*none/i);
 });
 

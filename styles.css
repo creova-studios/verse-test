@@ -167,23 +167,72 @@ fieldset { min-width: 0; }
 .verse-stage figcaption { border-top: 1px solid var(--rule); }
 .verse-stage figcaption > span { max-width: 24rem; }
 .verse-stage figcaption button { min-height: 38px; padding: .3rem 0; color: inherit; background: transparent; border: 0; border-bottom: 1px solid currentColor; cursor: pointer; font-family: inherit; font-size: inherit; letter-spacing: inherit; text-transform: inherit; }
-.verse-stage svg { display: block; width: 100%; height: auto; background: linear-gradient(90deg, transparent 49.9%, rgba(45,16,17,.1) 50%, transparent 50.1%); }
-.verse-stage svg path, .verse-stage svg rect { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.verse-stage .drawing-field path { opacity: .24; stroke-width: 1.4; stroke-dasharray: 4 11; }
-.verse-stage .body-fill { fill: rgba(205,191,174,.3); }
+.verse-stage svg { display: block; width: 100%; height: auto; background: linear-gradient(90deg, transparent 49.9%, rgba(45,16,17,.08) 50%, transparent 50.1%); }
+.verse-stage svg path, .verse-stage svg rect, .verse-stage svg circle { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .verse-stage .stitch { stroke-width: 1.4; stroke-dasharray: 4 7; }
-.verse-stage .garment { transform-box: fill-box; transform-origin: 50% 10%; }
-.verse-stage .garment-shell, .verse-stage .guest-hand, .verse-stage .guest-mark, .verse-stage .carried-textile, .verse-stage .wind-lines { opacity: 0; }
-.verse-stage[data-scene="0"] .garment-overshirt { animation: garment-settle 850ms var(--ease) both; }
-.verse-stage[data-scene="1"] .garment-overshirt { opacity: .25; }
-.verse-stage[data-scene="1"] .garment-shell { animation: shell-arrive 900ms var(--ease) both; }
-.verse-stage[data-scene="1"] .wind-lines { animation: wind-pass 1200ms ease-out both; }
-.verse-stage[data-scene="2"] .garment-shell { opacity: 1; }
-.verse-stage[data-scene="2"] .guest-hand { animation: guest-hand-in 850ms var(--ease) both; }
-.verse-stage[data-scene="2"] .guest-mark { animation: mark-stitch 950ms ease-out 320ms both; }
-.verse-stage[data-scene="3"] .garment-overshirt { opacity: .18; }
-.verse-stage[data-scene="3"] .carried-textile { animation: textile-fold 900ms var(--ease) both; }
-.verse-stage[data-scene="3"] .character { animation: carry-day 1100ms var(--ease) both; }
+.living-verse-heading h2 em { color: var(--sand); font-family: var(--accent); font-weight: 400; }
+.story-room .room-line { opacity: .3; stroke-width: 1.2; stroke-dasharray: 4 12; }
+.story-room .weather-line { opacity: .35; stroke-dasharray: 5 9; }
+.story-room .room-window, .story-room .room-mirror, .story-room .wardrobe-frame, .story-room .room-bench { opacity: .65; }
+.story-room .mirror-glint { opacity: .45; }
+.story-room .bench-textile { fill: rgba(136,119,89,.35); }
+.story-room .wardrobe-interior { opacity: .08; transition: opacity 480ms var(--ease); }
+.story-room .door { fill: var(--sand); transition: transform 800ms var(--ease); transform-box: fill-box; }
+.story-room .door-left { transform-origin: left center; }
+.story-room .door-right { transform-origin: right center; }
+.story-room .wardrobe-doors circle { fill: var(--gold); }
+.story-room .hanging-layer { fill: rgba(136,119,89,.2); }
+.story-room .folded-stack { fill: rgba(45,16,17,.08); }
+.story-character { transform-box: fill-box; transform-origin: center bottom; transition: transform 800ms var(--ease), opacity 480ms var(--ease); }
+.story-character .character-shadow ellipse { fill: rgba(45,16,17,.1); stroke: none; }
+.story-character .skin-fill { fill: var(--sand); }
+.story-character .hair-fill, .story-character .trouser { fill: var(--oxblood); }
+.story-character .shoe { fill: var(--gold); }
+.story-character .base-shirt { fill: var(--paper); }
+.story-character .shirt-detail, .story-character .hair-lock, .story-character .hand-line { stroke-width: 1.7; }
+.story-character .outfit-layer { opacity: 0; transform: translateY(-18px); transition: opacity 320ms ease-out, transform 700ms var(--ease); }
+.story-character .outfit-overshirt { fill: rgba(45,16,17,.92); color: var(--paper); }
+.story-character .outfit-shell { fill: rgba(205,191,174,.95); }
+.story-character .outfit-guest { fill: rgba(136,119,89,.95); }
+.story-character .guest-panel { fill: var(--paper); }
+.story-character .carried-textile, .story-stage .motion-marks { opacity: 0; }
+.story-character .carried-textile path { fill: var(--sand); }
+.story-character .expression { opacity: 0; }
+.story-stage[data-story-expression="neutral"] .expression-neutral,
+.story-stage[data-story-expression="uncertain"] .expression-uncertain,
+.story-stage[data-story-expression="amused"] .expression-amused,
+.story-stage[data-story-expression="confident"] .expression-confident { opacity: 1; }
+.story-stage[data-story-outfit="overshirt"] .outfit-overshirt,
+.story-stage[data-story-outfit="shell"] .outfit-shell,
+.story-stage[data-story-outfit="guest"] .outfit-guest { opacity: 1; transform: none; }
+.story-stage[data-story-state="arrival"] .story-character { opacity: .82; transform: translateX(-92px) rotate(-1deg); }
+.story-stage[data-story-state="notice"] .story-character { animation: character-enter 900ms var(--ease) both; }
+.story-stage[data-story-state="choose"] .wardrobe-interior,
+.story-stage[data-story-state="try"] .wardrobe-interior,
+.story-stage[data-story-state="resolved"] .wardrobe-interior { opacity: .72; }
+.story-stage[data-story-state="choose"] .door-left,
+.story-stage[data-story-state="try"] .door-left,
+.story-stage[data-story-state="resolved"] .door-left { transform: scaleX(.12); }
+.story-stage[data-story-state="choose"] .door-right,
+.story-stage[data-story-state="try"] .door-right,
+.story-stage[data-story-state="resolved"] .door-right { transform: scaleX(.12); }
+.story-stage[data-story-state="try"][data-story-outfit="overshirt"] .outfit-overshirt,
+.story-stage[data-story-state="try"][data-story-outfit="shell"] .outfit-shell,
+.story-stage[data-story-state="try"][data-story-outfit="guest"] .outfit-guest { animation: layer-settle 760ms var(--ease) both; }
+.story-stage[data-story-state="resolved"] .carried-textile { animation: textile-carry 700ms var(--ease) both; }
+.story-stage[data-story-state="resolved"] .story-character { animation: confident-exit 1450ms var(--ease) both; }
+.story-stage[data-story-state="resolved"] .motion-marks { animation: motion-mark 900ms ease-out 280ms both; }
+.story-console { padding: 1rem; background: var(--white); border-top: 1px solid var(--rule); }
+.story-status { min-height: 3rem; margin: 0; color: var(--ink-muted); font-size: .92rem; }
+.story-actions { margin-top: 1rem; }
+.story-primary { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 52px; padding: 0 1rem; color: var(--paper); background: var(--oxblood); border: 1px solid var(--oxblood); cursor: pointer; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.story-primary:hover { color: var(--oxblood); background: var(--sand); }
+.story-primary[hidden] { display: none; }
+.outfit-choices { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.outfit-choices[hidden] { display: none; }
+.outfit-choices button { display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; align-items: center; min-height: 54px; padding: .65rem 1rem; color: var(--oxblood); background: var(--paper); border: 0; cursor: pointer; text-align: left; }
+.outfit-choices button:hover, .outfit-choices button[aria-pressed="true"] { color: var(--paper); background: var(--oxblood); }
+.outfit-choices button span { font-family: var(--mono); font-size: .7rem; }
 .verse-lines { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.2); }
 .verse-line { min-height: 20rem; padding: clamp(1.5rem, 4vw, 3rem); color: var(--sand); background: var(--oxblood); transition: color 480ms var(--ease), background 480ms var(--ease); }
 .verse-line[data-active] { color: var(--paper); background: var(--oxblood-soft); }
@@ -192,13 +241,11 @@ fieldset { min-width: 0; }
 .verse-line p { max-width: 30rem; margin: 0; }
 .verse-motion-note { max-width: 46rem; margin: 2rem 0 0; color: var(--sand); font-size: .78rem; }
 
-@keyframes garment-settle { from { opacity: 0; transform: translateY(-34px) rotate(-2deg); } 70% { transform: translateY(5px) rotate(1deg); } to { opacity: 1; transform: none; } }
-@keyframes shell-arrive { from { opacity: 0; transform: translateX(-44px) rotate(-3deg); } to { opacity: 1; transform: none; } }
-@keyframes wind-pass { 0% { opacity: 0; transform: translateX(-45px); } 30% { opacity: .7; } 100% { opacity: 0; transform: translateX(55px); } }
-@keyframes guest-hand-in { from { opacity: 0; transform: translateX(70px); } to { opacity: 1; transform: none; } }
-@keyframes mark-stitch { from { opacity: 0; stroke-dasharray: 1 14; } to { opacity: 1; stroke-dasharray: 4 7; } }
-@keyframes textile-fold { from { opacity: 0; transform: translate(45px, -30px) rotate(18deg); } to { opacity: 1; transform: none; } }
-@keyframes carry-day { from { transform: translateX(-22px); } to { transform: translateX(18px); } }
+@keyframes character-enter { from { opacity: .3; transform: translateX(-92px); } 70% { transform: translateX(8px); } to { opacity: 1; transform: none; } }
+@keyframes layer-settle { from { opacity: 0; transform: translateY(-26px) rotate(-2deg); } 70% { transform: translateY(4px) rotate(1deg); } to { opacity: 1; transform: none; } }
+@keyframes textile-carry { from { opacity: 0; transform: translate(32px, -24px) rotate(12deg); } to { opacity: 1; transform: none; } }
+@keyframes confident-exit { from { transform: translateX(-10px) rotate(-1deg); } 55% { transform: translateX(24px) rotate(1deg); } to { transform: translateX(82px) rotate(-1deg); } }
+@keyframes motion-mark { from { opacity: 0; transform: translateX(-18px); } to { opacity: .55; transform: none; } }
 
 .prompt-lab { display: grid; gap: 3rem; background: var(--paper); }
 .prompt-intro > p:not(.section-label) { max-width: 36rem; font-size: 1.1rem; }

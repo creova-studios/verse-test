@@ -54,53 +54,88 @@ document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
 
-const livingVerse = document.querySelector('[data-living-verse]');
+const outfitStory = document.querySelector('[data-outfit-story]');
 
-if (livingVerse) {
-  const stage = livingVerse.querySelector('[data-verse-stage]');
-  const lines = [...livingVerse.querySelectorAll('[data-verse-scene]')];
-  const position = livingVerse.querySelector('[data-verse-position]');
-  const caption = livingVerse.querySelector('[data-verse-caption]');
-  const replayButton = livingVerse.querySelector('[data-verse-replay]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sceneCaptions = [
-    'Overshirt settles / attention before display',
-    'Weather shell arrives / movement meets shelter',
-    'Guest mark appears / authorship stays visible',
-    'Textile folds / carried into the day',
-  ];
-  let activeScene = 0;
-
-  const renderScene = (index, { replay = false } = {}) => {
-    if (!(stage instanceof HTMLElement) || !lines[index]) return;
-    activeScene = index;
-    const applyScene = () => {
-      stage.dataset.scene = String(index);
-      lines.forEach((line, lineIndex) => line.toggleAttribute('data-active', lineIndex === index));
-      if (position) position.textContent = `${String(index + 1).padStart(2, '0')} / 04`;
-      if (caption) caption.textContent = sceneCaptions[index];
-    };
-
-    if (replay && !reducedMotion) {
-      stage.removeAttribute('data-scene');
-      window.requestAnimationFrame(() => window.requestAnimationFrame(applyScene));
-      return;
-    }
-    applyScene();
+if (outfitStory) {
+  const stage = outfitStory.querySelector('[data-story-stage]');
+  const status = outfitStory.querySelector('[data-story-status]');
+  const position = outfitStory.querySelector('[data-story-position]');
+  const nextButton = outfitStory.querySelector('[data-story-next]');
+  const replayButton = outfitStory.querySelector('[data-story-replay]');
+  const choiceGroup = outfitStory.querySelector('[data-outfit-choices]');
+  const choiceButtons = [...outfitStory.querySelectorAll('[data-outfit-choice]')];
+  const beats = [...outfitStory.querySelectorAll('[data-story-beat]')];
+  const outfitResponses = {
+    overshirt: {
+      expression: 'uncertain',
+      message: 'The overshirt settles. The raised eyebrow says: almost, but not today.',
+    },
+    shell: {
+      expression: 'amused',
+      message: 'The weather shell arrives with more drama than the forecast required.',
+    },
+    guest: {
+      expression: 'confident',
+      message: 'The guest-marked layer changes the sentence. This one feels right.',
+    },
   };
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      const visibleEntry = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
-      if (!visibleEntry) return;
-      renderScene(lines.indexOf(visibleEntry.target));
-    }, { rootMargin: '-20% 0px -35%', threshold: [0.2, 0.5, 0.8] });
-    lines.forEach((line) => observer.observe(line));
-  }
+  const setActiveBeat = (name) => {
+    const activeIndex = Math.max(0, beats.findIndex((beat) => beat.dataset.storyBeat === name));
+    beats.forEach((beat, index) => beat.toggleAttribute('data-active', index === activeIndex));
+    if (position) position.textContent = `${String(activeIndex + 1).padStart(2, '0')} / 04`;
+  };
 
-  replayButton?.addEventListener('click', () => renderScene(activeScene, { replay: true }));
+  const setStoryState = (state) => {
+    if (!(stage instanceof HTMLElement) || !(nextButton instanceof HTMLButtonElement) || !(choiceGroup instanceof HTMLElement)) return;
+    stage.dataset.storyState = state;
+    const stateConfig = {
+      arrival: { beat: 'arrival', expression: 'neutral', status: 'The studio is quiet. Our character has somewhere to be.', next: 'Enter the room', choices: false },
+      notice: { beat: 'arrival', expression: 'neutral', status: 'A glance at the window confirms it: the weather has changed its mind.', next: 'Open the wardrobe', choices: false },
+      choose: { beat: 'wardrobe', expression: 'uncertain', status: 'The wardrobe opens. Three conceptual layers wait for a decision.', next: '', choices: true },
+      try: { beat: 'try', expression: stage.dataset.storyExpression || 'uncertain', status: status?.textContent || '', next: 'Carry the day', choices: true },
+      resolved: { beat: 'resolved', expression: 'confident', status: 'Chosen, folded, and carried. The room becomes quiet again.', next: 'Play again', choices: false },
+    }[state];
+    if (!stateConfig) return;
+    stage.dataset.storyExpression = stateConfig.expression;
+    if (status && stateConfig.status) status.textContent = stateConfig.status;
+    nextButton.hidden = !stateConfig.next;
+    if (stateConfig.next) nextButton.firstChild.textContent = `${stateConfig.next} `;
+    choiceGroup.hidden = !stateConfig.choices;
+    setActiveBeat(stateConfig.beat);
+  };
+
+  const resetStory = () => {
+    if (!(stage instanceof HTMLElement)) return;
+    stage.dataset.storyOutfit = 'base';
+    stage.dataset.storyExpression = 'neutral';
+    choiceButtons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
+    setStoryState('arrival');
+  };
+
+  nextButton?.addEventListener('click', () => {
+    if (!(stage instanceof HTMLElement)) return;
+    const nextState = { arrival: 'notice', notice: 'choose', try: 'resolved', resolved: 'arrival' }[stage.dataset.storyState];
+    if (nextState === 'arrival') resetStory();
+    else if (nextState) setStoryState(nextState);
+  });
+
+  choiceButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      if (!(stage instanceof HTMLElement)) return;
+      const outfit = button.dataset.outfitChoice;
+      const response = outfitResponses[outfit];
+      if (!outfit || !response) return;
+      stage.dataset.storyOutfit = outfit;
+      stage.dataset.storyExpression = response.expression;
+      if (status) status.textContent = response.message;
+      choiceButtons.forEach((choiceButton) => choiceButton.setAttribute('aria-pressed', String(choiceButton === button)));
+      setStoryState('try');
+    });
+  });
+
+  replayButton?.addEventListener('click', resetStory);
+  resetStory();
 }
 
 const signalDeck = document.querySelector('[data-signal-deck]');
