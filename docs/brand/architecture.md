@@ -83,7 +83,7 @@ Safe to report internally:
 
 - total verified opt-ins;
 - conversion rate against known unique visitors when analytics are lawfully configured;
-- self-selected interest mix and creative-prompt choices;
+- self-selected interest mix and Field Studio choices;
 - interview findings and creator-partner conversations, with method and sample size.
 
 Never present opt-ins as revenue, orders, customers, market size, or lender approval evidence on their own.

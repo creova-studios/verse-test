@@ -27,7 +27,7 @@ test('page has semantic structure and accessible navigation', () => {
   assert.match(html, /<h1[\s>]/i);
   assert.match(html, /<title>[^<]+<\/title>/i);
   assert.doesNotMatch(`${html}\n${fieldNotes}\n${creatorBrief}`, /class="brand-lockup"[^>]+aria-label/i);
-  assert.doesNotMatch(html, /class="desk-mark"[^>]+aria-label/i);
+  assert.doesNotMatch(html, /class="studio-mark-action"[^>]+aria-label/i);
 });
 
 test('interaction styling respects keyboard and motion preferences', () => {
@@ -39,11 +39,11 @@ test('interaction styling respects keyboard and motion preferences', () => {
 
 test('gold surfaces use AA contrast ink and media reserve intrinsic space', () => {
   assert.match(css, /--oxblood-ink:\s*#160708/i);
-  assert.match(css, /\.signal-section[^}]+color:\s*var\(--oxblood-ink\)/i);
+  assert.match(css, /\.field-studio\s*\{[^}]+color:\s*var\(--paper\)/i);
   assert.match(css, /\.interest-section[^}]+color:\s*var\(--oxblood-ink\)/i);
   assert.match(css, /\.editorial-cta[^}]+color:\s*var\(--oxblood-ink\)/i);
   assert.doesNotMatch(css, /\.study-gold\s*\{[^}]+color:\s*var\(--white\)/i);
-  assert.equal((html.match(/<img[^>]+(?:long-sleeve|shell|object)-study\.svg[^>]+width="760"[^>]+height="980"/gi) || []).length, 5);
+  assert.equal((html.match(/<img[^>]+(?:long-sleeve|shell|object)-study\.svg[^>]+width="760"[^>]+height="980"/gi) || []).length, 4);
 });
 
 test('opening sequence is non-blocking, palette-led, and motion-safe', () => {
@@ -61,9 +61,9 @@ test('opening sequence is non-blocking, palette-led, and motion-safe', () => {
 });
 
 test('interactive compositions retain alignment at narrow and tablet widths', () => {
-  assert.match(css, /\.mark-action\s*\{[^}]*grid-template-columns:\s*3\.25rem minmax\(0, 1fr\)/i);
-  assert.match(css, /@media \(min-width:\s*64rem\)[\s\S]*?\.composition-desk\s*\{[^}]*grid-template-columns:\s*5fr 7fr/i);
-  assert.doesNotMatch(css, /@media \(max-width:\s*31rem\)[\s\S]*?\.choice-row\s*\{[^}]*grid-template-columns:\s*1fr/i);
+  assert.match(css, /\.studio-choice-row\s*\{[^}]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/i);
+  assert.match(css, /@media \(min-width:\s*64rem\)[\s\S]*?\.field-studio-workbench\s*\{[^}]*grid-template-columns:\s*minmax\(0, 7fr\) minmax\(24rem, 5fr\)/i);
+  assert.match(css, /@media \(max-width:\s*31rem\)[\s\S]*?\.studio-choice-row\s*\{[^}]*grid-template-columns:\s*1fr/i);
 });
 
 test('mobile navigation supports keyboard dismissal', () => {
@@ -106,8 +106,8 @@ test('interest form is explicit about consent and non-transactional status', () 
 });
 
 test('customer preview offers useful interactions and honest answers', () => {
-  assert.match(html, /data-copy-verse/i);
-  assert.match(html, /data-share-verse/i);
+  assert.match(html, /data-copy-study/i);
+  assert.match(html, /data-share-study/i);
   assert.match(html, /What happens after I register\?/i);
   assert.match(html, /How can artists and creators take part\?/i);
   assert.match(html, /Form, material, and making notes/i);
@@ -115,49 +115,28 @@ test('customer preview offers useful interactions and honest answers', () => {
   assert.match(script, /document\.execCommand\(['"]copy['"]\)/);
   assert.match(script, /navigator\.share/);
   assert.match(script, /AbortError/);
-  assert.match(html, /data-randomize-verse/i);
-  assert.match(html, /Surprise me/i);
-  assert.match(script, /promptOptions/);
-  assert.match(script, /A new verse has been composed/i);
+  assert.match(html, /data-compose-another/i);
+  assert.match(html, /Compose another/i);
+  assert.match(script, /studioOptions/);
+  assert.match(script, /A new study direction has been composed/i);
 });
 
-test('living story provides character, wardrobe, expression, and reduced-motion states', () => {
-  assert.match(html, /data-outfit-story/i);
-  assert.match(html, /The layer[\s\S]*dilemma/i);
-  assert.match(html, /data-story-expression="neutral"/i);
-  assert.match(html, /expression-uncertain/i);
-  assert.match(html, /expression-amused/i);
-  assert.match(html, /expression-confident/i);
-  assert.match(html, /data-outfit-choice="overshirt"/i);
-  assert.match(html, /data-outfit-choice="shell"/i);
-  assert.match(html, /data-outfit-choice="guest"/i);
-  assert.match(html, /data-story-replay/i);
-  assert.match(html, /Conceptual garments \/ nothing for sale/i);
-  assert.match(script, /outfitResponses/);
-  assert.match(script, /setStoryState/);
+test('Field Studio is customer-led, public-safe, and motion-aware', () => {
+  assert.match(html, /data-field-studio/i);
+  assert.match(html, /Compose a[\s\S]*direction/i);
+  assert.match(html, /not a product configurator, reservation, or released garment/i);
+  assert.match(html, /data-form="relaxed"[^>]+data-weather="open"[^>]+data-ritual="worn"/i);
+  assert.match(html, /data-studio-choice="form"[^>]+data-value="precise"/i);
+  assert.match(html, /data-studio-choice="weather"[^>]+data-value="layered"/i);
+  assert.match(html, /data-studio-choice="ritual"[^>]+data-value="carried"/i);
+  assert.match(html, /data-follow-study/i);
+  assert.match(html, /Concept study \/ nothing for sale/i);
+  assert.match(script, /getStudyNumber/);
+  assert.match(script, /renderStudio/);
   assert.match(script, /prefers-reduced-motion:\s*reduce/i);
-  assert.doesNotMatch(script, /setInterval/);
-  assert.match(css, /\.verse-stage\s*\{[^}]*overflow:\s*hidden/i);
-  assert.doesNotMatch(css, /\.verse-line\s*\{[^}]*opacity:/i);
-  assert.doesNotMatch(css, /data-story-state="try"\]\s+\.outfit-layer/i);
-  assert.match(css, /@media \(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.verse-stage figcaption button\s*\{[^}]*display:\s*none/i);
-});
-
-test('studio signal rotates only public-safe content with customer controls', () => {
-  assert.match(html, /data-signal-deck[^>]+data-rotate-ms="120000"/i);
-  assert.match(html, /data-signal-next/i);
-  assert.match(html, /class="composition-desk"[^>]+data-signal-stage/i);
-  assert.match(html, /class="desk-mark"[^>]+data-signal-next/i);
-  assert.match(html, /Press the mark to reshuffle/i);
-  assert.match(html, /State[\s\S]*In development[\s\S]*Authorship[\s\S]*House \+ future guests[\s\S]*Availability[\s\S]*Nothing for sale/i);
-  assert.match(html, /data-signal-pause[^>]+aria-pressed="false"/i);
-  assert.match(html, /Internal measurements, construction specifications, production stages, and factory information remain private/i);
-  assert.match(script, /window\.setTimeout/);
-  assert.match(script, /120000/);
-  assert.match(script, /prefers-reduced-motion/);
-  assert.match(script, /visibilitychange/);
-  assert.match(script, /shuffle/);
-  assert.match(script, /Interest stays an interest/i);
+  assert.doesNotMatch(script, /setInterval|data-outfit-story|outfitResponses/i);
+  assert.doesNotMatch(html, /Living Story|The layer[\s\S]*dilemma|data-outfit-choice/i);
+  assert.doesNotMatch(css, /character-enter|story-character|outfit-layer/i);
   assert.doesNotMatch(script, /Tapered Cargo|Selvedge Trucker|FW 2026|Style No\.|fit sample/i);
 });
 
@@ -219,9 +198,9 @@ test('interest endpoint validates and stores a consented signal', async () => {
     body: JSON.stringify({
       email: 'person@example.com',
       intent: 'wear',
-      feeling: 'quiet',
-      movement: 'fold',
-      material: 'cotton',
+      form: 'precise',
+      weather: 'layered',
+      ritual: 'carried',
       consent: 'yes',
     }),
   });
@@ -230,4 +209,5 @@ test('interest endpoint validates and stores a consented signal', async () => {
   assert.equal(response.status, 200);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].values[1], 'person@example.com');
+  assert.deepEqual(calls[0].values.slice(3, 6), ['precise', 'layered', 'carried']);
 });

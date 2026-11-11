@@ -26,4 +26,4 @@ The live CREOVA site already links its VERSE brand navigation to `https://verse.
 
 ## Data boundary
 
-The interest endpoint stores email, self-selected intent, the three creative-prompt choices, and consent timestamps. It deliberately does not store payment data or request IP addresses. Before sending campaigns, configure an unsubscribe mechanism and confirm the mailing workflow meets the applicable consent requirements.
+The interest endpoint stores email, self-selected intent, the three Field Studio choices, and consent timestamps. It deliberately does not store payment data or request IP addresses. Before sending campaigns, configure an unsubscribe mechanism and confirm the mailing workflow meets the applicable consent requirements.

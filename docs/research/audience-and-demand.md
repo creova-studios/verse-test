@@ -27,10 +27,10 @@ The preview asks visitors to self-select one of these intentions. That gives VER
 
 ## Experience strategy
 
-- **Make a verse:** a short three-choice prompt gives visitors something expressive to do without inventing inventory or a launch date.
+- **Field Studio:** three public-safe choices let visitors compose and share a direction without inventing inventory or a launch date.
 - **House / Guest model:** separates recurring in-house authorship from named collaborations and makes credit expectations visible early.
 - **Interest, not scarcity:** the form explicitly says it is not a preorder, reservation, or guarantee of access.
-- **Minimal collection:** email, intent, prompt choices, and consent timestamps only. Do not collect speculative profile data before there is a defined use.
+- **Minimal collection:** email, intent, Field Studio choices, and consent timestamps only. Do not collect speculative profile data before there is a defined use.
 - **Human follow-up:** invite a small, diverse subset of consenting respondents to short interviews about fit, price expectations, materials, purchasing context, and collaboration terms.
 
 ## Evidence plan for a funding conversation

@@ -54,288 +54,81 @@ document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
 
-const outfitStory = document.querySelector('[data-outfit-story]');
-
-if (outfitStory) {
-  const stage = outfitStory.querySelector('[data-story-stage]');
-  const status = outfitStory.querySelector('[data-story-status]');
-  const position = outfitStory.querySelector('[data-story-position]');
-  const nextButton = outfitStory.querySelector('[data-story-next]');
-  const replayButton = outfitStory.querySelector('[data-story-replay]');
-  const choiceGroup = outfitStory.querySelector('[data-outfit-choices]');
-  const choiceButtons = [...outfitStory.querySelectorAll('[data-outfit-choice]')];
-  const beats = [...outfitStory.querySelectorAll('[data-story-beat]')];
-  const outfitResponses = {
-    overshirt: {
-      expression: 'uncertain',
-      message: 'The overshirt settles. The raised eyebrow says: almost, but not today.',
-    },
-    shell: {
-      expression: 'amused',
-      message: 'The weather shell arrives with more drama than the forecast required.',
-    },
-    guest: {
-      expression: 'confident',
-      message: 'The guest-marked layer changes the sentence. This one feels right.',
-    },
-  };
-
-  const setActiveBeat = (name) => {
-    const activeIndex = Math.max(0, beats.findIndex((beat) => beat.dataset.storyBeat === name));
-    beats.forEach((beat, index) => beat.toggleAttribute('data-active', index === activeIndex));
-    if (position) position.textContent = `${String(activeIndex + 1).padStart(2, '0')} / 04`;
-  };
-
-  const setStoryState = (state) => {
-    if (!(stage instanceof HTMLElement) || !(nextButton instanceof HTMLButtonElement) || !(choiceGroup instanceof HTMLElement)) return;
-    stage.dataset.storyState = state;
-    const stateConfig = {
-      arrival: { beat: 'arrival', expression: 'neutral', status: 'The studio is quiet. Our character has somewhere to be.', next: 'Enter the room', choices: false },
-      notice: { beat: 'arrival', expression: 'neutral', status: 'A glance at the window confirms it: the weather has changed its mind.', next: 'Open the wardrobe', choices: false },
-      choose: { beat: 'wardrobe', expression: 'uncertain', status: 'The wardrobe opens. Three conceptual layers wait for a decision.', next: '', choices: true },
-      try: { beat: 'try', expression: stage.dataset.storyExpression || 'uncertain', status: status?.textContent || '', next: 'Carry the day', choices: true },
-      resolved: { beat: 'resolved', expression: 'confident', status: 'Chosen, folded, and carried. The room becomes quiet again.', next: 'Play again', choices: false },
-    }[state];
-    if (!stateConfig) return;
-    stage.dataset.storyExpression = stateConfig.expression;
-    if (status && stateConfig.status) status.textContent = stateConfig.status;
-    nextButton.hidden = !stateConfig.next;
-    if (stateConfig.next) nextButton.firstChild.textContent = `${stateConfig.next} `;
-    choiceGroup.hidden = !stateConfig.choices;
-    setActiveBeat(stateConfig.beat);
-  };
-
-  const resetStory = () => {
-    if (!(stage instanceof HTMLElement)) return;
-    stage.dataset.storyOutfit = 'base';
-    stage.dataset.storyExpression = 'neutral';
-    choiceButtons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
-    setStoryState('arrival');
-  };
-
-  nextButton?.addEventListener('click', () => {
-    if (!(stage instanceof HTMLElement)) return;
-    const nextState = { arrival: 'notice', notice: 'choose', try: 'resolved', resolved: 'arrival' }[stage.dataset.storyState];
-    if (nextState === 'arrival') resetStory();
-    else if (nextState) setStoryState(nextState);
-  });
-
-  choiceButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      if (!(stage instanceof HTMLElement)) return;
-      const outfit = button.dataset.outfitChoice;
-      const response = outfitResponses[outfit];
-      if (!outfit || !response) return;
-      stage.dataset.storyOutfit = outfit;
-      stage.dataset.storyExpression = response.expression;
-      if (status) status.textContent = response.message;
-      choiceButtons.forEach((choiceButton) => choiceButton.setAttribute('aria-pressed', String(choiceButton === button)));
-      setStoryState('try');
-    });
-  });
-
-  replayButton?.addEventListener('click', resetStory);
-  resetStory();
-}
-
-const signalDeck = document.querySelector('[data-signal-deck]');
-
-if (signalDeck) {
-  const signals = [
-    {
-      code: 'FORM / SIGNAL 01',
-      headline: 'Ease before excess.',
-      body: 'Begin with how a form rests, moves, and earns its place in an ordinary day.',
-      image: '/assets/long-sleeve-study.svg',
-      alt: 'Technical line study of a relaxed long sleeve garment',
-      href: '/field-notes#note-001',
-    },
-    {
-      code: 'WEATHER / SIGNAL 02',
-      headline: 'Shelter can stay light.',
-      body: 'A public study in protection, movement, and the quiet confidence of enough.',
-      image: '/assets/shell-study.svg',
-      alt: 'Technical line study of a high-neck shell garment',
-      href: '/field-notes#note-001',
-    },
-    {
-      code: 'RITUAL / SIGNAL 03',
-      headline: 'Folded. Carried. Kept.',
-      body: 'Everyday objects become meaningful through repetition, touch, and the lives around them.',
-      image: '/assets/object-study.svg',
-      alt: 'Technical line study of a square textile object',
-      href: '/field-notes#note-001',
-    },
-    {
-      code: 'AUTHORSHIP / SIGNAL 04',
-      headline: 'House sets the grammar.',
-      body: 'The planned in-house editions establish a language that can return without becoming a uniform.',
-      image: '/assets/long-sleeve-study.svg',
-      alt: 'Technical line study of a relaxed long sleeve garment',
-      href: '/field-notes#note-002',
-    },
-    {
-      code: 'COLLABORATION / SIGNAL 05',
-      headline: 'A guest changes the sentence.',
-      body: 'Future creator editions should keep authorship visible and establish clear terms before work begins.',
-      image: '/assets/shell-study.svg',
-      alt: 'Technical line study of a high-neck shell garment',
-      href: '/creator-brief',
-    },
-    {
-      code: 'EVIDENCE / SIGNAL 06',
-      headline: 'Interest stays an interest.',
-      body: 'A raised hand can guide what CREOVA shares next; it is not an order, reservation, or proof of demand.',
-      image: '/assets/object-study.svg',
-      alt: 'Technical line study of a square textile object',
-      href: '/field-notes#note-003',
-    },
-  ];
-
-  const rotateMs = Number(signalDeck.dataset.rotateMs) || 120000;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const image = signalDeck.querySelector('[data-signal-image]');
-  const code = signalDeck.querySelector('[data-signal-code]');
-  const headline = signalDeck.querySelector('[data-signal-headline]');
-  const body = signalDeck.querySelector('[data-signal-body]');
-  const link = signalDeck.querySelector('[data-signal-link]');
-  const position = signalDeck.querySelector('[data-signal-position]');
-  const status = signalDeck.querySelector('[data-signal-status]');
-  const nextButton = signalDeck.querySelector('[data-signal-next]');
-  const pauseButton = signalDeck.querySelector('[data-signal-pause]');
-  let currentSignal = 0;
-  let paused = reducedMotion;
-  let timer;
-  let queue = [];
-
-  const shuffle = (values) => {
-    const shuffled = [...values];
-    for (let index = shuffled.length - 1; index > 0; index -= 1) {
-      const swapIndex = Math.floor(Math.random() * (index + 1));
-      [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
-    }
-    return shuffled;
-  };
-
-  const refillQueue = () => {
-    queue = shuffle(signals.map((_, index) => index).filter((index) => index !== currentSignal));
-  };
-
-  const renderSignal = (index, { announce = false } = {}) => {
-    const signal = signals[index];
-    currentSignal = index;
-    if (image instanceof HTMLImageElement) {
-      image.src = signal.image;
-      image.alt = signal.alt;
-    }
-    if (code) code.textContent = signal.code;
-    if (headline) headline.textContent = signal.headline;
-    if (body) body.textContent = signal.body;
-    if (link instanceof HTMLAnchorElement) link.href = signal.href;
-    if (position) position.textContent = `Signal ${index + 1} of ${signals.length}`;
-    if (status) status.textContent = announce ? `${signal.code}: ${signal.headline}` : '';
-  };
-
-  const nextSignal = ({ announce = false } = {}) => {
-    if (!queue.length) refillQueue();
-    renderSignal(queue.shift(), { announce });
-  };
-
-  const clearRotation = () => {
-    window.clearTimeout(timer);
-  };
-
-  const scheduleRotation = () => {
-    clearRotation();
-    if (paused || document.hidden) return;
-    timer = window.setTimeout(() => {
-      nextSignal();
-      scheduleRotation();
-    }, rotateMs);
-  };
-
-  const renderPauseState = () => {
-    if (!(pauseButton instanceof HTMLButtonElement)) return;
-    pauseButton.setAttribute('aria-pressed', String(paused));
-    pauseButton.textContent = paused ? 'Start rotation' : 'Pause rotation';
-  };
-
-  nextButton?.addEventListener('click', () => {
-    nextSignal({ announce: true });
-    scheduleRotation();
-  });
-
-  pauseButton?.addEventListener('click', () => {
-    paused = !paused;
-    renderPauseState();
-    if (status) status.textContent = paused ? 'Studio signal rotation paused.' : 'Studio signal rotation started.';
-    scheduleRotation();
-  });
-
-  document.addEventListener('visibilitychange', scheduleRotation);
-  refillQueue();
-  renderPauseState();
-  scheduleRotation();
-}
-
-const promptState = {
-  feeling: 'quiet',
-  movement: 'fold',
-  material: 'cotton',
+const fieldStudio = document.querySelector('[data-field-studio]');
+const studioState = {
+  form: 'relaxed',
+  weather: 'open',
+  ritual: 'worn',
 };
 
-const promptLines = {
-  quiet: 'Quiet enough to {movement}; held in {material}.',
-  bold: 'Bold enough to {movement}; marked in {material}.',
-  tender: 'Tender enough to {movement}; remembered in {material}.',
+const studioOptions = {
+  form: ['relaxed', 'precise', 'fluid'],
+  weather: ['open', 'sheltered', 'layered'],
+  ritual: ['worn', 'folded', 'carried'],
 };
 
-const movementWords = {
-  fold: 'fold',
-  drift: 'drift',
-  hold: 'hold',
+const studioCopy = {
+  form: {
+    relaxed: 'Ease sets the form.',
+    precise: 'A clean line holds the form.',
+    fluid: 'Movement redraws the form.',
+  },
+  weather: {
+    open: 'Open to the air.',
+    sheltered: 'Sheltered when weather turns.',
+    layered: 'Layered for a changing day.',
+  },
+  ritual: {
+    worn: 'Worn close.',
+    folded: 'Folded when the moment shifts.',
+    carried: 'Carried into the ordinary.',
+  },
 };
 
-const promptOptions = {
-  feeling: ['quiet', 'bold', 'tender'],
-  movement: ['fold', 'drift', 'hold'],
-  material: ['cotton', 'metal', 'paper'],
+const getStudyNumber = () => {
+  const index = (studioOptions.form.indexOf(studioState.form) * 9)
+    + (studioOptions.weather.indexOf(studioState.weather) * 3)
+    + studioOptions.ritual.indexOf(studioState.ritual)
+    + 1;
+  return String(index).padStart(3, '0');
 };
 
-const renderPrompt = () => {
-  const line = promptLines[promptState.feeling]
-    .replace('{movement}', movementWords[promptState.movement])
-    .replace('{material}', promptState.material);
-  const output = document.querySelector('[data-prompt-output] strong');
-  if (output) output.textContent = line;
+const getStudyLine = () => [
+  studioCopy.form[studioState.form],
+  studioCopy.weather[studioState.weather],
+  studioCopy.ritual[studioState.ritual],
+].join(' ');
 
-  for (const [name, value] of Object.entries(promptState)) {
-    const hiddenInput = document.querySelector(`input[name="${name}"]`);
-    if (hiddenInput) hiddenInput.value = value;
-    document.querySelectorAll(`button[data-choice="${name}"]`).forEach((choiceButton) => {
-      choiceButton.setAttribute('aria-pressed', String(choiceButton.dataset.value === value));
-    });
+const renderStudio = ({ clearStatus = true } = {}) => {
+  if (!fieldStudio) return;
+  const stage = fieldStudio.querySelector('[data-studio-stage]');
+  const number = getStudyNumber();
+  const code = `STUDY / ${number}`;
+
+  if (stage instanceof HTMLElement) {
+    stage.dataset.form = studioState.form;
+    stage.dataset.weather = studioState.weather;
+    stage.dataset.ritual = studioState.ritual;
   }
+  fieldStudio.querySelectorAll('[data-study-number], [data-study-code]').forEach((element) => {
+    element.textContent = code;
+  });
+  const line = fieldStudio.querySelector('[data-study-line]');
+  if (line) line.textContent = getStudyLine();
 
-  const actionStatus = document.querySelector('[data-prompt-action-status]');
-  if (actionStatus) actionStatus.textContent = '';
+  Object.entries(studioState).forEach(([name, value]) => {
+    fieldStudio.querySelectorAll(`[data-studio-choice="${name}"]`).forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.value === value));
+    });
+    const hiddenInput = document.querySelector(`input[name="${name}"]`);
+    if (hiddenInput instanceof HTMLInputElement) hiddenInput.value = value;
+  });
+
+  if (clearStatus) {
+    const status = fieldStudio.querySelector('[data-studio-status]');
+    if (status) status.textContent = '';
+  }
 };
-
-document.querySelector('[data-randomize-verse]')?.addEventListener('click', () => {
-  const previousVerse = JSON.stringify(promptState);
-  do {
-    for (const [name, values] of Object.entries(promptOptions)) {
-      promptState[name] = values[Math.floor(Math.random() * values.length)];
-    }
-  } while (JSON.stringify(promptState) === previousVerse);
-
-  renderPrompt();
-  const actionStatus = document.querySelector('[data-prompt-action-status]');
-  if (actionStatus) actionStatus.textContent = 'A new verse has been composed.';
-});
-
-const getVerseLine = () => document.querySelector('[data-prompt-output] strong')?.textContent?.trim() || 'A verse in progress.';
-const getVerseText = () => `${getVerseLine()} — VERSE, a CREOVA imprint · https://verse.creova.one`;
 
 const copyWithSelection = (text) => {
   const textarea = document.createElement('textarea');
@@ -350,51 +143,75 @@ const copyWithSelection = (text) => {
   return copied;
 };
 
-const copyVerse = async () => {
-  const actionStatus = document.querySelector('[data-prompt-action-status]');
+const getStudyText = () => `STUDY / ${getStudyNumber()}\n${getStudyLine()}\nVERSE, a CREOVA imprint · https://verse.creova.one`;
+
+const copyStudy = async () => {
+  const status = fieldStudio?.querySelector('[data-studio-status]');
   try {
-    const text = getVerseText();
+    const text = getStudyText();
     const copied = copyWithSelection(text);
     if (!copied && navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
     if (!copied && !navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-    if (actionStatus) actionStatus.textContent = 'Your verse is copied and ready to share.';
+    if (status) status.textContent = 'Study copied and ready to share.';
   } catch {
-    if (actionStatus) actionStatus.textContent = 'Copy was unavailable. Select the verse above to save it.';
+    if (status) status.textContent = 'Copy was unavailable. Select the study text to save it.';
   }
 };
 
-document.querySelector('[data-copy-verse]')?.addEventListener('click', copyVerse);
-
-document.querySelector('[data-share-verse]')?.addEventListener('click', async () => {
-  const actionStatus = document.querySelector('[data-prompt-action-status]');
-  if (!navigator.share) {
-    await copyVerse();
-    return;
-  }
-
-  try {
-    await navigator.share({ title: 'My VERSE', text: `${getVerseLine()} — VERSE, a CREOVA imprint`, url: 'https://verse.creova.one' });
-    if (actionStatus) actionStatus.textContent = 'Your verse is ready for the world.';
-  } catch (error) {
-    if (error.name !== 'AbortError' && actionStatus) actionStatus.textContent = 'Sharing was unavailable. Try copying your verse instead.';
-  }
-});
-
-document.querySelector('[data-prompt-lab]')?.addEventListener('click', (event) => {
-  if (!(event.target instanceof Element)) return;
-  const button = event.target.closest('button[data-choice]');
-  if (!(button instanceof HTMLButtonElement)) return;
-
-  const choice = button.dataset.choice;
-  const value = button.dataset.value;
-  if (!choice || !value || !(choice in promptState)) return;
-
-  promptState[choice] = value;
-  document.querySelectorAll(`button[data-choice="${choice}"]`).forEach((choiceButton) => {
-    choiceButton.setAttribute('aria-pressed', String(choiceButton === button));
+if (fieldStudio) {
+  fieldStudio.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const choiceButton = event.target.closest('[data-studio-choice]');
+    if (choiceButton instanceof HTMLButtonElement) {
+      const choice = choiceButton.dataset.studioChoice;
+      const value = choiceButton.dataset.value;
+      if (choice && value && choice in studioState && studioOptions[choice].includes(value)) {
+        studioState[choice] = value;
+        renderStudio();
+      }
+    }
   });
-  renderPrompt();
-});
+
+  fieldStudio.querySelector('[data-compose-another]')?.addEventListener('click', () => {
+    const previous = JSON.stringify(studioState);
+    do {
+      Object.entries(studioOptions).forEach(([name, values]) => {
+        studioState[name] = values[Math.floor(Math.random() * values.length)];
+      });
+    } while (JSON.stringify(studioState) === previous);
+    renderStudio({ clearStatus: false });
+    const status = fieldStudio.querySelector('[data-studio-status]');
+    if (status) status.textContent = 'A new study direction has been composed.';
+  });
+
+  fieldStudio.querySelector('[data-copy-study]')?.addEventListener('click', copyStudy);
+
+  fieldStudio.querySelector('[data-share-study]')?.addEventListener('click', async () => {
+    const status = fieldStudio.querySelector('[data-studio-status]');
+    if (!navigator.share) {
+      await copyStudy();
+      return;
+    }
+    try {
+      await navigator.share({
+        title: `VERSE Study / ${getStudyNumber()}`,
+        text: getStudyLine(),
+        url: 'https://verse.creova.one/#field-studio',
+      });
+      if (status) status.textContent = 'Study shared.';
+    } catch (error) {
+      if (error.name !== 'AbortError' && status) status.textContent = 'Sharing was unavailable. Try copying the study instead.';
+    }
+  });
+
+  fieldStudio.querySelector('[data-follow-study]')?.addEventListener('click', () => {
+    renderStudio({ clearStatus: false });
+    document.querySelector('#interest')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    window.setTimeout(() => document.querySelector('#email')?.focus({ preventScroll: true }), 450);
+  });
+
+  renderStudio();
+}
 
 const interestForm = document.querySelector('[data-interest-form]');
 const formStatus = document.querySelector('[data-form-status]');
@@ -424,8 +241,8 @@ interestForm?.addEventListener('submit', async (event) => {
     if (!response.ok) throw new Error(result.error || 'We could not save your interest.');
 
     interestForm.reset();
-    renderPrompt();
-    if (formStatus) formStatus.textContent = 'Thank you. Your interest is registered; no order or reservation has been created. Your verse remains available above to copy or share.';
+    renderStudio();
+    if (formStatus) formStatus.textContent = 'Thank you. Your interest is registered; no order or reservation has been created. Your Field Studio study remains available above.';
   } catch (error) {
     if (formStatus) formStatus.textContent = `${error.message} Please try again or email support@creova.one.`;
   } finally {

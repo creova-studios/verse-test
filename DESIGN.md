@@ -58,7 +58,7 @@ components:
 
 ## Overview
 
-**Creative North Star:** A living collaboration notebook: visitors can shape a small creative prompt and raise a hand before any product is offered.
+**Creative North Star:** A public field studio: visitors can compose a conceptual direction through form, weather, and ritual, then raise a hand before any product is offered.
 
 **Product context:** VERSE is CREOVA’s incubating lifestyle imprint. The first body of work spans garments and daily objects, but the public surface is a preview rather than a store or seasonal campaign.
 
@@ -102,7 +102,7 @@ Most geometry is square and ruled. The only pill is a compact status chip; butto
 - Study figures use authored SVG linework and numbered captions.
 - Focus-visible states use a two-pixel Earth Clay outline with offset.
 - Interactive targets are at least 44px on touch layouts.
-- The authored interaction is “Make a verse”: three plain-language choices produce a temporary creative prompt. Choices are only submitted if the visitor explicitly joins the interest list.
+- The authored interaction is “Field Studio”: three plain-language choices produce a temporary, public-safe study direction. Choices are only submitted if the visitor explicitly joins the interest list.
 
 ## Do's and Don'ts
 

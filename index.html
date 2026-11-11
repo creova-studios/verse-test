@@ -37,7 +37,7 @@
       <a class="brand-lockup" href="#top"><span class="wordmark">VERSE</span><span class="endorsement">A CREOVA IMPRINT</span></a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><span aria-hidden="true">↗</span></button>
       <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
-        <a href="#editions">Editions</a><a href="#living-verse">Living verse</a><a href="#field-notes">Field notes</a><a href="#interest">Register interest</a>
+        <a href="#editions">Editions</a><a href="#field-studio">Field studio</a><a href="#field-notes">Field notes</a><a href="#interest">Register interest</a>
       </nav>
     </header>
 
@@ -81,25 +81,118 @@
         </div>
       </section>
 
-      <section class="signal-section" aria-labelledby="signal-title" data-signal-deck data-rotate-ms="120000">
-        <div class="signal-heading">
-          <div><p class="section-label">04 / STUDIO SIGNAL</p><h2 id="signal-title">A changing note<br />from the process.</h2></div>
-          <p>Every two minutes, this public-facing signal reshuffles a cleared theme from the work. Internal measurements, construction specifications, production stages, and factory information remain private.</p>
-        </div>
-        <div class="composition-desk" data-signal-stage>
-          <div class="desk-canvas">
-            <p class="desk-label">VERSE / COMPOSITION INPUT</p>
-            <button class="desk-mark" type="button" data-signal-next><img src="/assets/verse-mark-on-paper.png" alt="" width="1024" height="1024" /><span>Press the mark to reshuffle</span></button>
-            <p class="desk-caption"><span>Input / 01</span><span>Public system</span></p>
+      <section class="field-studio" id="field-studio" aria-labelledby="field-studio-title" data-field-studio>
+        <div class="field-studio-heading" data-reveal>
+          <div>
+            <p class="section-label">04 / FIELD STUDIO</p>
+            <h2 id="field-studio-title">Compose a<br /><em>direction.</em></h2>
           </div>
-          <div class="desk-interface">
-            <div class="desk-topline"><p class="signal-code" data-signal-code>FORM / SIGNAL 01</p><p data-signal-position>Signal 1 of 6</p></div>
-            <div class="desk-current">
-              <div class="desk-copy"><h3 data-signal-headline>Ease before excess.</h3><p data-signal-body>Begin with how a form rests, moves, and earns its place in an ordinary day.</p><a class="text-action" data-signal-link href="/field-notes#note-001">Read the field note <span aria-hidden="true">↗</span></a></div>
-              <figure><img data-signal-image src="/assets/long-sleeve-study.svg" alt="Technical line study of a relaxed long sleeve garment" width="760" height="980" loading="lazy" decoding="async" /></figure>
+          <div class="field-studio-intro">
+            <p>Choose a form, a response to weather, and an everyday ritual. The study shifts with you.</p>
+            <p class="studio-boundary">A public creative exercise—not a product configurator, reservation, or released garment.</p>
+          </div>
+        </div>
+
+        <div class="field-studio-workbench">
+          <figure class="studio-stage" data-studio-stage data-form="relaxed" data-weather="open" data-ritual="worn" aria-labelledby="studio-study-title studio-study-desc">
+            <div class="studio-stage-topline"><span>VERSE / PUBLIC STUDY</span><span data-study-number>STUDY / 001</span></div>
+            <div class="studio-visual">
+              <p class="studio-canvas-word" aria-hidden="true"><span>VER</span><span>SE</span></p>
+              <svg viewBox="0 0 760 820" role="img">
+              <title id="studio-study-title">A conceptual VERSE form study</title>
+              <desc id="studio-study-desc">An abstract technical garment drawing that changes according to the selected form, weather, and ritual.</desc>
+              <g class="studio-guides" aria-hidden="true">
+                <path d="M90 90 H670 M90 730 H670 M380 62 V758" />
+                <circle cx="380" cy="410" r="292" />
+                <path d="M112 126 L144 94 M648 126 L616 94 M112 694 L144 726 M648 694 L616 726" />
+              </g>
+              <g class="studio-form studio-form-relaxed" aria-hidden="true">
+                <path class="form-fill" d="M279 205 L348 176 H412 L481 205 L596 306 L548 366 L488 324 L506 650 H254 L272 324 L212 366 L164 306Z" />
+                <path d="M348 176 Q380 224 412 176 M380 224 V650 M280 447 H480" />
+              </g>
+              <g class="studio-form studio-form-precise" aria-hidden="true">
+                <path class="form-fill" d="M300 196 L350 169 H410 L460 196 L548 286 L514 338 L466 308 L480 638 H280 L294 308 L246 338 L212 286Z" />
+                <path d="M350 169 L380 218 L410 169 M380 218 V638 M296 416 H464" />
+              </g>
+              <g class="studio-form studio-form-fluid" aria-hidden="true">
+                <path class="form-fill" d="M270 210 Q324 170 380 174 Q436 170 490 210 L582 330 L526 374 L475 323 L532 652 H228 L285 323 L234 374 L178 330Z" />
+                <path d="M314 187 Q348 252 448 205 M448 205 Q418 284 278 344 M278 344 Q374 387 501 321" />
+              </g>
+              <g class="studio-weather studio-weather-open" aria-hidden="true">
+                <path d="M333 178 Q380 258 427 178" />
+                <path class="weather-mark" d="M112 258 C142 240 168 241 198 258 M124 284 C154 267 180 269 210 287" />
+              </g>
+              <g class="studio-weather studio-weather-sheltered" aria-hidden="true">
+                <path class="weather-fill" d="M332 181 Q380 128 428 181 L410 244 H350Z" />
+                <path d="M350 182 Q380 218 410 182" />
+                <path class="weather-mark" d="M548 242 L596 278 M535 268 L582 304" />
+              </g>
+              <g class="studio-weather studio-weather-layered" aria-hidden="true">
+                <path class="weather-fill" d="M292 239 Q380 276 468 239 L486 572 Q380 616 274 572Z" />
+                <path d="M292 322 Q380 358 468 322 M280 491 Q380 527 480 491" />
+              </g>
+              <g class="studio-ritual studio-ritual-worn" aria-hidden="true">
+                <path class="ritual-mark" d="M139 603 Q180 641 220 604 M540 604 Q580 641 621 603" />
+              </g>
+              <g class="studio-ritual studio-ritual-folded" aria-hidden="true">
+                <path class="ritual-fill" d="M486 532 H634 V668 H486Z" />
+                <path d="M486 577 H634 M536 532 V668 M486 622 H634" />
+              </g>
+              <g class="studio-ritual studio-ritual-carried" aria-hidden="true">
+                <path class="ritual-fill" d="M488 472 Q566 440 632 490 L604 672 H500Z" />
+                <path d="M515 481 Q558 390 610 482 M516 543 H618" />
+              </g>
+              </svg>
+              <p class="studio-canvas-note" aria-hidden="true">Form in public / specifications stay private</p>
             </div>
-            <dl class="desk-data"><div><dt>State</dt><dd>In development</dd></div><div><dt>Authorship</dt><dd>House + future guests</dd></div><div><dt>Availability</dt><dd>Nothing for sale</dd></div></dl>
-            <div class="desk-footer"><span class="sr-only" data-signal-status aria-live="polite"></span><span>Auto-compose / 02:00</span><button type="button" data-signal-pause aria-pressed="false">Pause rotation</button></div>
+            <figcaption><span>Concept study / nothing for sale</span><span>Form · Weather · Ritual</span></figcaption>
+          </figure>
+
+          <div class="studio-controls">
+            <div class="studio-control-head">
+              <p class="section-label">YOUR INPUT</p>
+              <button class="studio-mark-action" type="button" data-compose-another>
+                <img src="/assets/verse-mark-on-paper.png" alt="" width="52" height="52" />
+                <span>Compose another</span>
+              </button>
+            </div>
+            <fieldset>
+              <legend><span>01</span> Form</legend>
+              <div class="studio-choice-row">
+                <button type="button" data-studio-choice="form" data-value="relaxed" aria-pressed="true">Relaxed</button>
+                <button type="button" data-studio-choice="form" data-value="precise" aria-pressed="false">Precise</button>
+                <button type="button" data-studio-choice="form" data-value="fluid" aria-pressed="false">Fluid</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span>02</span> Weather</legend>
+              <div class="studio-choice-row">
+                <button type="button" data-studio-choice="weather" data-value="open" aria-pressed="true">Open</button>
+                <button type="button" data-studio-choice="weather" data-value="sheltered" aria-pressed="false">Sheltered</button>
+                <button type="button" data-studio-choice="weather" data-value="layered" aria-pressed="false">Layered</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span>03</span> Ritual</legend>
+              <div class="studio-choice-row">
+                <button type="button" data-studio-choice="ritual" data-value="worn" aria-pressed="true">Worn</button>
+                <button type="button" data-studio-choice="ritual" data-value="folded" aria-pressed="false">Folded</button>
+                <button type="button" data-studio-choice="ritual" data-value="carried" aria-pressed="false">Carried</button>
+              </div>
+            </fieldset>
+
+            <div class="studio-result">
+              <output data-studio-output aria-live="polite">
+                <span data-study-code>STUDY / 001</span>
+                <strong data-study-line>Ease sets the form. Open to the air. Worn close.</strong>
+              </output>
+              <div class="studio-result-actions" aria-label="Save or follow this study">
+                <button type="button" data-copy-study>Copy study</button>
+                <button type="button" data-share-study>Share study</button>
+                <button type="button" data-follow-study>Follow this direction <span aria-hidden="true">↘</span></button>
+              </div>
+              <p class="studio-action-status" data-studio-status role="status" aria-live="polite"></p>
+            </div>
           </div>
         </div>
       </section>
@@ -113,172 +206,9 @@
         </div>
         <p class="field-notes-action"><a class="text-action" href="/field-notes">Read all field notes <span aria-hidden="true">↗</span></a></p>
       </section>
-
-      <section class="living-verse" id="living-verse" aria-labelledby="living-verse-title" data-outfit-story>
-        <div class="living-verse-heading">
-          <p class="section-label">06 / LIVING STORY / PROTOTYPE 001</p>
-          <h2 id="living-verse-title">The layer<br /><em>dilemma.</em></h2>
-          <p>A quiet studio morning becomes a small decision about weather, authorship, and what to carry. Choose a conceptual layer for our first recurring character.</p>
-        </div>
-        <div class="living-verse-grid">
-          <figure class="verse-stage story-stage" data-story-stage data-story-state="arrival" data-story-outfit="base" data-story-expression="neutral" aria-labelledby="story-stage-caption">
-            <div class="verse-stage-topline"><span>VERSE / THE LAYER DILEMMA</span><span data-story-position>01 / 04</span></div>
-            <svg viewBox="0 0 900 700" role="img" aria-labelledby="story-character-title story-character-desc">
-              <title id="story-character-title">An expressive character choosing a layer in a dressing studio</title>
-              <desc id="story-character-desc">The character enters, opens a wardrobe, reacts to three conceptual garment layers, chooses one, folds a textile, and walks out confidently.</desc>
-              <g class="story-room" aria-hidden="true">
-                <path class="room-line" d="M28 624 C194 611 354 638 505 619 S730 611 872 628" />
-                <path class="room-line" d="M28 86 C207 69 363 97 542 78 S748 78 872 91" />
-                <g class="room-window">
-                  <rect x="590" y="112" width="164" height="194" />
-                  <path d="M672 112 V306 M590 210 H754" />
-                  <path class="weather-line" d="M610 156 C644 137 680 139 714 157 M621 184 C656 166 690 170 726 190" />
-                </g>
-                <g class="room-mirror">
-                  <path d="M774 154 Q816 121 858 154 V518 Q816 545 774 518Z" />
-                  <path class="mirror-glint" d="M798 181 L817 162 M814 195 L841 168" />
-                </g>
-                <g class="wardrobe">
-                  <rect class="wardrobe-frame" x="54" y="126" width="252" height="438" />
-                  <path d="M180 126 V564 M67 550 H292" />
-                  <g class="wardrobe-interior">
-                    <path d="M84 172 H279" />
-                    <path class="hanger" d="M111 199 L135 182 L159 199 M135 182 V172" />
-                    <path class="hanging-layer hanging-overshirt" d="M100 199 L132 187 L166 199 L177 266 L157 274 L154 346 L113 346 L109 274 L90 266Z" />
-                    <path class="hanger" d="M176 199 L200 182 L224 199 M200 182 V172" />
-                    <path class="hanging-layer hanging-shell" d="M168 200 L198 187 L232 201 L246 269 L225 278 L225 345 L178 345 L177 278 L157 269Z" />
-                    <path class="folded-stack" d="M96 462 H159 V515 H96Z M170 443 H254 V515 H170Z" />
-                  </g>
-                  <g class="wardrobe-doors">
-                    <path class="door door-left" d="M54 126 H180 V564 H54Z" />
-                    <path class="door door-right" d="M180 126 H306 V564 H180Z" />
-                    <circle cx="164" cy="347" r="5" /><circle cx="196" cy="347" r="5" />
-                  </g>
-                </g>
-                <g class="room-bench">
-                  <path d="M581 534 H735 V580 H581Z M603 580 V621 M714 580 V621" />
-                  <path class="bench-textile" d="M596 516 C630 501 684 502 720 518 L707 544 H604Z" />
-                </g>
-              </g>
-
-              <g class="story-character" aria-hidden="true">
-                <g class="character-shadow"><ellipse cx="456" cy="627" rx="118" ry="18" /></g>
-                <g class="character-legs">
-                  <path class="trouser" d="M390 430 C408 420 434 420 454 430 L449 598 L373 598Z" />
-                  <path class="trouser" d="M452 430 C472 420 496 421 514 434 L535 598 L459 598Z" />
-                  <path class="shoe" d="M369 590 C394 596 422 597 450 590 L456 620 H363Z" />
-                  <path class="shoe" d="M459 591 C486 598 512 599 536 590 L553 619 H458Z" />
-                </g>
-                <g class="character-torso">
-                  <path class="base-shirt" d="M388 270 C414 248 439 240 459 240 C488 240 513 250 535 274 L548 448 H375Z" />
-                  <path class="shirt-detail" d="M421 252 L458 294 L497 252 M458 294 V448 M406 353 H510" />
-                </g>
-                <g class="character-arms">
-                  <path class="skin-fill" d="M389 286 C350 328 336 380 349 434 C356 452 372 452 380 436 L405 326Z" />
-                  <path class="skin-fill" d="M531 287 C568 329 578 380 564 434 C556 452 541 450 533 434 L515 326Z" />
-                  <path class="hand-line" d="M349 430 C340 447 342 461 354 470 M564 430 C571 447 567 461 555 470" />
-                </g>
-                <g class="character-neck"><path class="skin-fill" d="M430 238 L433 202 H484 L487 242 C468 258 449 258 430 238Z" /></g>
-                <g class="character-head">
-                  <path class="skin-fill" d="M405 142 C409 94 447 67 489 79 C531 91 545 134 527 178 C511 217 474 229 437 207 C414 194 402 169 405 142Z" />
-                  <path class="hair-fill" d="M407 145 C391 114 407 78 438 66 C468 43 516 60 533 89 C520 84 509 85 500 92 C476 75 451 83 437 103 C426 118 420 135 418 151Z" />
-                  <path class="hair-lock" d="M438 102 C456 117 478 115 500 92 M430 121 C447 132 463 131 478 119" />
-                  <g class="expression expression-neutral">
-                    <path d="M431 145 Q443 139 454 145 M482 145 Q494 139 505 145" />
-                    <path d="M449 181 Q468 189 489 179" />
-                  </g>
-                  <g class="expression expression-uncertain">
-                    <path d="M429 138 Q442 128 455 138 M483 145 Q495 141 507 147" />
-                    <circle cx="445" cy="151" r="3" /><circle cx="497" cy="152" r="3" />
-                    <path d="M452 188 Q469 177 488 189" />
-                  </g>
-                  <g class="expression expression-amused">
-                    <path d="M430 145 Q443 153 455 144 M483 144 Q495 153 507 143" />
-                    <path d="M447 181 Q469 204 493 178 Q469 216 447 181Z" />
-                  </g>
-                  <g class="expression expression-confident">
-                    <path d="M429 140 Q442 133 455 140 M483 140 Q496 133 508 140" />
-                    <circle cx="444" cy="149" r="3" /><circle cx="496" cy="149" r="3" />
-                    <path d="M448 178 Q471 197 495 174" />
-                  </g>
-                </g>
-
-                <g class="outfit-layer outfit-overshirt">
-                  <path d="M384 271 C414 247 437 245 459 249 C489 244 517 253 539 275 L571 359 L535 374 L527 466 H385 L376 374 L343 357Z" />
-                  <path d="M420 256 L458 301 L499 256 M458 301 V466 M405 355 H510 V419 H405Z" />
-                  <path class="stitch" d="M391 448 H521 M365 291 L353 354 M550 291 L562 354" />
-                </g>
-                <g class="outfit-layer outfit-shell">
-                  <path d="M382 269 C407 242 432 233 458 235 C493 233 521 247 542 273 L581 348 L542 375 L536 474 H376 L369 375 L333 348Z" />
-                  <path d="M415 247 C424 274 439 294 458 304 C478 292 492 273 502 245 M458 304 V474" />
-                  <path class="stitch" d="M390 448 C432 436 485 436 525 450" />
-                </g>
-                <g class="outfit-layer outfit-guest">
-                  <path d="M384 270 C414 244 436 239 458 243 C492 238 521 252 542 276 L568 362 L533 378 L527 470 H382 L376 378 L344 360Z" />
-                  <path d="M420 251 L458 298 L500 250 M458 298 V470" />
-                  <path class="guest-panel" d="M467 327 H522 V399 H467Z" />
-                  <path class="stitch" d="M472 333 H517 V394 H472Z M481 380 L494 343 L508 380 M486 367 H503" />
-                </g>
-                <g class="carried-textile">
-                  <path d="M526 371 L616 405 L575 535 L493 501Z" />
-                  <path d="M527 372 L575 535 M568 388 L519 512 M511 448 L597 465" />
-                </g>
-              </g>
-              <g class="motion-marks" aria-hidden="true"><path d="M332 592 Q311 608 328 627 M554 589 Q580 603 568 626" /></g>
-            </svg>
-
-            <div class="story-console">
-              <p class="story-status" data-story-status role="status" aria-live="polite">The studio is quiet. Our character has somewhere to be.</p>
-              <div class="story-actions">
-                <button class="story-primary" type="button" data-story-next>Enter the room <span aria-hidden="true">→</span></button>
-                <div class="outfit-choices" data-outfit-choices hidden aria-label="Choose a conceptual layer">
-                  <button type="button" data-outfit-choice="overshirt" aria-pressed="false"><span>01</span> Studio overshirt</button>
-                  <button type="button" data-outfit-choice="shell" aria-pressed="false"><span>02</span> Weather shell</button>
-                  <button type="button" data-outfit-choice="guest" aria-pressed="false"><span>03</span> Guest-marked layer</button>
-                </div>
-              </div>
-            </div>
-            <figcaption id="story-stage-caption"><span>Conceptual garments / nothing for sale</span><button type="button" data-story-replay>Restart story <span aria-hidden="true">↻</span></button></figcaption>
-          </figure>
-
-          <ol class="verse-lines story-beats" aria-label="The Layer Dilemma story beats">
-            <li class="verse-line" data-story-beat="arrival" data-active>
-              <span>01 / ARRIVAL</span><blockquote>A quiet room. A moving day.</blockquote><p>The character enters with a destination but no final layer.</p>
-            </li>
-            <li class="verse-line" data-story-beat="wardrobe">
-              <span>02 / DECISION</span><blockquote>The wardrobe has opinions.</blockquote><p>Open it and choose a conceptual direction.</p>
-            </li>
-            <li class="verse-line" data-story-beat="try">
-              <span>03 / REACTION</span><blockquote>The face tells the truth.</blockquote><p>Each layer receives a different, immediate response.</p>
-            </li>
-            <li class="verse-line" data-story-beat="resolved">
-              <span>04 / EXIT</span><blockquote>Chosen. Folded. Carried.</blockquote><p>The decision becomes part of an ordinary day.</p>
-            </li>
-          </ol>
-        </div>
-        <p class="verse-motion-note">Interactive character study based on planned VERSE themes. It does not depict a released product, confirmed collaborator, or available collection.</p>
-      </section>
-
-      <section class="prompt-lab" id="make-a-verse" aria-labelledby="prompt-title">
-        <div class="prompt-intro" data-reveal><p class="section-label">07 / MAKE A VERSE</p><h2 id="prompt-title">Leave a small creative trace.</h2><p>Choose one from each line. Your choices create a temporary prompt and are only sent if you register interest below.</p><button class="mark-action prompt-randomize" type="button" data-randomize-verse><img src="/assets/verse-mark-on-ink.png" alt="" width="52" height="52" /><span><strong>Surprise me</strong><small>Recompose the verse</small></span></button></div>
-        <div class="prompt-workbench" data-prompt-lab>
-          <fieldset><legend>Begin with a feeling</legend><div class="choice-row"><button type="button" data-choice="feeling" data-value="quiet" aria-pressed="true">Quiet</button><button type="button" data-choice="feeling" data-value="bold" aria-pressed="false">Bold</button><button type="button" data-choice="feeling" data-value="tender" aria-pressed="false">Tender</button></div></fieldset>
-          <fieldset><legend>Give it a movement</legend><div class="choice-row"><button type="button" data-choice="movement" data-value="fold" aria-pressed="true">Fold</button><button type="button" data-choice="movement" data-value="drift" aria-pressed="false">Drift</button><button type="button" data-choice="movement" data-value="hold" aria-pressed="false">Hold</button></div></fieldset>
-          <fieldset><legend>Mark it with a material</legend><div class="choice-row"><button type="button" data-choice="material" data-value="cotton" aria-pressed="true">Cotton</button><button type="button" data-choice="material" data-value="metal" aria-pressed="false">Metal</button><button type="button" data-choice="material" data-value="paper" aria-pressed="false">Paper</button></div></fieldset>
-          <div class="prompt-result">
-            <output class="prompt-output" data-prompt-output aria-live="polite"><span>YOUR VERSE / 001</span><strong>Quiet enough to fold; held in cotton.</strong></output>
-            <div class="prompt-actions" aria-label="Save or share your verse">
-              <button type="button" data-copy-verse>Copy my verse</button>
-              <button type="button" data-share-verse>Share my verse</button>
-            </div>
-            <p class="prompt-action-status" data-prompt-action-status role="status" aria-live="polite"></p>
-          </div>
-        </div>
-      </section>
-
       <section class="interest-section" id="interest" aria-labelledby="interest-title">
         <div class="interest-copy" data-reveal>
-          <p class="section-label">08 / FOLLOW THE MAKING</p>
+          <p class="section-label">06 / FOLLOW THE MAKING</p>
           <h2 id="interest-title">Raise your hand.<br />No queue implied.</h2>
           <p>Register interest to receive occasional VERSE field notes when there is something meaningful to share. Choose whether you want to wear, collaborate, or simply follow the process.</p>
           <div class="update-notes" aria-label="What VERSE updates may include">
@@ -293,7 +223,7 @@
           <fieldset><legend>I’m most interested in</legend><label><input type="radio" name="intent" value="wear" required /> Wearing VERSE</label><label><input type="radio" name="intent" value="collaborate" /> Collaborating on an edition</label><label><input type="radio" name="intent" value="follow" /> Following the making</label></fieldset>
           <div class="honeypot" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off" /></div>
           <label class="consent"><input type="checkbox" name="consent" value="yes" required /> I agree that CREOVA may email me about VERSE. I can unsubscribe at any time.</label>
-          <input type="hidden" name="feeling" value="quiet" /><input type="hidden" name="movement" value="fold" /><input type="hidden" name="material" value="cotton" />
+          <input type="hidden" name="form" value="relaxed" /><input type="hidden" name="weather" value="open" /><input type="hidden" name="ritual" value="worn" />
           <button class="submit-button" type="submit">Register interest <span aria-hidden="true">↗</span></button>
           <p class="form-meta">Read CREOVA’s <a href="https://www.creova.one/privacy-policy">privacy policy</a>. No payment information is collected.</p>
           <p class="form-status" data-form-status role="status" aria-live="polite"></p>
@@ -302,12 +232,12 @@
       </section>
 
       <section class="questions-section" id="questions" aria-labelledby="questions-title">
-        <div class="section-heading" data-reveal><p class="section-label">09 / GOOD TO KNOW</p><h2 id="questions-title">A few honest answers.</h2></div>
+        <div class="section-heading" data-reveal><p class="section-label">07 / GOOD TO KNOW</p><h2 id="questions-title">A few honest answers.</h2></div>
         <div class="questions-list">
           <details><summary>Can I buy VERSE now?<span aria-hidden="true">+</span></summary><p>No. VERSE is still in development. There is no shop, preorder, reservation list, confirmed price, or announced release date.</p></details>
-          <details><summary>What happens after I register?<span aria-hidden="true">+</span></summary><p>We store your email, your chosen area of interest, and your three creative-prompt choices so CREOVA can send relevant VERSE updates later. Registering does not place an order or guarantee access.</p></details>
+          <details><summary>What happens after I register?<span aria-hidden="true">+</span></summary><p>We store your email, your chosen area of interest, and your three Field Studio choices so CREOVA can send relevant VERSE updates later. Registering does not place an order or guarantee access.</p></details>
           <details><summary>How can artists and creators take part?<span aria-hidden="true">+</span></summary><p>Read the <a href="/creator-brief">Creator Brief</a>, then select “Collaborating on an edition” when you register. Guest Editions are a planned model; no collaborators or open calls have been announced yet.</p></details>
-          <details><summary>What can I do while VERSE is taking shape?<span aria-hidden="true">+</span></summary><p>Make a Verse above, copy or share it, and follow the process. We will add practical garment and material details when they are ready to be stated responsibly.</p></details>
+          <details><summary>What can I do while VERSE is taking shape?<span aria-hidden="true">+</span></summary><p>Compose a Field Studio direction, copy or share the study, and follow the process. We will add practical garment and material details when they are ready to be stated responsibly.</p></details>
         </div>
       </section>
     </main>

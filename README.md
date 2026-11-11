@@ -1,6 +1,6 @@
 # VERSE preview
 
-A standalone editorial preview for VERSE, CREOVA’s incubating lifestyle imprint. It includes the House / Guest Edition architecture, a playful creative prompt, and an explicit interest form designed for Cloudflare Pages + D1.
+A standalone editorial preview for VERSE, CREOVA’s incubating lifestyle imprint. It includes the House / Guest Edition architecture, an interactive Field Studio, and an explicit interest form designed for Cloudflare Pages + D1.
 
 ## Run locally
 
