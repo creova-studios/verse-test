@@ -88,15 +88,21 @@
             <h2 id="field-studio-title">Compose a<br /><em>direction.</em></h2>
           </div>
           <div class="field-studio-intro">
-            <p>Choose a form, a response to weather, and an everyday ritual. The study shifts with you.</p>
+            <p>Choose a form, a response to weather, and an everyday ritual. Then move between the composed silhouette and an ease table you can test by hand.</p>
             <p class="studio-boundary">A public creative exercise—not a product configurator, reservation, or released garment.</p>
           </div>
         </div>
 
         <div class="field-studio-workbench">
-          <figure class="studio-stage" data-studio-stage data-form="relaxed" data-weather="open" data-ritual="worn" aria-labelledby="studio-study-title studio-study-desc">
-            <div class="studio-stage-topline"><span>VERSE / PUBLIC STUDY</span><span data-study-number>STUDY / 001</span></div>
-            <div class="studio-visual">
+          <figure class="studio-stage" data-studio-stage data-form="relaxed" data-weather="open" data-ritual="worn" aria-label="Interactive conceptual VERSE study">
+            <div class="studio-stage-topline">
+              <span data-study-number>STUDY / 001</span>
+              <div class="studio-view-switch" role="group" aria-label="Study view">
+                <button type="button" data-studio-view="composition" aria-pressed="true">Composition</button>
+                <button type="button" data-studio-view="ease" aria-pressed="false">Ease table</button>
+              </div>
+            </div>
+            <div class="studio-visual" data-studio-panel="composition">
               <p class="studio-canvas-word" aria-hidden="true"><span>VER</span><span>SE</span></p>
               <svg viewBox="0 0 760 820" role="img">
               <title id="studio-study-title">A conceptual VERSE form study</title>
@@ -145,7 +151,51 @@
               </svg>
               <p class="studio-canvas-note" aria-hidden="true">Form in public / specifications stay private</p>
             </div>
-            <figcaption><span>Concept study / nothing for sale</span><span>Form · Weather · Ritual</span></figcaption>
+            <div class="studio-ease" data-studio-panel="ease" hidden>
+              <div class="studio-ease-copy">
+                <span>GESTURE / EASE</span>
+                <p>Move across the garment, or use the controls below, to lift each panel from the table.</p>
+              </div>
+              <svg class="studio-ease-canvas" data-ease-canvas viewBox="0 0 760 620" role="img" aria-labelledby="ease-title ease-desc">
+                <title id="ease-title">Isometric long-sleeve ease study</title>
+                <desc id="ease-desc">A garment body and two sleeve panels can be raised to explore their relationship.</desc>
+                <g class="ease-guides" aria-hidden="true">
+                  <path d="M70 495 L380 595 L700 444 M78 195 L390 94 L690 236" />
+                  <path d="M92 142 V500 M678 108 V465" />
+                </g>
+                <g class="ease-part ease-left" data-ease-part="left" role="button" tabindex="0" focusable="true" aria-label="Lift left cuff" aria-pressed="false">
+                  <path class="ease-side" d="M270 238 L173 264 L83 344 L83 361 L151 389 L297 276 L297 260Z" />
+                  <path class="ease-face" d="M270 238 L173 264 L83 344 L151 372 L297 260Z" />
+                  <path class="ease-crease" d="M173 264 L151 372" />
+                </g>
+                <g class="ease-part ease-right" data-ease-part="right" role="button" tabindex="0" focusable="true" aria-label="Lift right cuff" aria-pressed="false">
+                  <path class="ease-side" d="M545 294 L619 330 L688 428 L688 445 L631 476 L518 342 L518 326Z" />
+                  <path class="ease-face" d="M545 294 L619 330 L688 428 L631 459 L518 326Z" />
+                  <path class="ease-crease" d="M619 330 L631 459" />
+                </g>
+                <g class="ease-part ease-body" data-ease-part="body" data-active role="button" tabindex="0" focusable="true" aria-label="Lift garment body" aria-pressed="true">
+                  <path class="ease-side" d="M268 220 L425 158 L578 296 L578 318 L414 407 L268 251Z" />
+                  <path class="ease-face" d="M268 220 L425 158 L578 296 L414 385 L268 236Z" />
+                  <path class="ease-neck" d="M369 196 Q405 178 439 207 Q425 244 387 244 Q365 226 369 196Z" />
+                  <path class="ease-pocket" d="M389 276 L438 253 L477 291 L428 317Z" />
+                  <path class="ease-crease" d="M405 248 L415 367" />
+                </g>
+              </svg>
+              <div class="studio-ease-tools">
+                <div class="studio-ease-parts" role="group" aria-label="Panel to lift">
+                  <button type="button" data-ease-select="left" aria-pressed="false">Left cuff</button>
+                  <button type="button" data-ease-select="body" aria-pressed="true">Body</button>
+                  <button type="button" data-ease-select="right" aria-pressed="false">Right cuff</button>
+                </div>
+                <label class="studio-ease-intensity">Lift
+                  <input type="range" min="1" max="3" value="2" step="1" data-ease-intensity aria-label="Ease table lift intensity" />
+                  <output data-ease-intensity-label>Measured</output>
+                </label>
+                <button class="studio-ease-play" type="button" data-ease-play>Play gesture</button>
+              </div>
+              <p class="studio-ease-readout" data-ease-readout role="status" aria-live="polite">Body / measured lift</p>
+            </div>
+            <figcaption><span>Concept study / nothing for sale</span><span data-studio-view-label>Composition / Form · Weather · Ritual</span></figcaption>
           </figure>
 
           <div class="studio-controls">
@@ -181,6 +231,18 @@
               </div>
             </fieldset>
 
+            <section class="studio-reading" aria-labelledby="studio-reading-title">
+              <div class="studio-reading-head">
+                <h3 id="studio-reading-title">Field reading</h3>
+                <span>Generated from your choices</span>
+              </div>
+              <dl>
+                <div><dt>Form</dt><dd><strong data-reading-form-title>Open volume</strong><span data-reading-form-note>Room around the body keeps movement as the starting point.</span></dd></div>
+                <div><dt>Weather</dt><dd><strong data-reading-weather-title>Air in the system</strong><span data-reading-weather-note>Exposure and changing temperature remain part of the study.</span></dd></div>
+                <div><dt>Ritual</dt><dd><strong data-reading-ritual-title>Daily wear</strong><span data-reading-ritual-note>The direction begins with repeated, ordinary use.</span></dd></div>
+              </dl>
+            </section>
+
             <div class="studio-result">
               <output data-studio-output aria-live="polite">
                 <span data-study-code>STUDY / 001</span>
@@ -194,6 +256,12 @@
               <p class="studio-action-status" data-studio-status role="status" aria-live="polite"></p>
             </div>
           </div>
+        </div>
+
+        <div class="studio-method" aria-label="How Field Studio works">
+          <p><span>01 / COMPOSE</span>Your three choices build one of 27 public study directions.</p>
+          <p><span>02 / TEST</span>The ease table turns the drawing into a small spatial gesture.</p>
+          <p><span>03 / CARRY</span>Copy, share, or attach the direction when you register interest.</p>
         </div>
       </section>
 

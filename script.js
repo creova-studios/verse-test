@@ -85,6 +85,30 @@ const studioCopy = {
   },
 };
 
+const studioReadings = {
+  form: {
+    relaxed: ['Open volume', 'Room around the body keeps movement as the starting point.'],
+    precise: ['Held geometry', 'A closer outline gives each seam and proportion more visual weight.'],
+    fluid: ['Moving line', 'The silhouette is allowed to shift rather than resolve into one fixed edge.'],
+  },
+  weather: {
+    open: ['Air in the system', 'Exposure and changing temperature remain part of the study.'],
+    sheltered: ['A protective edge', 'Coverage gathers around the body when conditions turn.'],
+    layered: ['Changeable response', 'The direction leaves room to add, remove, and adapt through the day.'],
+  },
+  ritual: {
+    worn: ['Daily wear', 'The direction begins with repeated, ordinary use.'],
+    folded: ['Pause and return', 'How the piece rests between uses becomes part of its character.'],
+    carried: ['Kept within reach', 'The study follows the body even when it is not being worn.'],
+  },
+};
+
+const requestedStudy = new URLSearchParams(window.location.search);
+Object.entries(studioOptions).forEach(([name, values]) => {
+  const value = requestedStudy.get(name);
+  if (value && values.includes(value)) studioState[name] = value;
+});
+
 const getStudyNumber = () => {
   const index = (studioOptions.form.indexOf(studioState.form) * 9)
     + (studioOptions.weather.indexOf(studioState.weather) * 3)
@@ -98,6 +122,13 @@ const getStudyLine = () => [
   studioCopy.weather[studioState.weather],
   studioCopy.ritual[studioState.ritual],
 ].join(' ');
+
+const getStudyUrl = () => {
+  const url = new URL(window.location.href);
+  Object.entries(studioState).forEach(([name, value]) => url.searchParams.set(name, value));
+  url.hash = 'field-studio';
+  return url.toString();
+};
 
 const renderStudio = ({ clearStatus = true } = {}) => {
   if (!fieldStudio) return;
@@ -115,6 +146,14 @@ const renderStudio = ({ clearStatus = true } = {}) => {
   });
   const line = fieldStudio.querySelector('[data-study-line]');
   if (line) line.textContent = getStudyLine();
+
+  Object.entries(studioState).forEach(([name, value]) => {
+    const [title, note] = studioReadings[name][value];
+    const titleElement = fieldStudio.querySelector(`[data-reading-${name}-title]`);
+    const noteElement = fieldStudio.querySelector(`[data-reading-${name}-note]`);
+    if (titleElement) titleElement.textContent = title;
+    if (noteElement) noteElement.textContent = note;
+  });
 
   Object.entries(studioState).forEach(([name, value]) => {
     fieldStudio.querySelectorAll(`[data-studio-choice="${name}"]`).forEach((button) => {
@@ -143,7 +182,7 @@ const copyWithSelection = (text) => {
   return copied;
 };
 
-const getStudyText = () => `STUDY / ${getStudyNumber()}\n${getStudyLine()}\nVERSE, a CREOVA imprint · https://verse.creova.one`;
+const getStudyText = () => `STUDY / ${getStudyNumber()}\n${getStudyLine()}\n${getStudyUrl()}\nVERSE, a CREOVA imprint · concept study, nothing for sale`;
 
 const copyStudy = async () => {
   const status = fieldStudio?.querySelector('[data-studio-status]');
@@ -158,9 +197,92 @@ const copyStudy = async () => {
   }
 };
 
+let studioView = 'composition';
+let easePart = 'body';
+let easeTourTimeouts = [];
+
+const setStudioView = (view) => {
+  if (!fieldStudio || !['composition', 'ease'].includes(view)) return;
+  studioView = view;
+  fieldStudio.querySelectorAll('[data-studio-view]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.studioView === view));
+  });
+  fieldStudio.querySelectorAll('[data-studio-panel]').forEach((panel) => {
+    panel.hidden = panel.dataset.studioPanel !== view;
+  });
+  const label = fieldStudio.querySelector('[data-studio-view-label]');
+  if (label) label.textContent = view === 'ease' ? 'Ease table / body · cuffs · lift' : 'Composition / Form · Weather · Ritual';
+};
+
+const getEaseIntensity = () => {
+  const input = fieldStudio?.querySelector('[data-ease-intensity]');
+  return input instanceof HTMLInputElement ? Number(input.value) : 2;
+};
+
+const setEasePart = (part, { announce = true } = {}) => {
+  if (!fieldStudio || !['left', 'body', 'right'].includes(part)) return;
+  easePart = part;
+  const canvas = fieldStudio.querySelector('[data-ease-canvas]');
+  if (canvas instanceof SVGElement) canvas.style.setProperty('--ease-level', String(getEaseIntensity()));
+  fieldStudio.querySelectorAll('[data-ease-part]').forEach((element) => {
+    const selected = element.dataset.easePart === part;
+    element.toggleAttribute('data-active', selected);
+    element.setAttribute('aria-pressed', String(selected));
+  });
+  fieldStudio.querySelectorAll('[data-ease-select]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.easeSelect === part));
+  });
+  const names = { left: 'Left cuff', body: 'Body', right: 'Right cuff' };
+  const intensities = { 1: 'quiet', 2: 'measured', 3: 'pronounced' };
+  const readout = fieldStudio.querySelector('[data-ease-readout]');
+  if (readout) {
+    const text = `${names[part]} / ${intensities[getEaseIntensity()]} lift`;
+    if (announce || readout.textContent !== text) readout.textContent = text;
+  }
+};
+
+const stopEaseTour = () => {
+  easeTourTimeouts.forEach((timeout) => window.clearTimeout(timeout));
+  easeTourTimeouts = [];
+  const playButton = fieldStudio?.querySelector('[data-ease-play]');
+  if (playButton instanceof HTMLButtonElement) {
+    playButton.disabled = false;
+    playButton.textContent = 'Play gesture';
+  }
+};
+
+const playEaseTour = () => {
+  if (!fieldStudio) return;
+  stopEaseTour();
+  setStudioView('ease');
+  const playButton = fieldStudio.querySelector('[data-ease-play]');
+  if (playButton instanceof HTMLButtonElement) {
+    playButton.disabled = true;
+    playButton.textContent = 'Playing…';
+  }
+  if (reducedMotionPreference) {
+    setEasePart('body');
+    stopEaseTour();
+    return;
+  }
+  ['left', 'body', 'right', 'body'].forEach((part, index, sequence) => {
+    easeTourTimeouts.push(window.setTimeout(() => {
+      setEasePart(part);
+      if (index === sequence.length - 1) stopEaseTour();
+    }, index * 720));
+  });
+};
+
 if (fieldStudio) {
   fieldStudio.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
+    const viewButton = event.target.closest('[data-studio-view]');
+    if (viewButton instanceof HTMLButtonElement) {
+      stopEaseTour();
+      setStudioView(viewButton.dataset.studioView);
+      if (viewButton.dataset.studioView === 'ease') setEasePart(easePart, { announce: false });
+      return;
+    }
     const choiceButton = event.target.closest('[data-studio-choice]');
     if (choiceButton instanceof HTMLButtonElement) {
       const choice = choiceButton.dataset.studioChoice;
@@ -170,7 +292,42 @@ if (fieldStudio) {
         renderStudio();
       }
     }
+    const easeButton = event.target.closest('[data-ease-select]');
+    if (easeButton instanceof HTMLButtonElement) {
+      stopEaseTour();
+      setEasePart(easeButton.dataset.easeSelect);
+    }
   });
+
+  fieldStudio.querySelectorAll('[data-ease-part]').forEach((part) => {
+    const select = () => {
+      stopEaseTour();
+      setEasePart(part.dataset.easePart, { announce: document.activeElement === part });
+    };
+    part.addEventListener('pointerenter', select);
+    part.addEventListener('focus', select);
+    part.addEventListener('click', select);
+    part.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        select();
+      }
+    });
+  });
+
+  fieldStudio.querySelector('[data-ease-canvas]')?.addEventListener('pointerleave', () => {
+    if (!fieldStudio.contains(document.activeElement)) setEasePart('body', { announce: false });
+  });
+
+  fieldStudio.querySelector('[data-ease-intensity]')?.addEventListener('input', (event) => {
+    if (!(event.target instanceof HTMLInputElement)) return;
+    const labels = { 1: 'Quiet', 2: 'Measured', 3: 'Pronounced' };
+    const output = fieldStudio.querySelector('[data-ease-intensity-label]');
+    if (output) output.textContent = labels[event.target.value];
+    setEasePart(easePart);
+  });
+
+  fieldStudio.querySelector('[data-ease-play]')?.addEventListener('click', playEaseTour);
 
   fieldStudio.querySelector('[data-compose-another]')?.addEventListener('click', () => {
     const previous = JSON.stringify(studioState);
@@ -196,7 +353,7 @@ if (fieldStudio) {
       await navigator.share({
         title: `VERSE Study / ${getStudyNumber()}`,
         text: getStudyLine(),
-        url: 'https://verse.creova.one/#field-studio',
+        url: getStudyUrl(),
       });
       if (status) status.textContent = 'Study shared.';
     } catch (error) {
@@ -211,6 +368,8 @@ if (fieldStudio) {
   });
 
   renderStudio();
+  setStudioView(studioView);
+  setEasePart(easePart, { announce: false });
 }
 
 const interestForm = document.querySelector('[data-interest-form]');

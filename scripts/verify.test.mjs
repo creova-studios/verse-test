@@ -134,6 +134,18 @@ test('Field Studio is customer-led, public-safe, and motion-aware', () => {
   assert.match(script, /getStudyNumber/);
   assert.match(script, /renderStudio/);
   assert.match(script, /prefers-reduced-motion:\s*reduce/i);
+  assert.match(html, /data-studio-view="composition"[^>]+aria-pressed="true"/i);
+  assert.match(html, /data-studio-view="ease"[^>]+aria-pressed="false"/i);
+  assert.match(html, /data-ease-part="body"[^>]+role="button"[^>]+tabindex="0"/i);
+  assert.match(html, /data-ease-intensity[^>]+aria-label="Ease table lift intensity"/i);
+  assert.match(html, /data-reading-form-title/i);
+  assert.match(html, /one of 27 public study directions/i);
+  assert.match(script, /setEasePart/);
+  assert.match(script, /playEaseTour/);
+  assert.match(script, /getStudyUrl/);
+  assert.match(script, /url\.searchParams\.set\(name, value\)/i);
+  assert.match(css, /\.ease-part\[data-active\]/i);
+  assert.match(css, /\.studio-reading/i);
   assert.doesNotMatch(script, /setInterval|data-outfit-story|outfitResponses/i);
   assert.doesNotMatch(html, /Living Story|The layer[\s\S]*dilemma|data-outfit-choice/i);
   assert.doesNotMatch(css, /character-enter|story-character|outfit-layer/i);
