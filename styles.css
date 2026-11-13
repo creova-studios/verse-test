@@ -139,7 +139,10 @@ fieldset { min-width: 0; }
 .studio-stage svg path, .studio-stage svg circle { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .studio-stage .studio-guides { opacity: .24; }
 .studio-stage .studio-guides path { stroke-width: 1.1; stroke-dasharray: 5 12; }
-.studio-form, .studio-weather, .studio-ritual { opacity: 0; transform: translateY(8px); transition: opacity 320ms ease-out, transform 620ms var(--ease); }
+.studio-form, .studio-weather, .studio-ritual { opacity: 0; transform: translateY(8px); transition: opacity 320ms ease-out, transform 620ms var(--ease); position: relative; }
+.studio-form { z-index: 3; }
+.studio-weather { z-index: 2; }
+.studio-ritual { z-index: 1; }
 .studio-stage .form-fill { fill: rgba(45,16,17,.7); }
 .studio-stage .weather-fill { fill: rgba(136,119,89,.72); }
 .studio-stage .ritual-fill { fill: rgba(241,236,228,.14); }
