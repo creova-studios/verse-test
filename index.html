@@ -82,7 +82,7 @@
             <h2 id="field-studio-title">Compose a<br /><em>direction.</em></h2>
           </div>
           <div class="field-studio-intro">
-            <p>Choose a form, a response to weather, and an everyday ritual. Then move between the composed silhouette and an ease table you can test by hand.</p>
+            <p>Choose three cues. VERSE turns them into a public study you can move, keep, and share.</p>
             <p class="studio-boundary">A public creative exercise—not a product configurator, reservation, or released garment.</p>
           </div>
         </div>
@@ -97,6 +97,7 @@
               </div>
             </div>
             <div class="studio-visual" data-studio-panel="composition">
+              <div class="studio-axis" aria-hidden="true"><span>FORM</span><span>WEATHER</span><span>RITUAL</span></div>
               <p class="studio-canvas-word" aria-hidden="true"><span>VER</span><span>SE</span></p>
               <svg viewBox="0 0 760 820" role="img">
               <title id="studio-study-title">A conceptual VERSE form study</title>
@@ -189,39 +190,58 @@
               </div>
               <p class="studio-ease-readout" data-ease-readout role="status" aria-live="polite">Body / measured lift</p>
             </div>
+            <div class="studio-result studio-field-tag">
+              <span class="studio-tag-cord" aria-hidden="true"></span>
+              <output data-studio-output aria-live="polite">
+                <span data-study-code>STUDY / 001</span>
+                <strong data-study-line>Ease sets the form. Open to the air. Worn close.</strong>
+                <small><span data-study-form>Relaxed</span> / <span data-study-weather>Open</span> / <span data-study-ritual>Worn</span></small>
+              </output>
+              <div class="studio-result-actions" aria-label="Save or follow this study">
+                <button type="button" data-copy-study>Copy study</button>
+                <button type="button" data-share-study>Share study</button>
+                <button type="button" data-follow-study>Follow this direction <span aria-hidden="true">↘</span></button>
+              </div>
+              <p class="studio-action-status" data-studio-status role="status" aria-live="polite"></p>
+            </div>
             <figcaption><span>Concept study / nothing for sale</span><span data-studio-view-label>Composition / Form · Weather · Ritual</span></figcaption>
           </figure>
 
           <div class="studio-controls">
             <div class="studio-control-head">
-              <p class="section-label">YOUR INPUT</p>
+              <div><p class="section-label">FIELD DESK / 27 DIRECTIONS</p><h3>Build the study.</h3></div>
               <button class="studio-mark-action" type="button" data-compose-another>
                 <img src="/assets/verse-mark-on-paper.png" alt="" width="52" height="52" />
-                <span>Compose another</span>
+                <span>Shuffle cues</span>
               </button>
             </div>
+            <ol class="studio-index" aria-label="Current study cues">
+              <li data-studio-index="form"><span>01</span><strong data-study-form>Relaxed</strong></li>
+              <li data-studio-index="weather"><span>02</span><strong data-study-weather>Open</strong></li>
+              <li data-studio-index="ritual"><span>03</span><strong data-study-ritual>Worn</strong></li>
+            </ol>
             <fieldset>
               <legend><span>01</span> Form</legend>
               <div class="studio-choice-row">
-                <button type="button" data-studio-choice="form" data-value="relaxed" aria-pressed="true">Relaxed</button>
-                <button type="button" data-studio-choice="form" data-value="precise" aria-pressed="false">Precise</button>
-                <button type="button" data-studio-choice="form" data-value="fluid" aria-pressed="false">Fluid</button>
+                <button type="button" data-studio-choice="form" data-value="relaxed" aria-pressed="true"><strong>Relaxed</strong><span>room to move</span></button>
+                <button type="button" data-studio-choice="form" data-value="precise" aria-pressed="false"><strong>Precise</strong><span>held geometry</span></button>
+                <button type="button" data-studio-choice="form" data-value="fluid" aria-pressed="false"><strong>Fluid</strong><span>moving line</span></button>
               </div>
             </fieldset>
             <fieldset>
               <legend><span>02</span> Weather</legend>
               <div class="studio-choice-row">
-                <button type="button" data-studio-choice="weather" data-value="open" aria-pressed="true">Open</button>
-                <button type="button" data-studio-choice="weather" data-value="sheltered" aria-pressed="false">Sheltered</button>
-                <button type="button" data-studio-choice="weather" data-value="layered" aria-pressed="false">Layered</button>
+                <button type="button" data-studio-choice="weather" data-value="open" aria-pressed="true"><strong>Open</strong><span>air in the system</span></button>
+                <button type="button" data-studio-choice="weather" data-value="sheltered" aria-pressed="false"><strong>Sheltered</strong><span>protective edge</span></button>
+                <button type="button" data-studio-choice="weather" data-value="layered" aria-pressed="false"><strong>Layered</strong><span>changeable response</span></button>
               </div>
             </fieldset>
             <fieldset>
               <legend><span>03</span> Ritual</legend>
               <div class="studio-choice-row">
-                <button type="button" data-studio-choice="ritual" data-value="worn" aria-pressed="true">Worn</button>
-                <button type="button" data-studio-choice="ritual" data-value="folded" aria-pressed="false">Folded</button>
-                <button type="button" data-studio-choice="ritual" data-value="carried" aria-pressed="false">Carried</button>
+                <button type="button" data-studio-choice="ritual" data-value="worn" aria-pressed="true"><strong>Worn</strong><span>daily repetition</span></button>
+                <button type="button" data-studio-choice="ritual" data-value="folded" aria-pressed="false"><strong>Folded</strong><span>pause and return</span></button>
+                <button type="button" data-studio-choice="ritual" data-value="carried" aria-pressed="false"><strong>Carried</strong><span>kept within reach</span></button>
               </div>
             </fieldset>
 
@@ -237,26 +257,10 @@
               </dl>
             </section>
 
-            <div class="studio-result">
-              <output data-studio-output aria-live="polite">
-                <span data-study-code>STUDY / 001</span>
-                <strong data-study-line>Ease sets the form. Open to the air. Worn close.</strong>
-              </output>
-              <div class="studio-result-actions" aria-label="Save or follow this study">
-                <button type="button" data-copy-study>Copy study</button>
-                <button type="button" data-share-study>Share study</button>
-                <button type="button" data-follow-study>Follow this direction <span aria-hidden="true">↘</span></button>
-              </div>
-              <p class="studio-action-status" data-studio-status role="status" aria-live="polite"></p>
-            </div>
           </div>
         </div>
 
-        <div class="studio-method" aria-label="How Field Studio works">
-          <p><span>01 / COMPOSE</span>Your three choices build one of 27 public study directions.</p>
-          <p><span>02 / TEST</span>The ease table turns the drawing into a small spatial gesture.</p>
-          <p><span>03 / CARRY</span>Copy, share, or attach the direction when you register interest.</p>
-        </div>
+        <p class="studio-method-line"><span>27 public directions</span><span>One spatial gesture</span><span>Nothing for sale</span></p>
       </section>
 
       <section class="field-notes-preview" id="field-notes" aria-labelledby="field-notes-title">

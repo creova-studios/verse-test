@@ -146,7 +146,7 @@ test('customer preview offers useful interactions and honest answers', () => {
   assert.match(script, /navigator\.share/);
   assert.match(script, /AbortError/);
   assert.match(html, /data-compose-another/i);
-  assert.match(html, /Compose another/i);
+  assert.match(html, /Shuffle cues/i);
   assert.match(script, /studioOptions/);
   assert.match(script, /A new study direction has been composed/i);
 });
@@ -169,10 +169,14 @@ test('Field Studio is customer-led, public-safe, and motion-aware', () => {
   assert.match(html, /data-ease-part="body"[^>]+role="button"[^>]+tabindex="0"/i);
   assert.match(html, /data-ease-intensity[^>]+aria-label="Ease table lift intensity"/i);
   assert.match(html, /data-reading-form-title/i);
-  assert.match(html, /one of 27 public study directions/i);
+  assert.match(html, /27 public directions/i);
+  assert.match(html, /studio-field-tag/i);
+  assert.match(html, /data-study-form/i);
   assert.match(script, /setEasePart/);
   assert.match(script, /playEaseTour/);
   assert.match(script, /getStudyUrl/);
+  assert.match(script, /new URL\(['"]https:\/\/verse\.creova\.one\/['"]\)/i);
+  assert.match(script, /history\.replaceState/i);
   assert.match(script, /url\.searchParams\.set\(name, value\)/i);
   assert.match(css, /\.ease-part\[data-active\]/i);
   assert.match(css, /\.studio-reading/i);

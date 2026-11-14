@@ -67,6 +67,12 @@ const studioOptions = {
   ritual: ['worn', 'folded', 'carried'],
 };
 
+const studioLabels = {
+  form: { relaxed: 'Relaxed', precise: 'Precise', fluid: 'Fluid' },
+  weather: { open: 'Open', sheltered: 'Sheltered', layered: 'Layered' },
+  ritual: { worn: 'Worn', folded: 'Folded', carried: 'Carried' },
+};
+
 const studioCopy = {
   form: {
     relaxed: 'Ease sets the form.',
@@ -124,13 +130,20 @@ const getStudyLine = () => [
 ].join(' ');
 
 const getStudyUrl = () => {
-  const url = new URL(window.location.href);
+  const url = new URL('https://verse.creova.one/');
   Object.entries(studioState).forEach(([name, value]) => url.searchParams.set(name, value));
   url.hash = 'field-studio';
   return url.toString();
 };
 
-const renderStudio = ({ clearStatus = true } = {}) => {
+const syncStudioUrl = () => {
+  const url = new URL(window.location.href);
+  Object.entries(studioState).forEach(([name, value]) => url.searchParams.set(name, value));
+  url.hash = 'field-studio';
+  window.history.replaceState({}, '', url);
+};
+
+const renderStudio = ({ clearStatus = true, syncUrl = false } = {}) => {
   if (!fieldStudio) return;
   const stage = fieldStudio.querySelector('[data-studio-stage]');
   const number = getStudyNumber();
@@ -161,7 +174,20 @@ const renderStudio = ({ clearStatus = true } = {}) => {
     });
     const hiddenInput = document.querySelector(`input[name="${name}"]`);
     if (hiddenInput instanceof HTMLInputElement) hiddenInput.value = value;
+    fieldStudio.querySelectorAll(`[data-study-${name}]`).forEach((element) => {
+      element.textContent = studioLabels[name][value];
+    });
   });
+
+  if (syncUrl) syncStudioUrl();
+
+  const tag = fieldStudio.querySelector('.studio-field-tag');
+  if (!reducedMotionPreference && tag instanceof HTMLElement && typeof tag.animate === 'function') {
+    tag.animate(
+      [{ transform: 'rotate(-1.1deg)' }, { transform: 'rotate(1.2deg)' }],
+      { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' },
+    );
+  }
 
   if (clearStatus) {
     const status = fieldStudio.querySelector('[data-studio-status]');
@@ -289,7 +315,7 @@ if (fieldStudio) {
       const value = choiceButton.dataset.value;
       if (choice && value && choice in studioState && studioOptions[choice].includes(value)) {
         studioState[choice] = value;
-        renderStudio();
+        renderStudio({ syncUrl: true });
       }
     }
     const easeButton = event.target.closest('[data-ease-select]');
@@ -336,7 +362,7 @@ if (fieldStudio) {
         studioState[name] = values[Math.floor(Math.random() * values.length)];
       });
     } while (JSON.stringify(studioState) === previous);
-    renderStudio({ clearStatus: false });
+    renderStudio({ clearStatus: false, syncUrl: true });
     const status = fieldStudio.querySelector('[data-studio-status]');
     if (status) status.textContent = 'A new study direction has been composed.';
   });
