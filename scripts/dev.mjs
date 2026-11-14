@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { basename, extname, join, normalize } from 'node:path';
+import { injectSiteMetadata } from './site-metadata.mjs';
 
 const args = process.argv.slice(2);
 const portIndex = args.indexOf('--port');
@@ -46,9 +47,12 @@ const server = createServer(async (request, response) => {
       }
     }
     if (!filePath) throw new Error('Not a file');
-    const body = await readFile(filePath);
+    const extension = extname(filePath);
+    const body = extension === '.html'
+      ? injectSiteMetadata(await readFile(filePath, 'utf8'), basename(filePath))
+      : await readFile(filePath);
     response.writeHead(200, {
-      'Content-Type': types.get(extname(filePath)) ?? 'application/octet-stream',
+      'Content-Type': types.get(extension) ?? 'application/octet-stream',
       'Cache-Control': 'no-store',
     });
     response.end(body);

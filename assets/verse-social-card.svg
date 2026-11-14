@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">VERSE social preview</title>
+  <desc id="desc">VERSE, a CREOVA imprint, beside a technical long-sleeve garment study.</desc>
+  <rect width="1200" height="630" fill="#2d1011"/>
+  <rect x="770" width="430" height="630" fill="#f1ece4"/>
+  <path d="M770 0v630" stroke="#887759" stroke-width="3"/>
+  <g fill="#f1ece4" font-family="Avenir Next, Century Gothic, sans-serif">
+    <text x="64" y="92" font-size="22" font-weight="600" letter-spacing="5">A CREOVA IMPRINT</text>
+    <text x="54" y="292" font-size="168" font-weight="700" letter-spacing="-10">VERSE</text>
+    <text x="64" y="370" font-size="34" font-weight="400">Things worth keeping begin with attention.</text>
+  </g>
+  <path d="M64 458h640" stroke="#cdbfae" stroke-width="2"/>
+  <g fill="#cdbfae" font-family="SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="3">
+    <text x="64" y="506">IN DEVELOPMENT</text>
+    <text x="64" y="548">RELEASE UNANNOUNCED · NOTHING FOR SALE</text>
+  </g>
+  <g transform="translate(768 36) scale(.55)" fill="none" stroke="#2d1011" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M286 126 196 167 91 338l80 48 70-92-25 557h328l-25-557 70 92 80-48-105-171-90-41"/>
+    <path d="M286 126c13 39 51 61 94 61s81-22 94-61"/>
+    <path d="M307 130c10 20 38 32 73 32s63-12 73-32" stroke-dasharray="14 15"/>
+    <path d="M216 851h328M171 386l-35 363 82 18M589 386l35 363-82 18"/>
+    <path d="M136 749l82 18M624 749l-82 18M313 286h134v153H313z" stroke-dasharray="11 14" opacity=".55"/>
+    <path d="M380 187v664" opacity=".2"/>
+  </g>
+  <g fill="#2d1011" font-family="SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="3">
+    <text x="810" y="62">FORM STUDY / 01</text>
+    <text x="964" y="594">VERSE.CREOVA.ONE</text>
+  </g>
+</svg>

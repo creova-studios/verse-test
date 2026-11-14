@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { injectSiteMetadata, metadataPages } from './site-metadata.mjs';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const css = await readFile(new URL('../styles.css', import.meta.url), 'utf8');
@@ -9,6 +10,9 @@ const architecture = await readFile(new URL('../docs/brand/architecture.md', imp
 const fieldNotes = await readFile(new URL('../field-notes.html', import.meta.url), 'utf8');
 const creatorBrief = await readFile(new URL('../creator-brief.html', import.meta.url), 'utf8');
 const devServer = await readFile(new URL('../scripts/dev.mjs', import.meta.url), 'utf8');
+const buildScript = await readFile(new URL('../scripts/build.mjs', import.meta.url), 'utf8');
+const pageSources = { 'index.html': html, 'field-notes.html': fieldNotes, 'creator-brief.html': creatorBrief };
+const renderedPages = Object.fromEntries(metadataPages.map((file) => [file, injectSiteMetadata(pageSources[file], file)]));
 const { onRequestPost } = await import(new URL('../functions/api/interest.js', import.meta.url));
 
 test('preview states the incubating status without commerce', () => {
@@ -25,7 +29,7 @@ test('page has semantic structure and accessible navigation', () => {
   }
   assert.match(html, /aria-controls="site-nav"/);
   assert.match(html, /<h1[\s>]/i);
-  assert.match(html, /<title>[^<]+<\/title>/i);
+  assert.match(renderedPages['index.html'], /<title>[^<]+<\/title>/i);
   assert.doesNotMatch(`${html}\n${fieldNotes}\n${creatorBrief}`, /class="brand-lockup"[^>]+aria-label/i);
   assert.doesNotMatch(html, /class="studio-mark-action"[^>]+aria-label/i);
 });
@@ -85,6 +89,32 @@ test('public build includes security and discovery metadata', async () => {
   assert.match(sitemap, /<loc>https:\/\/verse\.creova\.one\/<\/loc>/i);
   assert.match(sitemap, /\/field-notes<\/loc>/i);
   assert.match(sitemap, /\/creator-brief<\/loc>/i);
+  assert.match(buildScript, /injectSiteMetadata/);
+  assert.match(devServer, /injectSiteMetadata/);
+});
+
+test('every public page has complete social metadata and truthful structured data', async () => {
+  for (const [file, page] of Object.entries(renderedPages)) {
+    assert.match(page, /<meta name="description" content="[^"]+"/i, file);
+    assert.match(page, /<link rel="canonical" href="https:\/\/verse\.creova\.one\/[^"]*"/i, file);
+    assert.match(page, /property="og:site_name" content="VERSE"/i, file);
+    assert.match(page, /property="og:image" content="https:\/\/verse\.creova\.one\/assets\/verse-social-card\.png"/i, file);
+    assert.match(page, /property="og:image:width" content="1200"/i, file);
+    assert.match(page, /property="og:image:height" content="630"/i, file);
+    assert.match(page, /name="twitter:card" content="summary_large_image"/i, file);
+    assert.match(page, /name="twitter:image:alt"/i, file);
+
+    const schemaMatch = page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/i);
+    assert.ok(schemaMatch, `${file} should include JSON-LD`);
+    const schema = JSON.parse(schemaMatch[1]);
+    const types = schema['@graph'].map((entry) => entry['@type']);
+    assert.deepEqual(types, ['Brand', 'Organization', 'WebSite', 'WebPage']);
+    assert.doesNotMatch(schemaMatch[1], /SoftwareApplication|Product/);
+  }
+
+  const socialCard = await readFile(new URL('../assets/verse-social-card.png', import.meta.url));
+  assert.equal(socialCard.readUInt32BE(16), 1200);
+  assert.equal(socialCard.readUInt32BE(20), 630);
 });
 
 test('brand architecture preserves the public evidence boundary', () => {
@@ -175,6 +205,7 @@ test('local preview resolves the same clean editorial URLs as Cloudflare', () =>
   assert.match(devServer, /extname\(relativePath\)/);
   assert.match(devServer, /`\$\{relativePath\}\.html`/);
   assert.match(devServer, /join\(root, 'public', requestedPath\)/);
+  assert.match(html, /<!-- SITE_META -->/);
   assert.doesNotMatch(`${html}\n${fieldNotes}\n${creatorBrief}`, /href="[^"]+\.html/i);
 });
 
