@@ -222,7 +222,7 @@ fieldset { min-width: 0; }
 .studio-reading dd strong, .studio-reading dd span { display: block; }
 .studio-reading dd strong { font-size: .88rem; }
 .studio-reading dd span { margin-top: .25rem; color: var(--ink-muted); font-size: .76rem; line-height: 1.45; }
-.studio-result { color: var(--oxblood); background: var(--gold); }
+.studio-result { color: var(--oxblood-ink); background: var(--gold); }
 .studio-field-tag { position: absolute; z-index: 5; right: clamp(1rem, 2.2vw, 2rem); bottom: 4.5rem; width: min(20rem, 42%); border: 1px solid rgba(45,16,17,.42); transform: rotate(1.2deg); transform-origin: 80% 0; transition: transform 480ms var(--ease); }
 .studio-field-tag::before { content: ""; position: absolute; top: .9rem; right: 1rem; width: .7rem; height: .7rem; background: var(--oxblood); border: .2rem solid var(--paper); border-radius: 50%; }
 .studio-tag-cord { position: absolute; right: 1.3rem; bottom: calc(100% - 1.25rem); width: 1px; height: 6.5rem; background: var(--sand); transform: rotate(22deg); transform-origin: bottom; }
