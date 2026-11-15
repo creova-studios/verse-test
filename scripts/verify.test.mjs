@@ -124,6 +124,8 @@ test('public build includes security and discovery metadata', async () => {
   const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 
   assert.match(headers, /Content-Security-Policy:/i);
+  assert.match(headers, /connect-src[^;]+https:\/\/cloudflareinsights\.com/i);
+  assert.match(headers, /script-src[^;]+'sha256-a\+jzQzEAbSYnq0sah6RnSG3oVQPcbADquQFbNl6ir\/w='[^;]+https:\/\/static\.cloudflareinsights\.com/i);
   assert.match(headers, /Strict-Transport-Security:/i);
   assert.match(headers, /Permissions-Policy:/i);
   assert.match(robots, /Sitemap:\s*https:\/\/verse\.creova\.one\/sitemap\.xml/i);
