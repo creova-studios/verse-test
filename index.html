@@ -3,30 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="VERSE is a lifestyle imprint from CREOVA. The first body of work is in development." />
-    <meta name="theme-color" content="#f3eee4" />
-    <title>VERSE — A CREOVA imprint</title>
+    <!-- SITE_META -->
+    <meta name="theme-color" content="#2d1011" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/verse-mark-on-ink.png" type="image/png" sizes="1024x1024" />
+    <link rel="apple-touch-icon" href="/assets/verse-mark-on-ink.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,ital,wght@6..96,400..700;6..96,1,400..700&amp;family=Familjen+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-intro" data-site-intro hidden aria-hidden="true">
+      <div class="intro-panel intro-panel-left"><span class="intro-word">VER</span><span class="intro-note">A CREOVA imprint</span></div>
+      <div class="intro-panel intro-panel-right"><span class="intro-word">SE</span><span class="intro-note">In development</span></div>
+      <span class="intro-rule" aria-hidden="true"></span>
+      <div class="intro-tag-hanger" aria-hidden="true">
+        <span class="intro-tag-thread"></span>
+        <span class="intro-cloth-tag"><span class="intro-tag-brand">VERSE</span><span class="intro-tag-meta">A CREOVA imprint<br />Field tag / 001</span></span>
+      </div>
+    </div>
+    <aside class="creova-bar" aria-label="CREOVA relationship"><p>VERSE is a CREOVA imprint <a href="https://www.creova.one/">Visit CREOVA <span aria-hidden="true">↗</span></a></p></aside>
 
     <header class="site-header" data-reveal>
-      <a class="brand-lockup" href="#top" aria-label="VERSE home">
-        <span class="wordmark">VERSE</span>
-        <span class="endorsement">A CREOVA IMPRINT</span>
-      </a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span>Menu</span><span aria-hidden="true">↗</span>
-      </button>
+      <a class="brand-lockup" href="#top"><span class="wordmark">VERSE</span><span class="endorsement">A CREOVA IMPRINT</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><span aria-hidden="true">↗</span></button>
       <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
-        <a href="#point-of-view">Point of view</a>
-        <a href="#studies">Studies</a>
-        <a href="#status">Status</a>
+        <a href="#editions">Editions</a><a href="#field-studio">Field studio</a><a href="#field-notes">Field notes</a><a href="#interest">Register interest</a>
       </nav>
     </header>
 
@@ -35,92 +40,282 @@
         <div class="hero-copy" data-reveal>
           <p class="folio">FIELD NOTE / 001</p>
           <h1 id="hero-title">Things worth keeping begin with <em>attention.</em></h1>
-          <p class="hero-intro">VERSE is a lifestyle imprint from CREOVA, exploring garments and everyday objects shaped by movement, memory, and daily ritual.</p>
+          <p class="hero-intro">VERSE is CREOVA’s lifestyle imprint for considered garments and everyday objects—authored in-house and, in future editions, with creators.</p>
+          <p class="hero-actions"><a class="text-action" href="#interest">Register interest <span aria-hidden="true">↘</span></a></p>
         </div>
         <figure class="hero-study" data-reveal>
-          <img src="assets/long-sleeve-study.svg" alt="" />
+          <img src="assets/long-sleeve-study.svg" alt="" width="760" height="980" />
           <figcaption><span>Study 01</span><span>Form / weight / ease</span></figcaption>
         </figure>
-        <div class="hero-status" aria-label="Project status" data-reveal>
-          <span>In development</span>
-          <span>Release unannounced</span>
-          <span>No commerce</span>
-        </div>
+        <div class="hero-status" aria-label="Project status" data-reveal><span>In development</span><span>Release unannounced</span><span>Nothing for sale</span></div>
       </section>
 
-      <section class="manifesto" id="point-of-view" aria-labelledby="manifesto-title">
+      <section class="manifesto" aria-labelledby="manifesto-title">
         <p class="section-label" data-reveal>01 / POINT OF VIEW</p>
         <div class="manifesto-grid">
           <h2 id="manifesto-title" data-reveal>Not a season to chase.<br />A verse to live in.</h2>
-          <div class="manifesto-copy" data-reveal>
-            <p>We begin with the ordinary: what sits on the shoulder, what moves through weather, what carries the day. Then we pay closer attention.</p>
-            <p>The first body of work is still taking shape. We will share it when the objects, the story, and the moment are ready.</p>
-          </div>
+          <div class="manifesto-copy" data-reveal><p>We begin with the ordinary: what sits on the shoulder, what moves through weather, what carries the day. Then we pay closer attention.</p><p>The first body of work is still taking shape. This page is an invitation to follow the making—not a shop or reservation line.</p></div>
         </div>
       </section>
 
-      <section class="studies" id="studies" aria-labelledby="studies-title">
-        <div class="section-heading" data-reveal>
-          <p class="section-label">02 / STUDIES IN PROGRESS</p>
-          <h2 id="studies-title">Three ways into the world.</h2>
+      <section class="edition-model" id="editions" aria-labelledby="editions-title">
+        <div class="section-heading" data-reveal><p class="section-label">02 / EDITION MODEL</p><h2 id="editions-title">One imprint.<br />Two forms of authorship.</h2></div>
+        <div class="edition-grid">
+          <article data-reveal><p class="edition-number">01</p><h3>House Editions</h3><p>Developed in-house by VERSE. These editions establish the forms, materials, and rituals that return across the imprint.</p><p class="edition-state">PLANNED MODEL / IN DEVELOPMENT</p></article>
+          <article data-reveal><p class="edition-number">02</p><h3>Guest Editions</h3><p>Future co-authored work with artists and creators—built around visible credit, a defined point of view, and clear terms.</p><p><a class="inline-action" href="/creator-brief">Read the creator brief <span aria-hidden="true">↗</span></a></p><p class="edition-state">COLLABORATORS NOT YET ANNOUNCED</p></article>
         </div>
-
-        <article class="study study-dark" data-reveal>
-          <div class="study-copy">
-            <p class="study-number">01</p>
-            <h3>Weight</h3>
-            <p>Ease through the shoulder. Restraint at the hem. A familiar form, reconsidered through proportion and hand.</p>
-            <span class="study-state">FORM STUDY</span>
-          </div>
-          <img src="assets/long-sleeve-study.svg" alt="Technical line study of a relaxed long sleeve garment" />
-        </article>
-
-        <article class="study study-clay" data-reveal>
-          <div class="study-copy">
-            <p class="study-number">02</p>
-            <h3>Weather</h3>
-            <p>Protection without armour. Utility reduced to the gestures that matter: shelter, movement, return.</p>
-            <span class="study-state">WEATHER STUDY</span>
-          </div>
-          <img src="assets/shell-study.svg" alt="Technical line study of a high-neck shell garment" />
-        </article>
-
-        <article class="study study-sage" data-reveal>
-          <div class="study-copy">
-            <p class="study-number">03</p>
-            <h3>Ritual</h3>
-            <p>Objects gain meaning through repetition: folded, tied, carried, worn. Daily use becomes a private archive.</p>
-            <span class="study-state">OBJECT STUDY</span>
-          </div>
-          <img src="assets/object-study.svg" alt="Technical line study of a square textile object" />
-        </article>
       </section>
 
-      <section class="status-section" id="status" aria-labelledby="status-title">
-        <p class="section-label" data-reveal>03 / CURRENT STATE</p>
-        <div class="status-layout">
-          <h2 id="status-title" data-reveal>Built slowly.<br />Shared when ready.</h2>
-          <div class="status-note" data-reveal>
-            <p>This is a preview of a point of view, not a storefront. There is no release date, order window, or reservation list to announce.</p>
-            <details>
-              <summary>Read the making note <span aria-hidden="true">+</span></summary>
-              <div class="details-copy">
-                <p>VERSE begins inside CREOVA as a quieter space for clothing, objects, and the rituals around them. The work moves from drawing to material to wear, with each stage allowed to change what comes next.</p>
-                <p>When there is something real to share, this page will change with it.</p>
+      <section class="studies" aria-labelledby="studies-title">
+        <div class="section-heading" data-reveal><p class="section-label">03 / STUDIES IN PROGRESS</p><h2 id="studies-title">Form. Weather. Ritual.</h2></div>
+        <div class="study-strip">
+          <figure class="study-tile study-dark" data-reveal><img src="assets/long-sleeve-study.svg" alt="Technical line study of a relaxed long sleeve garment" width="760" height="980" loading="lazy" decoding="async" /><figcaption><span>01 / FORM</span><span>Weight and ease</span></figcaption></figure>
+          <figure class="study-tile study-gold" data-reveal><img src="assets/shell-study.svg" alt="Technical line study of a high-neck shell garment" width="760" height="980" loading="lazy" decoding="async" /><figcaption><span>02 / WEATHER</span><span>Shelter and movement</span></figcaption></figure>
+          <figure class="study-tile study-sand" data-reveal><img src="assets/object-study.svg" alt="Technical line study of a square textile object" width="760" height="980" loading="lazy" decoding="async" /><figcaption><span>03 / RITUAL</span><span>Folded and carried</span></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="field-studio" id="field-studio" aria-labelledby="field-studio-title" data-field-studio>
+        <div class="field-studio-heading" data-reveal>
+          <div>
+            <p class="section-label">04 / FIELD STUDIO</p>
+            <h2 id="field-studio-title">Compose a<br /><em>direction.</em></h2>
+          </div>
+          <div class="field-studio-intro">
+            <p>Choose three cues. VERSE turns them into a public study you can move, keep, and share.</p>
+            <p class="studio-boundary">A public creative exercise—not a product configurator, reservation, or released garment.</p>
+          </div>
+        </div>
+
+        <div class="field-studio-workbench">
+          <figure class="studio-stage" data-studio-stage data-form="relaxed" data-weather="open" data-ritual="worn" aria-label="Interactive conceptual VERSE study">
+            <div class="studio-stage-topline">
+              <span data-study-number>STUDY / 001</span>
+              <div class="studio-view-switch" role="group" aria-label="Study view">
+                <button type="button" data-studio-view="composition" aria-pressed="true">Composition</button>
+                <button type="button" data-studio-view="ease" aria-pressed="false">Ease table</button>
               </div>
-            </details>
+            </div>
+            <div class="studio-visual" data-studio-panel="composition">
+              <div class="studio-axis" aria-hidden="true"><span>FORM</span><span>WEATHER</span><span>RITUAL</span></div>
+              <p class="studio-canvas-word" aria-hidden="true"><span>VER</span><span>SE</span></p>
+              <svg viewBox="0 0 760 820" role="img">
+              <title id="studio-study-title">A conceptual VERSE form study</title>
+              <desc id="studio-study-desc">An abstract technical garment drawing that changes according to the selected form, weather, and ritual.</desc>
+              <g class="studio-guides" aria-hidden="true">
+                <path d="M90 90 H670 M90 730 H670 M380 62 V758" />
+                <circle cx="380" cy="410" r="292" />
+                <path d="M112 126 L144 94 M648 126 L616 94 M112 694 L144 726 M648 694 L616 726" />
+              </g>
+              <g class="studio-form studio-form-relaxed" aria-hidden="true">
+                <path class="form-fill" d="M279 205 L348 176 H412 L481 205 L596 306 L548 366 L488 324 L506 650 H254 L272 324 L212 366 L164 306Z" />
+                <path d="M348 176 Q380 224 412 176 M380 224 V650 M280 447 H480" />
+              </g>
+              <g class="studio-form studio-form-precise" aria-hidden="true">
+                <path class="form-fill" d="M300 196 L350 169 H410 L460 196 L548 286 L514 338 L466 308 L480 638 H280 L294 308 L246 338 L212 286Z" />
+                <path d="M350 169 L380 218 L410 169 M380 218 V638 M296 416 H464" />
+              </g>
+              <g class="studio-form studio-form-fluid" aria-hidden="true">
+                <path class="form-fill" d="M270 210 Q324 170 380 174 Q436 170 490 210 L582 330 L526 374 L475 323 L532 652 H228 L285 323 L234 374 L178 330Z" />
+                <path d="M314 187 Q348 252 448 205 M448 205 Q418 284 278 344 M278 344 Q374 387 501 321" />
+              </g>
+              <g class="studio-weather studio-weather-open" aria-hidden="true">
+                <path d="M333 178 Q380 258 427 178" />
+                <path class="weather-mark" d="M112 258 C142 240 168 241 198 258 M124 284 C154 267 180 269 210 287" />
+              </g>
+              <g class="studio-weather studio-weather-sheltered" aria-hidden="true">
+                <path class="weather-fill" d="M332 181 Q380 128 428 181 L410 244 H350Z" />
+                <path d="M350 182 Q380 218 410 182" />
+                <path class="weather-mark" d="M548 242 L596 278 M535 268 L582 304" />
+              </g>
+              <g class="studio-weather studio-weather-layered" aria-hidden="true">
+                <path class="weather-fill" d="M292 239 Q380 276 468 239 L486 572 Q380 616 274 572Z" />
+                <path d="M292 322 Q380 358 468 322 M280 491 Q380 527 480 491" />
+              </g>
+              <g class="studio-ritual studio-ritual-worn" aria-hidden="true">
+                <path class="ritual-mark" d="M139 603 Q180 641 220 604 M540 604 Q580 641 621 603" />
+              </g>
+              <g class="studio-ritual studio-ritual-folded" aria-hidden="true">
+                <path class="ritual-fill" d="M486 532 H634 V668 H486Z" />
+                <path d="M486 577 H634 M536 532 V668 M486 622 H634" />
+              </g>
+              <g class="studio-ritual studio-ritual-carried" aria-hidden="true">
+                <path class="ritual-fill" d="M488 472 Q566 440 632 490 L604 672 H500Z" />
+                <path d="M515 481 Q558 390 610 482 M516 543 H618" />
+              </g>
+              </svg>
+              <p class="studio-canvas-note" aria-hidden="true">Form in public / specifications stay private</p>
+            </div>
+            <div class="studio-ease" data-studio-panel="ease" hidden>
+              <div class="studio-ease-copy">
+                <span>GESTURE / EASE</span>
+                <p>Move across the garment, or use the controls below, to lift each panel from the table.</p>
+              </div>
+              <svg class="studio-ease-canvas" data-ease-canvas viewBox="0 0 760 620" role="img" aria-labelledby="ease-title ease-desc">
+                <title id="ease-title">Isometric long-sleeve ease study</title>
+                <desc id="ease-desc">A garment body and two sleeve panels can be raised to explore their relationship.</desc>
+                <g class="ease-guides" aria-hidden="true">
+                  <path d="M70 495 L380 595 L700 444 M78 195 L390 94 L690 236" />
+                  <path d="M92 142 V500 M678 108 V465" />
+                </g>
+                <g class="ease-part ease-left" data-ease-part="left" role="button" tabindex="0" focusable="true" aria-label="Lift left cuff" aria-pressed="false">
+                  <path class="ease-side" d="M270 238 L173 264 L83 344 L83 361 L151 389 L297 276 L297 260Z" />
+                  <path class="ease-face" d="M270 238 L173 264 L83 344 L151 372 L297 260Z" />
+                  <path class="ease-crease" d="M173 264 L151 372" />
+                </g>
+                <g class="ease-part ease-right" data-ease-part="right" role="button" tabindex="0" focusable="true" aria-label="Lift right cuff" aria-pressed="false">
+                  <path class="ease-side" d="M545 294 L619 330 L688 428 L688 445 L631 476 L518 342 L518 326Z" />
+                  <path class="ease-face" d="M545 294 L619 330 L688 428 L631 459 L518 326Z" />
+                  <path class="ease-crease" d="M619 330 L631 459" />
+                </g>
+                <g class="ease-part ease-body" data-ease-part="body" data-active role="button" tabindex="0" focusable="true" aria-label="Lift garment body" aria-pressed="true">
+                  <path class="ease-side" d="M268 220 L425 158 L578 296 L578 318 L414 407 L268 251Z" />
+                  <path class="ease-face" d="M268 220 L425 158 L578 296 L414 385 L268 236Z" />
+                  <path class="ease-neck" d="M369 196 Q405 178 439 207 Q425 244 387 244 Q365 226 369 196Z" />
+                  <path class="ease-pocket" d="M389 276 L438 253 L477 291 L428 317Z" />
+                  <path class="ease-crease" d="M405 248 L415 367" />
+                </g>
+              </svg>
+              <div class="studio-ease-tools">
+                <div class="studio-ease-parts" role="group" aria-label="Panel to lift">
+                  <button type="button" data-ease-select="left" aria-pressed="false">Left cuff</button>
+                  <button type="button" data-ease-select="body" aria-pressed="true">Body</button>
+                  <button type="button" data-ease-select="right" aria-pressed="false">Right cuff</button>
+                </div>
+                <label class="studio-ease-intensity">Lift
+                  <input type="range" min="1" max="3" value="2" step="1" data-ease-intensity aria-label="Ease table lift intensity" />
+                  <output data-ease-intensity-label>Measured</output>
+                </label>
+                <button class="studio-ease-play" type="button" data-ease-play>Play gesture</button>
+              </div>
+              <p class="studio-ease-readout" data-ease-readout role="status" aria-live="polite">Body / measured lift</p>
+            </div>
+            <div class="studio-result studio-field-tag">
+              <span class="studio-tag-cord" aria-hidden="true"></span>
+              <output data-studio-output aria-live="polite">
+                <span data-study-code>STUDY / 001</span>
+                <strong data-study-line>Ease sets the form. Open to the air. Worn close.</strong>
+                <small><span data-study-form>Relaxed</span> / <span data-study-weather>Open</span> / <span data-study-ritual>Worn</span></small>
+              </output>
+              <div class="studio-result-actions" aria-label="Save or follow this study">
+                <button type="button" data-copy-study>Copy study</button>
+                <button type="button" data-share-study>Share study</button>
+                <button type="button" data-follow-study>Follow this direction <span aria-hidden="true">↘</span></button>
+              </div>
+              <p class="studio-action-status" data-studio-status role="status" aria-live="polite"></p>
+            </div>
+            <figcaption><span>Concept study / nothing for sale</span><span data-studio-view-label>Composition / Form · Weather · Ritual</span></figcaption>
+          </figure>
+
+          <div class="studio-controls">
+            <div class="studio-control-head">
+              <div><p class="section-label">FIELD DESK / 27 DIRECTIONS</p><h3>Build the study.</h3></div>
+              <button class="studio-mark-action" type="button" data-compose-another>
+                <img src="/assets/verse-mark-on-paper.png" alt="" width="52" height="52" />
+                <span>Shuffle cues</span>
+              </button>
+            </div>
+            <ol class="studio-index" aria-label="Current study cues">
+              <li data-studio-index="form"><span>01</span><strong data-study-form>Relaxed</strong></li>
+              <li data-studio-index="weather"><span>02</span><strong data-study-weather>Open</strong></li>
+              <li data-studio-index="ritual"><span>03</span><strong data-study-ritual>Worn</strong></li>
+            </ol>
+            <fieldset>
+              <legend><span>01</span> Form</legend>
+              <div class="studio-choice-row">
+                <button type="button" data-studio-choice="form" data-value="relaxed" aria-pressed="true"><strong>Relaxed</strong><span>room to move</span></button>
+                <button type="button" data-studio-choice="form" data-value="precise" aria-pressed="false"><strong>Precise</strong><span>held geometry</span></button>
+                <button type="button" data-studio-choice="form" data-value="fluid" aria-pressed="false"><strong>Fluid</strong><span>moving line</span></button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span>02</span> Weather</legend>
+              <div class="studio-choice-row">
+                <button type="button" data-studio-choice="weather" data-value="open" aria-pressed="true"><strong>Open</strong><span>air in the system</span></button>
+                <button type="button" data-studio-choice="weather" data-value="sheltered" aria-pressed="false"><strong>Sheltered</strong><span>protective edge</span></button>
+                <button type="button" data-studio-choice="weather" data-value="layered" aria-pressed="false"><strong>Layered</strong><span>changeable response</span></button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span>03</span> Ritual</legend>
+              <div class="studio-choice-row">
+                <button type="button" data-studio-choice="ritual" data-value="worn" aria-pressed="true"><strong>Worn</strong><span>daily repetition</span></button>
+                <button type="button" data-studio-choice="ritual" data-value="folded" aria-pressed="false"><strong>Folded</strong><span>pause and return</span></button>
+                <button type="button" data-studio-choice="ritual" data-value="carried" aria-pressed="false"><strong>Carried</strong><span>kept within reach</span></button>
+              </div>
+            </fieldset>
+
+            <section class="studio-reading" aria-labelledby="studio-reading-title">
+              <div class="studio-reading-head">
+                <h3 id="studio-reading-title">Field reading</h3>
+                <span>Generated from your choices</span>
+              </div>
+              <dl>
+                <div><dt>Form</dt><dd><strong data-reading-form-title>Open volume</strong><span data-reading-form-note>Room around the body keeps movement as the starting point.</span></dd></div>
+                <div><dt>Weather</dt><dd><strong data-reading-weather-title>Air in the system</strong><span data-reading-weather-note>Exposure and changing temperature remain part of the study.</span></dd></div>
+                <div><dt>Ritual</dt><dd><strong data-reading-ritual-title>Daily wear</strong><span data-reading-ritual-note>The direction begins with repeated, ordinary use.</span></dd></div>
+              </dl>
+            </section>
+
           </div>
+        </div>
+
+        <p class="studio-method-line"><span>27 public directions</span><span>One spatial gesture</span><span>Nothing for sale</span></p>
+      </section>
+
+      <section class="field-notes-preview" id="field-notes" aria-labelledby="field-notes-title">
+        <div class="section-heading" data-reveal><p class="section-label">05 / FIELD NOTES</p><h2 id="field-notes-title">What we can say<br />while we are making.</h2></div>
+        <div class="field-note-grid">
+          <a href="/field-notes#note-001"><span>001 / METHOD</span><strong>Attention before announcement</strong><p>Why VERSE is choosing a slower, evidence-led introduction.</p></a>
+          <a href="/field-notes#note-002"><span>002 / AUTHORSHIP</span><strong>House and Guest</strong><p>The planned distinction between in-house work and creator editions.</p></a>
+          <a href="/field-notes#note-003"><span>003 / SIGNALS</span><strong>An interest is not an order</strong><p>What registering means—and what it deliberately does not mean.</p></a>
+        </div>
+        <p class="field-notes-action"><a class="text-action" href="/field-notes">Read all field notes <span aria-hidden="true">↗</span></a></p>
+      </section>
+      <section class="interest-section" id="interest" aria-labelledby="interest-title">
+        <div class="interest-copy" data-reveal>
+          <p class="section-label">06 / FOLLOW THE MAKING</p>
+          <h2 id="interest-title">Raise your hand.<br />No queue implied.</h2>
+          <p>Register interest to receive occasional VERSE field notes when there is something meaningful to share. Choose whether you want to wear, collaborate, or simply follow the process.</p>
+          <div class="update-notes" aria-label="What VERSE updates may include">
+            <p><span>01</span>Form, material, and making notes</p>
+            <p><span>02</span>First looks at future House Editions</p>
+            <p><span>03</span>Creator calls when Guest Editions open</p>
+          </div>
+          <p class="evidence-note">This is an interest list—not a preorder, reservation, or promise of access. There is no guaranteed update schedule.</p>
+        </div>
+        <form class="interest-form" data-interest-form action="/api/interest" method="post" data-reveal>
+          <div class="form-field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" /></div>
+          <fieldset><legend>I’m most interested in</legend><label><input type="radio" name="intent" value="wear" required /> Wearing VERSE</label><label><input type="radio" name="intent" value="collaborate" /> Collaborating on an edition</label><label><input type="radio" name="intent" value="follow" /> Following the making</label></fieldset>
+          <div class="honeypot" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off" /></div>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required /> I agree that CREOVA may email me about VERSE. I can unsubscribe at any time.</label>
+          <input type="hidden" name="form" value="relaxed" /><input type="hidden" name="weather" value="open" /><input type="hidden" name="ritual" value="worn" />
+          <button class="submit-button" type="submit">Register interest <span aria-hidden="true">↗</span></button>
+          <p class="form-meta">Read CREOVA’s <a href="https://www.creova.one/privacy-policy">privacy policy</a>. No payment information is collected.</p>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+          <noscript><p class="form-meta">JavaScript is required to submit this form. You can contact <a href="mailto:support@creova.one">support@creova.one</a>.</p></noscript>
+        </form>
+      </section>
+
+      <section class="questions-section" id="questions" aria-labelledby="questions-title">
+        <div class="section-heading" data-reveal><p class="section-label">07 / GOOD TO KNOW</p><h2 id="questions-title">A few honest answers.</h2></div>
+        <div class="questions-list">
+          <details><summary>Can I buy VERSE now?<span aria-hidden="true">+</span></summary><p>No. VERSE is still in development. There is no shop, preorder, reservation list, confirmed price, or announced release date.</p></details>
+          <details><summary>What happens after I register?<span aria-hidden="true">+</span></summary><p>We store your email, your chosen area of interest, and your three Field Studio choices so CREOVA can send relevant VERSE updates later. Registering does not place an order or guarantee access.</p></details>
+          <details><summary>How can artists and creators take part?<span aria-hidden="true">+</span></summary><p>Read the <a href="/creator-brief">Creator Brief</a>, then select “Collaborating on an edition” when you register. Guest Editions are a planned model; no collaborators or open calls have been announced yet.</p></details>
+          <details><summary>What can I do while VERSE is taking shape?<span aria-hidden="true">+</span></summary><p>Compose a Field Studio direction, copy or share the study, and follow the process. We will add practical garment and material details when they are ready to be stated responsibly.</p></details>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <a class="brand-lockup brand-lockup-footer" href="#top">
-        <span class="wordmark">VERSE</span>
-        <span class="endorsement">A CREOVA IMPRINT</span>
-      </a>
+    <footer class="site-footer" itemscope itemtype="https://schema.org/Organization">
+      <meta itemprop="name" content="VERSE" />
+      <link itemprop="url" href="https://verse.creova.one/" />
+      <meta itemprop="description" content="CREOVA’s incubating lifestyle imprint for considered garments, objects, and future creator editions." />
+      <a class="brand-lockup brand-lockup-footer" href="#top"><span class="wordmark">VERSE</span><span class="endorsement">A CREOVA IMPRINT</span></a>
       <p>Garments, objects, and the life between them.</p>
-      <p class="footer-meta"><span>In development</span><span>© <span data-year>2026</span> CREOVA</span></p>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="/field-notes">Field Notes</a><a href="/creator-brief">Creator Brief</a><a href="https://www.creova.one/privacy-policy">Privacy</a><a href="https://www.creova.one/">CREOVA</a></nav>
+      <p class="footer-meta"><span>In development · nothing for sale</span><span>© <span data-year>2026</span> CREOVA</span></p>
     </footer>
   </body>
 </html>

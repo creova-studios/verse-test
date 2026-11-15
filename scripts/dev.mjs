@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { basename, extname, join, normalize } from 'node:path';
+import { injectSiteMetadata } from './site-metadata.mjs';
 
 const args = process.argv.slice(2);
 const portIndex = args.indexOf('--port');
@@ -15,6 +16,7 @@ const types = new Map([
   ['.html', 'text/html; charset=utf-8'],
   ['.css', 'text/css; charset=utf-8'],
   ['.js', 'text/javascript; charset=utf-8'],
+  ['.png', 'image/png'],
   ['.svg', 'image/svg+xml'],
   ['.json', 'application/json; charset=utf-8'],
 ]);
@@ -24,18 +26,33 @@ const server = createServer(async (request, response) => {
     const url = new URL(request.url ?? '/', 'http://localhost');
     const pathname = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname);
     const relativePath = normalize(pathname).replace(/^[/\\]+/, '');
-    const filePath = join(root, relativePath);
+    const requestedPath = extname(relativePath) ? relativePath : `${relativePath}.html`;
+    const candidatePaths = [join(root, requestedPath), join(root, 'public', requestedPath)];
 
-    if (!filePath.startsWith(`${root}/`)) {
+    if (candidatePaths.some((candidatePath) => !candidatePath.startsWith(`${root}/`))) {
       response.writeHead(403).end('Forbidden');
       return;
     }
 
-    const fileStat = await stat(filePath);
-    if (!fileStat.isFile()) throw new Error('Not a file');
-    const body = await readFile(filePath);
+    let filePath;
+    for (const candidatePath of candidatePaths) {
+      try {
+        const fileStat = await stat(candidatePath);
+        if (fileStat.isFile()) {
+          filePath = candidatePath;
+          break;
+        }
+      } catch {
+        // Continue to the public asset fallback.
+      }
+    }
+    if (!filePath) throw new Error('Not a file');
+    const extension = extname(filePath);
+    const body = extension === '.html'
+      ? injectSiteMetadata(await readFile(filePath, 'utf8'), basename(filePath))
+      : await readFile(filePath);
     response.writeHead(200, {
-      'Content-Type': types.get(extname(filePath)) ?? 'application/octet-stream',
+      'Content-Type': types.get(extension) ?? 'application/octet-stream',
       'Cache-Control': 'no-store',
     });
     response.end(body);

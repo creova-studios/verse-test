@@ -1,35 +1,35 @@
 ---
 # gstack: design-md-format=spec
 name: VERSE
-description: Quiet editorial tension, technical linework, and grounded color for a lifestyle imprint still taking shape.
+description: CREOVA-rooted editorial restraint, technical linework, and participatory making for a lifestyle imprint still taking shape.
 colors:
-  primary: "#15130F"
-  on-primary: "#F3EEE4"
-  surface: "#F3EEE4"
-  text: "#15130F"
-  text-muted: "#6F6A60"
-  accent: "#A6502E"
-  accent-secondary: "#7D876D"
-  rule: "#BEB6A8"
+  primary: "#2D1011"
+  on-primary: "#FFFFFF"
+  surface: "#F1ECE4"
+  text: "#2D1011"
+  text-muted: "#6E625C"
+  accent: "#887759"
+  accent-secondary: "#CDBFAE"
+  rule: "#CDBFAE"
   success: "#4F684A"
   warning: "#A27732"
   error: "#9D3E31"
 typography:
   display:
-    fontFamily: "Bodoni Moda"
-    fontWeight: 500
+    fontFamily: "Quasimoda, Avenir Next, Century Gothic, General Sans"
+    fontWeight: 400
     fontSize: "clamp(3.7rem, 10vw, 9.5rem)"
     letterSpacing: "-0.055em"
   body:
-    fontFamily: "Familjen Grotesk"
+    fontFamily: "Quasimoda, Avenir Next, General Sans"
     fontSize: "1rem"
     lineHeight: 1.55
   label:
-    fontFamily: "IBM Plex Mono"
+    fontFamily: "Quasimoda, Avenir Next, General Sans"
     fontSize: "0.6875rem"
     letterSpacing: "0.12em"
   mono:
-    fontFamily: "IBM Plex Mono"
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo"
     fontFeature: "tnum"
 rounded:
   sm: 0px
@@ -58,30 +58,28 @@ components:
 
 ## Overview
 
-**Creative North Star:** A private making notebook opened just enough for the public to see the care, without pretending the collection is ready.
+**Creative North Star:** A public field studio: visitors can compose a conceptual direction through form, weather, and ritual, then raise a hand before any product is offered.
 
 **Product context:** VERSE is CREOVA’s incubating lifestyle imprint. The first body of work spans garments and daily objects, but the public surface is a preview rather than a store or seasonal campaign.
 
-**Mode per surface:** The preview persuades through restraint, lets visitors read a short point of view, and offers no transactional path.
+**Mode per surface:** The preview persuades through restraint, explains House and Guest Editions, and offers a transparent interest path with no transaction.
 
 **Key characteristics:**
 
 - Editorial scale with industrial annotations.
-- Warm paper ground, near-black ink, rare earth-clay emphasis.
+- CREOVA oxblood, warm neutral, and antique-gold emphasis.
 - Technical linework used as evidence of making, never as production disclosure.
 - Clear status language: in development, release unannounced, no commerce.
 
 ## Colors
 
-The strategy is restrained. Obsidian and warm paper carry most of the page. Earth Clay marks the one emotional beat; Sage appears only in secondary study panels. These colors are derived from the supplied internal palette, but this public system narrows it to avoid looking like a swatch catalogue.
+The strategy is restrained. CREOVA Oxblood and warm paper carry most of the page. Antique Gold marks actions; Sand separates working areas. This visibly connects VERSE to its parent while leaving room for a quieter editorial rhythm.
 
 The default is light because the page is meant to feel like an editorial proof viewed in daylight. Dark mode is not a simple inversion and is intentionally deferred until it has a specific use scene.
 
 ## Typography
 
-Bodoni Moda gives VERSE a cultured, high-contrast display voice without borrowing CREOVA’s exact production-document typography. Familjen Grotesk keeps body copy direct and contemporary. IBM Plex Mono carries status, folios, and specimen labels.
-
-All three families are available through Google Fonts. Display type is reserved for short statements and names; body copy never uses the display face.
+VERSE uses CREOVA’s verified web stacks: Quasimoda first, then Avenir Next / Century Gothic / General Sans for display and body copy. Quasimoda remains a licensed font and is not redistributed here. Instrument Serif is loaded for short italic accents, matching the parent brand’s verified fallback.
 
 ## Layout
 
@@ -104,6 +102,7 @@ Most geometry is square and ruled. The only pill is a compact status chip; butto
 - Study figures use authored SVG linework and numbered captions.
 - Focus-visible states use a two-pixel Earth Clay outline with offset.
 - Interactive targets are at least 44px on touch layouts.
+- The authored interaction is “Field Studio”: three plain-language choices produce a temporary, public-safe study direction. Choices are only submitted if the visitor explicitly joins the interest list.
 
 ## Do's and Don'ts
 
@@ -112,7 +111,7 @@ Most geometry is square and ruled. The only pill is a compact status chip; butto
 - Do preserve internal/public evidence boundaries.
 - Don’t add shop, preorder, price, stock, or countdown UI.
 - Don’t publish production measurements, factory details, or full tech-pack pages.
-- Don’t use gradients, rounded card grids, icon tiles, or generic campaign claims.
+- Don’t use decorative gradients, generic icon grids, or campaign urgency.
 
 ## Motion
 
@@ -129,3 +128,6 @@ Most geometry is square and ruled. The only pill is a compact status chip; butto
 | 2026-10-19 | Establish VERSE as an endorsed CREOVA imprint | Gives the new brand room to develop while keeping provenance clear. |
 | 2026-10-19 | Ship a preview, not a catalogue | The tech pack supports design intent, but commerce and release timing are unconfirmed. |
 | 2026-10-19 | Use three public visual cues from the tech pack | Warm paper, earth-clay emphasis, and technical linework communicate continuity without exposing factory data. |
+| 2026-10-28 | Align the public system with CREOVA | Oxblood, sand, gold, and CREOVA’s verified font stacks make the endorsement tangible. |
+| 2026-10-28 | Add an explicit interest path | Opt-in signals help test audience hypotheses without simulating commerce or reservations. |
+| 2026-10-28 | Define House and Guest Editions | The model supports in-house authorship and credited creator collaborations without implying a confirmed release. |

@@ -19,7 +19,7 @@ CREOVA supplies provenance, creative discipline, and trust. VERSE needs its own 
 
 1. **CREOVA** — parent creative studio and source of provenance.
 2. **VERSE** — consumer-facing lifestyle imprint.
-3. **Issues** — future curated bodies of work. Use neutral language such as “First issue” until naming and timing are approved.
+3. **Editions** — intended future bodies of work, expressed as House Editions or Guest Editions. Use neutral language until collaborators, quantities, and timing are approved.
 4. **Studies** — public process fragments: form, material, movement, and object studies. These can appear before a release.
 
 ## Positioning
@@ -30,9 +30,19 @@ This is a direction, not a production or availability claim. Until commercial re
 
 ## Audience
 
-Primary: culturally curious adults who value design restraint, material character, and objects that age with use.
+Primary hypothesis: culturally curious adults who value design restraint, material character, creator provenance, and objects that age with use.
 
 Secondary: CREOVA’s existing creative community, who should recognize the discipline but encounter a more intimate, lifestyle-led voice.
+
+Creator-partner hypothesis: artists, designers, photographers, musicians, and cultural workers who value visible credit, defined authorship, and a considered edition platform.
+
+These are audience hypotheses until tested through interviews, opt-in interest data, and later commercial behaviour.
+
+## Edition model
+
+- **House Editions** are authored in-house by VERSE. They establish the imprint’s recurring language.
+- **Guest Editions** are co-authored with a named creator or artist. Credit, consent, scope, compensation, and usage rights must be defined before public announcement.
+- “Limited” may describe an approved, fixed production quantity. It must never be used as artificial urgency or before quantity is confirmed.
 
 ## Messaging hierarchy
 
@@ -40,14 +50,15 @@ Secondary: CREOVA’s existing creative community, who should recognize the disc
 2. **What it is:** A lifestyle imprint from CREOVA.
 3. **What it explores:** Garments and objects for movement, memory, and daily ritual.
 4. **Current truth:** The first body of work is in development.
-5. **Availability:** No release date or commerce promise until separately approved.
+5. **Participation:** Visitors may register interest in wearing, collaborating, or following the making.
+6. **Availability:** No release date or commerce promise until separately approved.
 
 ## Voice
 
 - Precise, calm, and tactile.
 - Short declarative sentences mixed with occasional lyrical phrasing.
 - Never urgent, exclusive, or scarcity-driven.
-- Avoid “drop,” “must-have,” “premium,” “timeless,” “coming soon,” and “join the waitlist” unless evidence and mechanics exist.
+- Avoid “drop,” “must-have,” “premium,” “timeless,” “coming soon,” and “waitlist.” An interest list is not a queue, reservation, or guarantee of access.
 - Prefer “study,” “issue,” “making,” “wear,” “carry,” and “keep.”
 
 ## Public evidence boundary
@@ -66,6 +77,17 @@ Internal only unless separately cleared:
 - Measurements, grading, BOMs, treatments, and construction tolerances.
 - Colorway counts, sign-offs, and sample status.
 
+## Interest evidence boundary
+
+Safe to report internally:
+
+- total verified opt-ins;
+- conversion rate against known unique visitors when analytics are lawfully configured;
+- self-selected interest mix and Field Studio choices;
+- interview findings and creator-partner conversations, with method and sample size.
+
+Never present opt-ins as revenue, orders, customers, market size, or lender approval evidence on their own.
+
 ## Current site job
 
-The preview site should establish memory and trust, not capture demand or simulate a storefront. Its success is a visitor understanding three things: VERSE has a point of view, it comes from CREOVA, and it will be shared when it is ready.
+The preview site should establish memory and trust, test clearly labelled interest, and never simulate a storefront. Its success is a visitor understanding four things: VERSE has a point of view, it comes from CREOVA, it plans both House and Guest Editions, and nothing is yet for sale.
