@@ -230,6 +230,8 @@ let easeTourTimeouts = [];
 const setStudioView = (view) => {
   if (!fieldStudio || !['composition', 'ease'].includes(view)) return;
   studioView = view;
+  const stage = fieldStudio.querySelector('[data-studio-stage]');
+  if (stage instanceof HTMLElement) stage.dataset.studioView = view;
   fieldStudio.querySelectorAll('[data-studio-view]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.studioView === view));
   });
